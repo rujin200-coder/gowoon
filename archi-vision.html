@@ -503,21 +503,21 @@ textarea.prompt:focus{outline:none;border-color:#B9CBEA;background:#fff}
             <div class="prompt-h"><b>영문 프롬프트</b><span class="lang">EN</span>
               <button class="copy-btn" data-copy="enPrompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="9" width="10" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v9A1.5 1.5 0 0 0 5.5 17" stroke-linecap="round"/></svg><span>복사</span></button>
             </div>
-            <textarea class="prompt en" id="enPrompt" readonly rows="4"></textarea>
+            <textarea class="prompt en" id="enPrompt" rows="4" placeholder="미리보기를 생성하면 영문 프롬프트가 자동으로 조립됩니다"></textarea>
           </div>
 
           <div class="prompt-block">
             <div class="prompt-h"><b>한글 프롬프트</b><span class="lang">KO</span>
               <button class="copy-btn" data-copy="koPrompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="9" width="10" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v9A1.5 1.5 0 0 0 5.5 17" stroke-linecap="round"/></svg><span>복사</span></button>
             </div>
-            <textarea class="prompt" id="koPrompt" readonly rows="3"></textarea>
+            <textarea class="prompt" id="koPrompt" rows="3" placeholder="미리보기를 생성하면 한글 프롬프트가 자동으로 조립됩니다"></textarea>
           </div>
 
           <div class="prompt-block">
             <div class="prompt-h"><b>네거티브 프롬프트</b><span class="lang" id="negTag">17</span>
               <button class="copy-btn" data-copy="negPrompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="9" width="10" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v9A1.5 1.5 0 0 0 5.5 17" stroke-linecap="round"/></svg><span>복사</span></button>
             </div>
-            <textarea class="prompt neg" id="negPrompt" readonly rows="3"></textarea>
+            <textarea class="prompt neg" id="negPrompt" rows="3" placeholder="미리보기를 생성하면 네거티브 프롬프트가 자동으로 조립됩니다"></textarea>
           </div>
         </div>
       </section>
@@ -1004,18 +1004,18 @@ textarea.prompt:focus{outline:none;border-color:#B9CBEA;background:#fff}
     const posKo = posOk.map(p=>p.ko);
 
     const en = [
-      "High-end architectural rendering of the building shown in the uploaded 2D drawing, " + VIEW[o.view].en + ", " + MAT[o.material].en + ", " + LIGHT[o.light].en + ", " + PURPOSE[o.purpose].en,
+      "High-end architectural rendering of the building shown in the uploaded 2D drawing",
+      VIEW[o.view].en, MAT[o.material].en, LIGHT[o.light].en, PURPOSE[o.purpose].en,
       (posEn.length ? posEn.join(", ") : ""),
       "geometry strictly matching the source plan, correct scale and proportions, realistic landscape and context, professional architectural photography, 8K, ultra-detailed, 16:9"
-    ].filter(Boolean).join(". ").replace(/\.\s*\./g,".") + ".";
+    ].filter(Boolean).join(", ") + ".";
 
     const ko = [
-      "업로드한 2D 설계도면의 건물을 그대로 반영한 하이엔드 건축 조감도",
-      VIEW[o.view].ko + " 시점", MAT[o.material].ko + " 외장", LIGHT[o.light].ko,
-      PURPOSE[o.purpose].ko + " 퀄리티",
-      (posKo.length ? posKo.join(" · ") : ""),
-      "도면 형태와 정확히 일치, 실제 축척과 비례, 현실적인 조경과 주변 맥락, 전문 건축 사진, 8K 초고해상도, 16:9"
-    ].filter(Boolean).join(". ") + ".";
+      "업로드한 2D 설계도면의 건물을 형태 그대로 반영한 하이엔드 건축 조감도.",
+      VIEW[o.view].ko + "에서 " + MAT[o.material].ko + " 외장, " + LIGHT[o.light].ko + " 분위기, " + PURPOSE[o.purpose].ko + " 퀄리티.",
+      (posKo.length ? posKo.join(" · ") + "." : ""),
+      "도면 형태와 정확히 일치하고 실제 축척과 비례를 지키며, 현실적인 조경과 주변 맥락, 전문 건축 사진 느낌, 8K 초고해상도, 16:9 비율."
+    ].filter(Boolean).join(" ");
 
     const neg = negOk.length ? negOk.map(n=>n.en).join(", ") : "(제외 키워드 없음 — 03 키워드 영역에서 선택)";
 
@@ -1095,6 +1095,7 @@ textarea.prompt:focus{outline:none;border-color:#B9CBEA;background:#fff}
     $("#enPrompt").value = pr.en;
     $("#koPrompt").value = pr.ko;
     $("#negPrompt").value = pr.neg;
+    fitTextareas();
 
     $("#loading").classList.remove("show");
     baWrap.style.display = "block";
@@ -1109,6 +1110,18 @@ textarea.prompt:focus{outline:none;border-color:#B9CBEA;background:#fff}
     showToast("렌더 미리보기와 프롬프트가 준비되었습니다.");
   }
   $("#generateBtn").addEventListener("click", generate);
+
+  /* ---------------- prompt field sizing ---------------- */
+  function fitTextareas(){
+    $$("textarea.prompt").forEach(ta=>{
+      ta.style.height = "auto";
+      ta.style.height = Math.max(ta.scrollHeight + 2, 64) + "px";
+    });
+  }
+  document.addEventListener("input", e=>{
+    if(e.target.classList && e.target.classList.contains("prompt")) fitTextareas();
+  });
+  window.addEventListener("resize", fitTextareas);
 
   /* ---------------- copy ---------------- */
   function copyText(text, btn){
