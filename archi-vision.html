@@ -180,7 +180,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .free-head .free-badge{font-size:9.6px;font-weight:800;letter-spacing:.07em;color:#12724F;background:#E8F7F0;border:1px solid #C9E9D9;border-radius:6px;padding:2px 6px;flex:none}
 .free-head small{margin-left:auto;font-size:10.8px;font-weight:600;color:var(--muted-2)}
 .free-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
-.free-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 10px;border-radius:10px;font-size:12.2px;font-weight:700;line-height:1.3;letter-spacing:-.015em;color:#fff;text-align:center;transition:transform .16s,box-shadow .16s,filter .16s}
+.free-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 10px;border-radius:10px;font-size:12.2px;font-weight:700;line-height:1.3;letter-spacing:-.015em;color:#fff;text-align:center;text-decoration:none;cursor:pointer;transition:transform .16s,box-shadow .16s,filter .16s}
 .free-btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
 .free-btn:active{transform:none}
 .free-btn.gemini{background:linear-gradient(135deg,#2C60E0,#8B5CF6);box-shadow:0 10px 22px -14px rgba(60,90,220,.95)}
@@ -548,8 +548,8 @@ button.status-pill:hover{border-color:#C6D6F2}
             <small>프롬프트 복사 + 바로 열기</small>
           </div>
           <div class="free-btns">
-            <button class="free-btn gemini" type="button" data-free="gemini"><span class="ico" aria-hidden="true">✨</span>프롬프트 전체 복사 + Gemini 열기</button>
-            <button class="free-btn chatgpt" type="button" data-free="chatgpt"><span class="ico" aria-hidden="true">💬</span>프롬프트 전체 복사 + ChatGPT 열기</button>
+            <a class="free-btn gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-free="gemini"><span class="ico" aria-hidden="true">✨</span>프롬프트 전체 복사 + Gemini 열기</a>
+            <a class="free-btn chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener" data-free="chatgpt"><span class="ico" aria-hidden="true">💬</span>프롬프트 전체 복사 + ChatGPT 열기</a>
           </div>
           <p class="free-note">현재 선택한 목적·시점·외장재·조명과 네거티브 키워드까지 담긴 <b>완성 프롬프트</b>가 복사됩니다. 열린 창에 <b>도면 이미지를 첨부</b>하고 붙여넣으면 바로 시작됩니다.</p>
           <div class="free-fallback" id="freeFallback" hidden>
@@ -574,8 +574,8 @@ button.status-pill:hover{border-color:#C6D6F2}
             <div class="free-box compact">
               <div class="free-head">키·한도 문제 없이 무료로 계속하기<span class="free-badge">무료</span></div>
               <div class="free-btns">
-                <button class="free-btn gemini" type="button" data-free="gemini"><span class="ico" aria-hidden="true">✨</span>프롬프트 전체 복사 + Gemini 열기</button>
-                <button class="free-btn chatgpt" type="button" data-free="chatgpt"><span class="ico" aria-hidden="true">💬</span>프롬프트 전체 복사 + ChatGPT 열기</button>
+                <a class="free-btn gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-free="gemini"><span class="ico" aria-hidden="true">✨</span>프롬프트 전체 복사 + Gemini 열기</a>
+                <a class="free-btn chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener" data-free="chatgpt"><span class="ico" aria-hidden="true">💬</span>프롬프트 전체 복사 + ChatGPT 열기</a>
               </div>
             </div>
           </div>
@@ -638,8 +638,8 @@ button.status-pill:hover{border-color:#C6D6F2}
           <div class="free-box">
             <div class="free-head">이 프롬프트로 무료 채팅에서 만들기<span class="free-badge">API 키 불필요</span><small>복사 + 바로 열기</small></div>
             <div class="free-btns">
-              <button class="free-btn gemini" type="button" data-free="gemini"><span class="ico" aria-hidden="true">✨</span>프롬프트 전체 복사 + Gemini 열기</button>
-              <button class="free-btn chatgpt" type="button" data-free="chatgpt"><span class="ico" aria-hidden="true">💬</span>프롬프트 전체 복사 + ChatGPT 열기</button>
+              <a class="free-btn gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-free="gemini"><span class="ico" aria-hidden="true">✨</span>프롬프트 전체 복사 + Gemini 열기</a>
+              <a class="free-btn chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener" data-free="chatgpt"><span class="ico" aria-hidden="true">💬</span>프롬프트 전체 복사 + ChatGPT 열기</a>
             </div>
             <p class="free-note">열린 창에 <b>도면 이미지를 첨부</b>하고 붙여넣으면 하이엔드 실사 조감도로 렌더링됩니다.</p>
           </div>
@@ -739,8 +739,8 @@ button.status-pill:hover{border-color:#C6D6F2}
       <div class="free-box compact" style="margin-top:12px">
         <div class="free-head">키 없이 무료 Gemini·ChatGPT로 바로 만들기<span class="free-badge">무료</span></div>
         <div class="free-btns">
-          <button class="free-btn gemini" type="button" data-free="gemini"><span class="ico" aria-hidden="true">✨</span>프롬프트 전체 복사 + Gemini 열기</button>
-          <button class="free-btn chatgpt" type="button" data-free="chatgpt"><span class="ico" aria-hidden="true">💬</span>프롬프트 전체 복사 + ChatGPT 열기</button>
+          <a class="free-btn gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-free="gemini"><span class="ico" aria-hidden="true">✨</span>프롬프트 전체 복사 + Gemini 열기</a>
+          <a class="free-btn chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener" data-free="chatgpt"><span class="ico" aria-hidden="true">💬</span>프롬프트 전체 복사 + ChatGPT 열기</a>
         </div>
       </div>
       <div class="modal-foot">
@@ -1725,10 +1725,6 @@ button.status-pill:hover{border-color:#C6D6F2}
   });
 
   /* ---------------- 무료 Gemini · ChatGPT 원클릭 (API 키 불필요) ---------------- */
-  const FREE_URL = {
-    gemini:  "https://gemini.google.com/app",
-    chatgpt: "https://chatgpt.com/"
-  };
   const FREE_KO = "첨부한 2D 도면의 형태와 비례를 정확히 유지해 하이엔드 실사 조감도로 렌더링해 주세요.";
 
   /* 현재 선택된 옵션(목적·시점·외장재·조명)의 영문 프롬프트 + 네거티브(Avoid: …) + 한글 지시문 */
@@ -1758,15 +1754,11 @@ button.status-pill:hover{border-color:#C6D6F2}
   }
 
   function openFreeChat(which, btn){
-    const url = FREE_URL[which];
-    if(!url) return;
+    /* 링크의 기본 동작(새 탭 열기)을 그대로 두고, 클릭 순간 사용자 제스처 안에서 복사만 한다.
+       window.open 대신 target="_blank" 링크라서 팝업 차단에 걸리지 않는다. */
     const text = buildFreePrompt();
     const dump = $("#freePromptDump");
     if(dump) dump.value = text;
-
-    /* 복사·팝업 모두 사용자 제스처 안에서 끝나야 하므로 창을 먼저 연다 */
-    let win = null;
-    try{ win = window.open(url, "_blank"); if(win) win.opener = null; }catch(e){ win = null; }
 
     const ok = function(){
       showToast("프롬프트가 복사됐습니다! 열린 창에 도면과 함께 붙여넣으세요");
@@ -1779,14 +1771,12 @@ button.status-pill:hover{border-color:#C6D6F2}
       showToast("자동 복사가 막혔습니다. 화면의 프롬프트를 직접 복사해 붙여넣어 주세요");
     };
     writeClipboard(text).then(ok, fail);
-
-    if(!win){ setTimeout(function(){ showToast("팝업이 차단되었습니다. 주소창에 " + url + " 을(를) 열어 주세요"); }, 2300); }
   }
 
   document.addEventListener("click", function(e){
     const b = e.target.closest("[data-free]");
     if(!b) return;
-    e.preventDefault();
+    /* preventDefault 없이 두어 새 탭 열기는 브라우저가 직접 처리한다 */
     openFreeChat(b.dataset.free, b);
   });
 
