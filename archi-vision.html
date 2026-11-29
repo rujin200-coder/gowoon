@@ -253,6 +253,58 @@ textarea.prompt:focus{outline:none;border-color:#B9CBEA;background:#fff}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);z-index:120;background:var(--navy);color:#fff;font-size:13px;font-weight:650;padding:11px 18px;border-radius:11px;box-shadow:0 18px 40px -18px rgba(15,36,64,.9);opacity:0;pointer-events:none;transition:.22s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ---------- API 연결 상태 ---------- */
+button.status-pill{cursor:pointer;transition:.16s}
+button.status-pill:hover{border-color:#C6D6F2}
+.status-pill.warn{background:#FFF6ED;border-color:#F3D9BF;color:#8F5414}
+.status-pill.warn:hover{border-color:#EBC7A2}
+.status-pill.warn .dot{background:#E08A2E;box-shadow:0 0 0 3px rgba(224,138,46,.16)}
+.status-pill.ok{background:#EDF9F3;border-color:#C4E8D6;color:#0F7B57}
+.status-pill.ok:hover{border-color:#A9DCC4}
+.status-pill.ok .dot{background:#128B62;box-shadow:0 0 0 3px rgba(18,139,98,.16)}
+
+/* ---------- API 키 설정 ---------- */
+.field .key-row{display:flex;gap:8px;align-items:center}
+.field input[type="password"],.field input[type="text"]{
+  flex:1;min-width:0;height:44px;border:1px solid var(--line);border-radius:11px;background:#fff;padding:0 12px;
+  font-size:13px;color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em
+}
+.field input::placeholder{font-family:"Pretendard","Malgun Gothic",sans-serif;font-size:12.2px;color:#A6B2C4;letter-spacing:-.01em}
+.field input:focus,.field select:focus{outline:none;border-color:#9DB6E4;box-shadow:0 0 0 3px rgba(36,87,214,.1)}
+.peek{width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:11px;background:#fff;display:grid;place-items:center;color:var(--muted);transition:.14s}
+.peek:hover{background:#F7F9FD;color:var(--navy)}
+.peek svg{width:17px;height:17px}
+.key-state{margin-top:8px;font-size:11.8px;font-weight:650;color:var(--muted);display:flex;align-items:center;gap:7px}
+.key-state .ok-dot{width:7px;height:7px;border-radius:50%;background:#C9D5E8;flex:none}
+.key-state.saved{color:#0F7B57}
+.key-state.saved .ok-dot{background:#128B62;box-shadow:0 0 0 3px rgba(18,139,98,.14)}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.field select{width:100%;height:42px;border:1px solid var(--line);border-radius:11px;background:#fff;padding:0 8px;font-size:12.4px;font-weight:600;color:#33445B}
+.field select:disabled{background:#F5F7FB;color:var(--muted-2)}
+.cost-note{margin:12px 0 0;font-size:11.3px;color:var(--muted-2);line-height:1.65;background:#FAFBFE;border:1px solid var(--line-soft);border-radius:9px;padding:9px 11px}
+.cost-note b{color:#33445B}
+.help-line{margin:12px 0 0;font-size:11.5px;color:var(--muted);line-height:1.7}
+.help-line a{color:var(--blue);font-weight:650;text-decoration:none}
+.help-line a:hover{text-decoration:underline}
+
+/* ---------- 오류 카드 ---------- */
+.err-card{display:none;border:1px solid #F4D9C7;background:#FFF9F5;border-radius:13px;padding:14px 15px;margin-bottom:14px}
+.err-card.show{display:block}
+.err-card h4{margin:0;font-size:13.5px;font-weight:750;color:#93380F;display:flex;align-items:center;gap:7px;letter-spacing:-.01em}
+.err-card h4 svg{width:16px;height:16px;flex:none}
+.err-card p{margin:7px 0 0;font-size:12.4px;color:#7A4B2C;line-height:1.65}
+.err-card .err-actions{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.err-card .err-actions .btn{height:33px;padding:0 12px;font-size:12.3px}
+.err-raw{margin:10px 0 0;font-size:10.8px;line-height:1.55;color:#95705A;background:#fff;border:1px solid #F3E2D6;border-radius:8px;padding:8px 10px;white-space:pre-wrap;word-break:break-word;max-height:96px;overflow:auto;font-family:ui-monospace,Menlo,Consolas,monospace}
+.err-raw[hidden]{display:none}
+
+/* ---------- 렌더 메타 ---------- */
+.ba-foot .meta{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:#F3F7FF;border:1px solid #DCE7FA;color:#1B3E8C;font-size:11px;font-weight:650}
+.ba-foot .meta:empty{display:none}
+.gen-btn.pulse{animation:btnPulse 1.5s ease 2}
+@keyframes btnPulse{0%,100%{box-shadow:0 14px 30px -16px rgba(36,87,214,.95)}50%{box-shadow:0 0 0 7px rgba(36,87,214,.15),0 14px 30px -16px rgba(36,87,214,.95)}}
+@media (max-width:560px){.field-grid{grid-template-columns:1fr}}
+
 /* how */
 .how{padding:36px 0 10px}
 .how h2{font-size:13px;font-weight:750;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;margin:0 0 14px}
@@ -315,9 +367,9 @@ textarea.prompt:focus{outline:none;border-color:#B9CBEA;background:#fff}
       </span>
     </a>
     <div class="head-right">
-      <span class="status-pill" title="Gemini API 키 연결 준비됨 — 시안 모드로 동작 중">
-        <i class="dot" aria-hidden="true"></i><span class="txt">Gemini API 연결 준비됨</span>
-      </span>
+      <button class="status-pill warn" id="statusPill" type="button" title="Gemini API 키를 입력하면 업로드한 도면이 실제 조감도로 변환됩니다">
+        <i class="dot" aria-hidden="true"></i><span class="txt" id="statusTxt">API 키 연결 필요 (클릭해 입력)</span>
+      </button>
       <button class="icon-btn" id="openSettings" aria-label="AI 연결 설정 열기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
@@ -459,14 +511,24 @@ textarea.prompt:focus{outline:none;border-color:#B9CBEA;background:#fff}
       <div>
         <button class="gen-btn" id="generateBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9L12 3.5Z" stroke-linejoin="round"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" stroke-linejoin="round"/></svg>
-          하이엔드 조감도 생성 미리보기
+          하이엔드 조감도 생성
         </button>
-        <p class="gen-note" id="genNote">선택한 옵션으로 렌더 프리셋과 프롬프트를 조립합니다 · API 키 없이 시안 동작</p>
+        <p class="gen-note" id="genNote">상단 배지에서 Gemini API 키를 연결하면 실제 조감도로 변환합니다</p>
       </div>
 
       <section class="card result" id="resultCard">
         <div class="card-h"><span class="num">B</span><h2>Before / After</h2><span class="hint" id="renderTag">렌더 결과</span></div>
         <div class="card-b">
+          <div class="err-card" id="errCard" role="alert">
+            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5" stroke-linecap="round"/><circle cx="12" cy="16.4" r=".9" fill="currentColor" stroke="none"/></svg><span id="errTitle">변환에 실패했습니다</span></h4>
+            <p id="errMsg"></p>
+            <div class="err-raw" id="errRaw" hidden></div>
+            <div class="err-actions">
+              <button class="btn btn-primary" id="errRetry" type="button">다시 시도</button>
+              <button class="btn btn-ghost" id="errSettings" type="button">키 · 모델 설정</button>
+            </div>
+          </div>
+
           <div class="loading" id="loading">
             <div class="load-stage">
               <div class="scan"></div>
@@ -491,6 +553,7 @@ textarea.prompt:focus{outline:none;border-color:#B9CBEA;background:#fff}
           </div>
           <div class="ba-foot">
             <span>가운데 손잡이를 좌우로 끌어 비교하세요</span>
+            <span class="meta" id="renderMeta"></span>
             <span class="r">
               <a class="copy-btn" id="dlRender" href="#" download="archi_vision_render.png" style="text-decoration:none">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 4v11m0 0-4-4m4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19h14" stroke-linecap="round"/></svg>
@@ -551,8 +614,8 @@ textarea.prompt:focus{outline:none;border-color:#B9CBEA;background:#fff}
   <div class="modal-card">
     <div class="modal-h">
       <div>
-        <h3 id="settingsTitle">AI 렌더링 연결</h3>
-        <p>Gemini 이미지 모델 연결을 위한 준비 상태입니다.</p>
+        <h3 id="settingsTitle">Gemini API 연결</h3>
+        <p>내 키를 넣으면 업로드한 2D 도면이 실제 하이엔드 3D 조감도로 변환됩니다.</p>
       </div>
       <button class="modal-x" id="closeSettings" aria-label="닫기">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
@@ -560,24 +623,61 @@ textarea.prompt:focus{outline:none;border-color:#B9CBEA;background:#fff}
     </div>
     <div class="modal-b">
       <div class="field">
-        <label for="apiKey">Gemini API 키</label>
-        <div class="fake-input">
-          <span style="letter-spacing:2px">••••••••••••••••••••</span>
-          <span class="lock" style="margin-left:auto">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
-            추후 연결 예정
-          </span>
+        <label for="apiKeyInput">Gemini API 키</label>
+        <div class="key-row">
+          <input id="apiKeyInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza… 또는 AQ.Ab8… (Google AI Studio에서 발급)">
+          <button class="peek" id="peekKey" type="button" aria-label="키 표시 전환" title="키 표시">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.9"/></svg>
+          </button>
         </div>
-        <small>현재는 시안 모드로 동작합니다. 도면 분석·프리셋 조립·프롬프트 생성은 모두 실제로 작동하며, 렌더 이미지는 대표 샘플 렌더로 대체됩니다. 키를 연결하면 같은 흐름 그대로 실시간 생성으로 전환됩니다.</small>
+        <div class="key-state" id="keyState"><i class="ok-dot"></i>저장된 키 없음</div>
+        <small>키는 <b>내 브라우저(localStorage)에만 저장</b>되며 외부 서버로 전송되지 않고, Google Gemini API 호출에만 사용됩니다. 페이지를 닫아도 이 PC에 남으니 공용 PC에서는 사용 후 <b>키 삭제</b>를 눌러 주세요.</small>
       </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="modelSelect">모델</label>
+          <select id="modelSelect"></select>
+        </div>
+        <div class="field">
+          <label for="sizeSelect">해상도</label>
+          <select id="sizeSelect"></select>
+        </div>
+      </div>
+      <p class="cost-note" id="costNote"></p>
       <div class="map">
-        <div class="map-row"><b>도면 분석</b><span>준비됨</span></div>
-        <div class="map-row"><b>프리셋 · 네거티브 조립</b><span>작동 중</span></div>
-        <div class="map-row"><b>실시간 이미지 생성</b><span>키 연결 후</span></div>
+        <div class="map-row"><b>도면 → 프롬프트 조립</b><span>작동 중</span></div>
+        <div class="map-row"><b>실시간 이미지 생성</b><span id="mapLive">키 연결 후</span></div>
       </div>
+      <p class="help-line"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio에서 API 키 발급 ↗</a> · 키를 저장하고 이 창을 닫으면 생성 버튼이 실제 변환을 시작합니다.</p>
       <div class="modal-foot">
-        <button class="btn btn-ghost" id="settingsClose2">닫기</button>
-        <button class="btn btn-primary" id="settingsDemo" style="opacity:.85">연결 준비 중</button>
+        <button class="btn btn-ghost" id="deleteKey" type="button" style="flex:0 0 auto">키 삭제</button>
+        <button class="btn btn-ghost" id="settingsClose2" type="button">닫기</button>
+        <button class="btn btn-primary" id="saveKey" type="button">저장</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="keyNeededModal" role="dialog" aria-modal="true" aria-labelledby="neededTitle">
+  <div class="modal-card">
+    <div class="modal-h">
+      <div>
+        <h3 id="neededTitle">Gemini API 키가 필요합니다</h3>
+        <p>API 키를 입력하면 내 도면이 실제 조감도로 변환됩니다. 키가 없으면 샘플 미리보기만 표시됩니다.</p>
+      </div>
+      <button class="modal-x" id="closeNeeded" aria-label="닫기">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-b">
+      <div class="map">
+        <div class="map-row"><b>키를 넣으면</b><span>내 도면 → 실제 3D 조감도</span></div>
+        <div class="map-row"><b>키 없이</b><span>샘플 조감도 미리보기</span></div>
+      </div>
+      <p class="help-line">키 발급: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> 에서 만든 키를 복사해 붙여 넣으면 됩니다. (AIza… / AQ.Ab8… 모두 사용 가능)</p>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="neededSample" type="button">샘플 미리보기</button>
+        <button class="btn btn-primary" id="neededEnterKey" type="button">API 키 입력하기</button>
       </div>
     </div>
   </div>
@@ -1045,7 +1145,379 @@ textarea.prompt:focus{outline:none;border-color:#B9CBEA;background:#fff}
     if(e.key === "ArrowRight"){ setSplit(split + 4); e.preventDefault(); }
   });
 
-  /* ---------------- generation ---------------- */
+  /* ================= Gemini API 실시간 변환 ================= */
+  const LS_KEYNAME = "gowoon_gemini_api_key";
+  const LS_MODEL   = "gowoon_gemini_model";
+  const LS_SIZE    = "gowoon_gemini_image_size";
+  const API_HOST   = "https://generativelanguage.googleapis.com/v1beta/models/";
+  const REQ_TIMEOUT = 240000;
+  const MAX_SIDE    = 1536;
+
+  /* 2026-11 기준 Gemini 이미지 생성 모델 — 네이티브 :generateContent + inlineData 경로 */
+  const MODELS = [
+    { id:"gemini-nano-banana-2.1",      label:"Nano Banana 2.1 — 추천",         sizes:["1K","2K","4K"], cost:{"1K":"$0.034","2K":"$0.050","4K":"$0.113"} },
+    { id:"gemini-3-pro-image",          label:"Nano Banana Pro — 최고 품질",    sizes:["1K","2K","4K"], cost:{"1K":"$0.134","2K":"$0.134","4K":"$0.240"} },
+    { id:"gemini-3.1-flash-image",      label:"Nano Banana 2 — 안정판",         sizes:["1K","2K","4K"], cost:{"1K":"$0.067","2K":"$0.101","4K":"$0.151"} },
+    { id:"gemini-3.1-flash-lite-image", label:"Nano Banana 2 Lite — 가장 빠름", sizes:["1K"],            cost:{"1K":"$0.034"} },
+    { id:"gemini-2.5-flash-image",      label:"Nano Banana 레거시 — 예비",      sizes:[],                cost:{"1K":"$0.039"} }
+  ];
+
+  function lsGet(k){ try{ return localStorage.getItem(k) || ""; }catch(e){ return ""; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
+  function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+  function apiKey(){ return lsGet(LS_KEYNAME).trim(); }
+  function modelDef(id){ return MODELS.find(m=>m.id===id) || MODELS[0]; }
+  function modelId(){
+    const saved = lsGet(LS_MODEL);
+    return MODELS.some(m=>m.id===saved) ? saved : MODELS[0].id;
+  }
+  function sizeFor(m){
+    if(!m.sizes.length) return "";
+    const saved = lsGet(LS_SIZE);
+    if(saved && m.sizes.indexOf(saved) >= 0) return saved;
+    return m.sizes.indexOf("2K") >= 0 ? "2K" : m.sizes[0];
+  }
+  function imageSize(){ return sizeFor(modelDef(modelId())); }
+  function maskKey(k){ return k.length <= 10 ? k.slice(0,3) + "…" : k.slice(0,6) + "…" + k.slice(-4); }
+
+  const GEN_LABEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9L12 3.5Z" stroke-linejoin="round"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" stroke-linejoin="round"/></svg> 하이엔드 조감도 생성';
+
+  function loadImage(src){
+    return new Promise(function(res, rej){
+      const im = new Image();
+      im.onload = function(){ res(im); };
+      im.onerror = function(){ rej({kind:"IMAGE_DECODE"}); };
+      im.src = src;
+    });
+  }
+
+  /* 업로드 도면·샘플 SVG를 Gemini에 보낼 PNG/JPEG base64로 변환 */
+  async function preparePlanImage(){
+    const plan = state.plan;
+    const im = await loadImage(plan.src);
+    const isSample = !plan.file;
+    const longSide = Math.max(im.naturalWidth, im.naturalHeight) || 1;
+    const scale = isSample ? Math.max(2, MAX_SIDE/longSide) : Math.min(1, MAX_SIDE/longSide);
+    const w = Math.max(1, Math.round(im.naturalWidth * scale));
+    const h = Math.max(1, Math.round(im.naturalHeight * scale));
+    const cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    const cx = cv.getContext("2d");
+    cx.fillStyle = "#FFFFFF"; cx.fillRect(0,0,w,h);
+    cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = "high";
+    cx.drawImage(im, 0, 0, w, h);
+    let dataUrl = cv.toDataURL("image/png");
+    let mimeType = "image/png";
+    if(dataUrl.length > 5.2e6){
+      dataUrl = cv.toDataURL("image/jpeg", 0.9);
+      mimeType = "image/jpeg";
+    }
+    const cut = dataUrl.indexOf(",");
+    return { dataUrl:dataUrl, mimeType:mimeType, base64:dataUrl.slice(cut+1), width:w, height:h };
+  }
+
+  function pickAspect(w,h){
+    const r = w/h;
+    const opts = [["16:9",16/9],["3:2",1.5],["4:3",4/3],["1:1",1],["3:4",3/4],["9:16",9/16]];
+    let best = "16:9", bd = Infinity;
+    opts.forEach(function(o){ const d = Math.abs(Math.log(r/o[1])); if(d < bd){ bd = d; best = o[0]; } });
+    return best;
+  }
+
+  /* 실제로 Gemini에 보내는 영문 편집 프롬프트 */
+  function buildRenderPrompt(){
+    const o = state.opts;
+    const posOk = POS.filter((_,i)=>state.pos.has(i)).map(p=>p.en);
+    const negOk = NEG.filter((_,i)=>state.neg.has(i)).map(n=>n.en);
+    const head = [
+      "Use the uploaded 2D architectural drawing as the exact reference for the building footprint, wall positions, room layout and dimensions",
+      "Render the completed building as a photorealistic high-end architectural exterior visualization",
+      VIEW[o.view].en, MAT[o.material].en, LIGHT[o.light].en, PURPOSE[o.purpose].en
+    ].join(", ") + ".";
+    const body = [
+      "Keep the plan geometry identical: same outline, same storey count, same window and door positions.",
+      "Add realistic surrounding landscape, ground surface and site context.",
+      posOk.join(", ") + ".",
+      "Professional architectural photography, physically based materials, natural global illumination, correct scale and proportions, ultra detailed."
+    ].join(" ");
+    const avoid = negOk.length ? " Avoid: " + negOk.join(", ") + "." : "";
+    return head + " " + body + avoid;
+  }
+
+  function sizeOfErr(status, json, raw){
+    const e = (json && json.error) || {};
+    const det = (e.details || []).find(d=>d && d.reason) || {};
+    return {
+      status: status || 0,
+      code: e.code || status || 0,
+      apiStatus: e.status || "",
+      reason: det.reason || "",
+      message: e.message || raw || ""
+    };
+  }
+
+  /* 네이티브 REST: POST /v1beta/models/{model}:generateContent?key=... */
+  async function requestImage(model, img, prompt, aspect, size, useImageConfig){
+    const url = API_HOST + model.id + ":generateContent?key=" + encodeURIComponent(apiKey());
+    const gen = { responseModalities: ["TEXT", "IMAGE"] };
+    if(useImageConfig){
+      const ic = {};
+      if(aspect) ic.aspectRatio = aspect;
+      if(model.sizes.length && size) ic.imageSize = size;
+      if(Object.keys(ic).length) gen.imageConfig = ic;
+    }
+    const payload = {
+      contents: [{ role:"user", parts: [
+        { text: prompt },
+        { inlineData: { mimeType: img.mimeType, data: img.base64 } }
+      ]}],
+      generationConfig: gen
+    };
+    const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    let timedOut = false;
+    const timer = setTimeout(function(){ timedOut = true; if(ctrl) ctrl.abort(); }, REQ_TIMEOUT);
+    let res, text;
+    try{
+      res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      text = await res.text();
+    }catch(err){
+      clearTimeout(timer);
+      throw { kind: timedOut ? "TIMEOUT" : "NETWORK", message: (err && err.message) || String(err) };
+    }
+    clearTimeout(timer);
+    let json = null;
+    try{ json = text ? JSON.parse(text) : null; }catch(e){}
+    if(!res.ok || (json && json.error)){
+      const info = sizeOfErr(res.status, json, text);
+      info.kind = "API";
+      throw info;
+    }
+    return json;
+  }
+
+  function extractImage(json){
+    const cands = (json && json.candidates) || [];
+    for(let i=0;i<cands.length;i++){
+      const parts = (cands[i].content && cands[i].content.parts) || [];
+      let img = null;
+      parts.forEach(function(p){
+        const inl = p.inlineData || p.inline_data;
+        if(inl && inl.data && !p.thought) img = inl;
+      });
+      if(img){
+        const mt = img.mimeType || img.mime_type || "image/png";
+        return {
+          dataUrl: "data:" + mt + ";base64," + img.data,
+          mimeType: mt,
+          text: parts.filter(function(p){ return p.text; }).map(function(p){ return p.text; }).join("\n").trim(),
+          finishReason: cands[i].finishReason || ""
+        };
+      }
+    }
+    return null;
+  }
+
+  function stamp(){
+    const d = new Date();
+    const p = function(n){ return String(n).padStart(2,"0"); };
+    return d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + "_" + p(d.getHours()) + p(d.getMinutes());
+  }
+
+  function hideErr(){ const b = $("#errCard"); if(b) b.classList.remove("show"); }
+
+  function showError(err){
+    const box = $("#errCard");
+    let title = "변환에 실패했습니다", msg = "", raw = "";
+    if(err.kind === "NETWORK"){
+      title = "Google 서버에 연결하지 못했습니다";
+      msg = "인터넷 연결, 광고 차단·보안 확장 프로그램, 사내 방화벽에서 generativelanguage.googleapis.com 접속이 막히지 않았는지 확인한 뒤 다시 시도해 주세요.";
+      raw = err.message || "";
+    } else if(err.kind === "TIMEOUT"){
+      title = "응답 시간이 초과되었습니다";
+      msg = "Gemini가 4분 안에 응답하지 않았습니다. 잠시 뒤 다시 시도하거나 설정에서 더 가벼운 모델(Nano Banana 2 Lite)로 바꿔 보세요.";
+    } else if(err.kind === "BLOCKED"){
+      title = "요청이 안전 정책으로 차단되었습니다";
+      msg = "도면에 인물·차량 번호 같은 민감 요소가 크게 들어 있으면 차단될 수 있습니다. 도면을 단순화해 다시 시도해 주세요.";
+      raw = err.message || "";
+    } else if(err.kind === "NO_IMAGE"){
+      title = "이미지가 돌아오지 않았습니다";
+      msg = "모델이 텍스트만 응답했습니다. 프롬프트를 조금 바꾸거나 설정에서 다른 모델을 골라 다시 시도해 주세요.";
+      raw = err.message || "";
+    } else if(err.kind === "IMAGE_DECODE"){
+      title = "도면 이미지를 읽지 못했습니다";
+      msg = "JPG · PNG · WEBP 파일인지 확인하고 다시 올려 주세요.";
+    } else {
+      const st = err.status || err.code || 0;
+      const reason = (err.reason || "") + " " + (err.apiStatus || "") + " " + (err.message || "");
+      if(st === 400 && /API_KEY_INVALID|API key not valid/i.test(reason)){
+        title = "API 키가 올바르지 않습니다 (400)";
+        msg = "키를 다시 확인해 주세요. Google AI Studio > API 키에서 복사한 값을 그대로 붙여 넣으세요. (AIza… / AQ.Ab8… 두 형식 모두 사용할 수 있습니다.)";
+      } else if(st === 400){
+        title = "요청 형식이 거부되었습니다 (400)";
+        msg = (err.message || "") + " — 설정에서 모델을 바꿔 다시 시도해 보세요.";
+      } else if(st === 403){
+        title = "이 키로는 사용할 수 없습니다 (403)";
+        msg = "키에 결제(유료 등급)가 연결되지 않았거나 API 사용이 차단된 상태입니다. 이미지 생성 모델은 Gemini API 무료 등급에서 제공되지 않습니다. Google AI Studio에서 결제를 연결하면 바로 사용할 수 있습니다.";
+      } else if(st === 404){
+        title = "모델을 찾을 수 없습니다 (404)";
+        msg = "선택한 모델이 종료되었거나 이 키에서 쓸 수 없습니다. 설정에서 다른 모델(예: Nano Banana 2.1 또는 Nano Banana Pro)을 선택해 주세요.";
+      } else if(st === 429){
+        title = "호출 한도를 넘었습니다 (429)";
+        msg = "짧은 시간에 너무 많이 호출했거나 결제 없는 키의 한도가 0인 상태입니다. 1~2분 뒤 다시 시도하고, 계속되면 Google AI Studio에서 결제(유료 등급)를 연결해 주세요.";
+      } else if(st >= 500){
+        title = "Google 서버가 일시적으로 응답하지 않습니다 (" + st + ")";
+        msg = "서버 측 문제입니다. 잠시 뒤 다시 시도해 주세요.";
+      } else {
+        title = "Gemini 응답 오류" + (st ? " (" + st + ")" : "");
+        msg = err.message || "잠시 뒤 다시 시도해 주세요.";
+      }
+      raw = [err.apiStatus, err.reason, err.message].filter(Boolean).join(" · ");
+    }
+    $("#errTitle").textContent = title;
+    $("#errMsg").textContent = msg;
+    const r = $("#errRaw");
+    if(raw){ r.textContent = raw.slice(0, 600); r.hidden = false; } else { r.hidden = true; r.textContent = ""; }
+    box.classList.add("show");
+    $("#loading").classList.remove("show");
+    box.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+
+  function setGenBusy(busy){
+    const btn = $("#generateBtn");
+    btn.disabled = !!busy;
+    if(busy){
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9" stroke-dasharray="40 60" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.9s" repeatCount="indefinite"/></circle></svg> Gemini가 렌더링 중…';
+    } else {
+      btn.innerHTML = GEN_LABEL;
+    }
+  }
+
+  function renderResult(out, model, aspect, seconds, fallbackNote){
+    const card = $("#resultCard");
+    const ext = out.mimeType.indexOf("jpeg") >= 0 ? "jpg" : "png";
+    $("#afterImg").src = out.dataUrl;
+    $("#beforeImg").src = state.plan.src;
+    document.documentElement.style.setProperty("--render-filter", "none");
+    $("#renderTag").textContent = "Gemini 실시간 렌더 · " + model.label.split(" —")[0];
+    $("#dlRender").href = out.dataUrl;
+    $("#dlRender").setAttribute("download", "gowoon_archi_vision_" + stamp() + "." + ext);
+    $("#renderMeta").textContent = model.label.split(" —")[0] + " · " + (sizeFor(model) || "기본") + " · " + aspect + " · " + seconds.toFixed(1) + "s";
+
+    const pr = buildPrompts();
+    $("#enPrompt").value = buildRenderPrompt();
+    $("#koPrompt").value = pr.ko;
+    $("#negPrompt").value = pr.neg;
+
+    $("#loading").classList.remove("show");
+    baWrap.style.display = "block";
+    card.querySelector(".ba-foot").style.display = "flex";
+    $$(".prompt-block").forEach(function(q){ q.style.display = "block"; });
+    fitTextareas();
+    setSplit(50);
+    card.scrollIntoView({behavior:"smooth", block:"nearest"});
+    if(out.text) showToast("Gemini: " + out.text.slice(0, 80));
+    if(fallbackNote){ hardNote(fallbackNote); }
+  }
+
+  function hardNote(msg){
+    const r = $("#renderMeta");
+    if(r) r.textContent = r.textContent + " · " + msg;
+  }
+
+  async function generate(){
+    if(state.rendering) return;
+    if(!state.plan){
+      drop.classList.add("shake");
+      setTimeout(function(){ drop.classList.remove("shake"); }, 400);
+      showToast("먼저 도면을 선택하거나 샘플 도면을 불러와 주세요.");
+      return;
+    }
+    if(!apiKey()){ openKeyNeeded(); return; }
+
+    hideErr();
+    state.rendering = true;
+    setGenBusy(true);
+    const card = $("#resultCard");
+    card.classList.add("show");
+    $("#loading").classList.add("show");
+    baWrap.style.display = "none";
+    card.querySelector(".ba-foot").style.display = "none";
+    $$(".prompt-block").forEach(function(p){ p.style.display = "none"; });
+
+    const started = Date.now();
+    let rot = 0;
+    const ROT = ["도면 구조 분석 중…", "벽체·개구부 판독 중…", "매스·지붕 형상 구성 중…", "외장재·조명 매핑 중…", "하이엔드 렌더링 중…"];
+    $("#loadMsg").textContent = ROT[0];
+    $("#loadSub").textContent = "Gemini API 호출 준비 · 0.0s";
+    $("#barFill").style.width = "6%";
+    const rotTimer = setInterval(function(){
+      const el = (Date.now() - started) / 1000;
+      rot = (rot + 1) % ROT.length;
+      $("#loadMsg").textContent = ROT[rot];
+      $("#loadSub").textContent = (el > 20 ? "Gemini 렌더링 중 · " : "Gemini 이미지 모델 호출 중 · ") + el.toFixed(1) + "s" + (el > 20 ? " (30~90초 소요)" : "");
+      $("#barFill").style.width = Math.min(94, 6 + el * 1.7).toFixed(0) + "%";
+    }, 800);
+
+    try{
+      const img = await preparePlanImage();
+      const aspect = pickAspect(img.width, img.height);
+      const prompt = buildRenderPrompt();
+      const chosen = modelId();
+      const order = [chosen].concat(MODELS.map(function(m){ return m.id; }).filter(function(id){ return id !== chosen; })).slice(0, 3);
+
+      let json = null, used = null, last = null, note = "";
+      for(let i=0;i<order.length;i++){
+        const m = modelDef(order[i]);
+        try{
+          json = await requestImage(m, img, prompt, aspect, sizeFor(m), true);
+          used = m;
+          break;
+        }catch(err){
+          last = err;
+          /* imageConfig 미지원 응답이면 설정 없이 한 번 더 */
+          if(err.kind === "API" && err.status === 400 && /image(config|size|_size)|aspect ?ratio/i.test(err.message || "")){
+            try{
+              json = await requestImage(m, img, prompt, aspect, "", false);
+              used = m;
+              break;
+            }catch(e2){ last = e2; }
+          }
+          const gone = last && last.kind === "API" && (last.status === 404 || /not found|not supported|not available|unsupported/i.test(last.message || ""));
+          if(gone && i < order.length - 1){
+            note = order[i] + " 사용 불가 → " + order[i+1] + "로 재시도";
+            continue;
+          }
+          throw last;
+        }
+      }
+      if(!json) throw last || { kind:"API", status:0, message:"응답이 비어 있습니다." };
+
+      const out = extractImage(json);
+      if(!out){
+        const pf = (json.promptFeedback && json.promptFeedback.blockReason) || "";
+        const fr = (json.candidates && json.candidates[0] && json.candidates[0].finishReason) || "";
+        if(pf || /SAFETY|PROHIBITED|BLOCK/i.test(fr)) throw { kind:"BLOCKED", message: pf || fr };
+        throw { kind:"NO_IMAGE", message: fr ? ("finishReason: " + fr) : "" };
+      }
+
+      renderResult(out, used, aspect, (Date.now() - started) / 1000, note);
+      showToast("Gemini 실시간 조감도가 완성되었습니다.");
+    }catch(err){
+      showError(err);
+    }finally{
+      clearInterval(rotTimer);
+      state.rendering = false;
+      setGenBusy(false);
+    }
+  }
+
+  /* ---------------- sample preview (API 키 없이 시안) ---------------- */
   const STAGES = [
     ["도면 구조 분석 중…", "벽체·개구부 인식"],
     ["매스 변환 중…", "층고·지붕 형상 구성"],
@@ -1054,7 +1526,7 @@ textarea.prompt:focus{outline:none;border-color:#B9CBEA;background:#fff}
     ["프롬프트 조립 중…", "국문·영문·네거티브 정리"]
   ];
 
-  async function generate(){
+  async function samplePreview(){
     if(state.rendering) return;
     if(!state.plan){
       drop.classList.add("shake");
@@ -1086,6 +1558,7 @@ textarea.prompt:focus{outline:none;border-color:#B9CBEA;background:#fff}
     const p = PURPOSE[state.opts.purpose];
     $("#afterImg").src = p.img;
     $("#afterImg").style.setProperty("--x","");
+    $("#renderMeta").textContent = "샘플 미리보기 · 실제 변환 아님";
     document.documentElement.style.setProperty("--render-filter", LIGHT[state.opts.light].filter);
     $("#beforeImg").src = state.plan.src;
     $("#renderTag").textContent = p.tag + " · " + VIEW[state.opts.view].short;
@@ -1105,7 +1578,7 @@ textarea.prompt:focus{outline:none;border-color:#B9CBEA;background:#fff}
     card.scrollIntoView({behavior:"smooth", block:"nearest"});
 
     btn.disabled = false;
-    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9L12 3.5Z" stroke-linejoin="round"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" stroke-linejoin="round"/></svg> 하이엔드 조감도 생성 미리보기';
+    btn.innerHTML = GEN_LABEL;
     state.rendering = false;
     showToast("렌더 미리보기와 프롬프트가 준비되었습니다.");
   }
@@ -1161,16 +1634,126 @@ textarea.prompt:focus{outline:none;border-color:#B9CBEA;background:#fff}
     toastTimer = setTimeout(()=>t.classList.remove("show"), 2200);
   }
 
-  /* ---------------- settings modal ---------------- */
+  /* ---------------- API 키 설정 · 상태 배지 ---------------- */
   const modal = $("#settingsModal");
-  function openModal(){ modal.classList.add("show"); $("#closeSettings").focus(); }
-  function closeModal(){ modal.classList.remove("show"); }
-  $("#openSettings").addEventListener("click", openModal);
-  $("#closeSettings").addEventListener("click", closeModal);
-  $("#settingsClose2").addEventListener("click", closeModal);
-  $("#settingsDemo").addEventListener("click", ()=> showToast("Gemini API 키 연결은 다음 단계에서 활성화됩니다."));
-  modal.addEventListener("click", e=>{ if(e.target === modal) closeModal(); });
-  document.addEventListener("keydown", e=>{ if(e.key === "Escape") closeModal(); });
+  const needed = $("#keyNeededModal");
+
+  function openSettings(){ syncSettings(); modal.classList.add("show"); setTimeout(function(){ const i = $("#apiKeyInput"); if(i) i.focus(); }, 80); }
+  function closeSettings(){ modal.classList.remove("show"); }
+  function openKeyNeeded(){ needed.classList.add("show"); setTimeout(function(){ $("#neededEnterKey").focus(); }, 60); }
+  function closeKeyNeeded(){ needed.classList.remove("show"); }
+
+  function fillModelSelect(){
+    $("#modelSelect").innerHTML = MODELS.map(function(m){ return '<option value="' + m.id + '">' + m.label + '</option>'; }).join("");
+  }
+  function fillSizeSelect(){
+    const m = modelDef(modelId());
+    const sel = $("#sizeSelect");
+    if(!m.sizes.length){ sel.innerHTML = '<option value="">모델 기본값</option>'; sel.disabled = true; return; }
+    sel.disabled = false;
+    sel.innerHTML = m.sizes.map(function(s){ return '<option value="' + s + '">' + s + (s === "2K" ? " (권장)" : "") + '</option>'; }).join("");
+    sel.value = sizeFor(m);
+  }
+  function updateCostNote(){
+    const m = modelDef(modelId());
+    const s = sizeFor(m) || "1K";
+    const c = m.cost[s] || m.cost["1K"] || "—";
+    $("#costNote").innerHTML = "<b>장당 예상 비용</b> " + c + " (" + s + " · " + m.label.split(" —")[0] + ")"
+      + "<br>이미지 생성 모델은 Gemini API <b>무료 등급에서 제공되지 않습니다</b> — Google AI Studio에서 결제(유료 등급)를 연결한 키가 필요합니다. 결과 이미지에는 SynthID 워터마크가 포함됩니다.";
+  }
+  function syncSettings(){
+    const k = apiKey();
+    const inp = $("#apiKeyInput");
+    inp.value = ""; inp.type = "password";
+    inp.placeholder = k ? "저장된 키 " + maskKey(k) + " · 새 키를 붙여 넣으면 교체" : "AIza… 또는 AQ.Ab8… (Google AI Studio에서 발급)";
+    const st = $("#keyState");
+    if(k){ st.classList.add("saved"); st.innerHTML = '<i class="ok-dot"></i>저장됨 · ' + maskKey(k) + ' (이 브라우저에만 저장)'; }
+    else { st.classList.remove("saved"); st.innerHTML = '<i class="ok-dot"></i>저장된 키 없음 — 키를 넣고 저장을 누르세요'; }
+    fillModelSelect();
+    $("#modelSelect").value = modelId();
+    fillSizeSelect();
+    updateCostNote();
+    $("#deleteKey").style.display = k ? "" : "none";
+    $("#mapLive").textContent = k ? "연결됨" : "키 연결 후";
+  }
+  function updateStatusBadge(){
+    const pill = $("#statusPill"), txt = $("#statusTxt");
+    const k = apiKey();
+    if(k){
+      pill.classList.remove("warn"); pill.classList.add("ok");
+      txt.textContent = "Gemini API 연결됨";
+      pill.title = "키 저장됨 (" + maskKey(k) + ") · 클릭해 키·모델 변경";
+    } else {
+      pill.classList.remove("ok"); pill.classList.add("warn");
+      txt.textContent = "API 키 연결 필요 (클릭해 입력)";
+      pill.title = "Gemini API 키를 입력하면 업로드한 도면이 실제 조감도로 변환됩니다";
+    }
+    const m = modelDef(modelId());
+    const sz = sizeFor(m) || "1K";
+    $("#genNote").textContent = k
+      ? "Gemini " + m.label.split(" —")[0] + " · 실제 API 호출(" + sz + ", 장당 " + (m.cost[sz] || "—") + ")로 변환합니다"
+      : "지금은 샘플 미리보기만 가능합니다 · 상단 배지나 톱니 버튼에서 API 키를 입력하세요";
+  }
+
+  function saveKey(){
+    const v = $("#apiKeyInput").value.trim().replace(/\s+/g, "");
+    if(!v){
+      if(apiKey()){ closeSettings(); return; }
+      showToast("API 키를 입력해 주세요.");
+      $("#apiKeyInput").focus();
+      return;
+    }
+    /* AIza… / AQ.Ab8… 형식을 모두 허용 — 형식을 강제하지 않고 공백만 제거한다 */
+    const stored = lsSet(LS_KEYNAME, v);
+    lsSet(LS_MODEL, $("#modelSelect").value || MODELS[0].id);
+    if(!$("#sizeSelect").disabled && $("#sizeSelect").value) lsSet(LS_SIZE, $("#sizeSelect").value);
+    $("#apiKeyInput").value = "";
+    syncSettings(); updateStatusBadge();
+    closeSettings();
+    if(!stored) showToast("브라우저 저장이 막혀 이번 방문에만 키를 사용합니다(시크릿 모드일 수 있습니다).");
+    else if(v.length < 20) showToast("키가 짧습니다. AI Studio에서 복사한 값을 그대로 넣었는지 확인해 주세요.");
+    else showToast("키를 저장했습니다. 이제 '하이엔드 조감도 생성'을 누르면 실제 변환이 시작됩니다.");
+    const g = $("#generateBtn");
+    g.classList.add("pulse");
+    setTimeout(function(){ g.classList.remove("pulse"); }, 3200);
+    g.scrollIntoView({behavior:"smooth", block:"center"});
+  }
+
+  $("#statusPill").addEventListener("click", openSettings);
+  $("#openSettings").addEventListener("click", openSettings);
+  $("#closeSettings").addEventListener("click", closeSettings);
+  $("#settingsClose2").addEventListener("click", closeSettings);
+  $("#saveKey").addEventListener("click", saveKey);
+  $("#deleteKey").addEventListener("click", function(){
+    lsDel(LS_KEYNAME); syncSettings(); updateStatusBadge();
+    showToast("저장된 키를 삭제했습니다.");
+  });
+  $("#peekKey").addEventListener("click", function(){
+    const i = $("#apiKeyInput");
+    i.type = i.type === "password" ? "text" : "password";
+    i.focus();
+  });
+  $("#apiKeyInput").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); saveKey(); } });
+  $("#modelSelect").addEventListener("change", function(){
+    lsSet(LS_MODEL, this.value);
+    fillSizeSelect(); updateCostNote(); updateStatusBadge();
+  });
+  $("#sizeSelect").addEventListener("change", function(){
+    if(this.value) lsSet(LS_SIZE, this.value);
+    updateCostNote(); updateStatusBadge();
+  });
+  $("#neededEnterKey").addEventListener("click", function(){ closeKeyNeeded(); openSettings(); });
+  $("#neededSample").addEventListener("click", function(){ closeKeyNeeded(); samplePreview(); });
+  $("#closeNeeded").addEventListener("click", closeKeyNeeded);
+  $("#errRetry").addEventListener("click", function(){ hideErr(); generate(); });
+  $("#errSettings").addEventListener("click", function(){ hideErr(); openSettings(); });
+  [modal, needed].forEach(function(m){
+    m.addEventListener("click", function(e){ if(e.target === m) m.classList.remove("show"); });
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){ closeSettings(); closeKeyNeeded(); }
+  });
+  updateStatusBadge();
 
   /* ---------------- init ---------------- */
   $("#thumbHouse").src = SAMPLES.house.src;
