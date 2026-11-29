@@ -603,6 +603,7 @@ input[type="text"]::placeholder,textarea::placeholder{color:#A6B2C4}
     <div class="r">
       <a href="./">종합 홍보 홈</a>
       <a href="./archi-vision.html">2D→3D ARCHI VISION</a>
+      <a href="https://www.law.go.kr/" target="_blank" rel="noopener">법령 원문</a>
       <span>GOWOON SITE &amp; LAW ANALYZER · v1.0</span>
     </div>
   </div>
@@ -1360,6 +1361,7 @@ function renderReport(rep, meta){
   if(rep.source) footParts.push("<b>검토 자료</b> " + esc(rep.source));
   if(rep.note) footParts.push(esc(rep.note));
   footParts.push("본 분석서는 입력 자료에 근거한 실무 검토 의견이며 법적 효력이 없습니다. 최종 인허가 판단 전 관할 지자체 조례·고시 원문과 건축과 협의를 거치십시오.");
+  footParts.push('법령 원문은 <a href="https://www.law.go.kr/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">국가법령정보센터</a>에서 확인하십시오.');
   $("#rFoot").innerHTML = footParts.join(" · ");
 
   $("#reportActions").hidden = false;
