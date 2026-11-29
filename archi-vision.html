@@ -1095,12 +1095,12 @@ textarea.prompt:focus{outline:none;border-color:#B9CBEA;background:#fff}
     $("#enPrompt").value = pr.en;
     $("#koPrompt").value = pr.ko;
     $("#negPrompt").value = pr.neg;
-    fitTextareas();
 
     $("#loading").classList.remove("show");
     baWrap.style.display = "block";
     card.querySelector(".ba-foot").style.display = "flex";
     $$(".prompt-block").forEach(q=>q.style.display = "block");
+    fitTextareas();
     setSplit(50);
     card.scrollIntoView({behavior:"smooth", block:"nearest"});
 
@@ -1114,8 +1114,9 @@ textarea.prompt:focus{outline:none;border-color:#B9CBEA;background:#fff}
   /* ---------------- prompt field sizing ---------------- */
   function fitTextareas(){
     $$("textarea.prompt").forEach(ta=>{
+      if(!ta.offsetParent) return;   // skip while hidden
       ta.style.height = "auto";
-      ta.style.height = Math.max(ta.scrollHeight + 2, 64) + "px";
+      ta.style.height = Math.min(Math.max(ta.scrollHeight + 2, 64), 340) + "px";
     });
   }
   document.addEventListener("input", e=>{
