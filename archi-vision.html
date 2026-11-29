@@ -617,9 +617,9 @@ textarea.prompt:focus{outline:none;border-color:#B9CBEA;background:#fff}
     {ko:"장난감 같은 축척", en:"toy-like scale"}
   ];
   const PURPOSE = {
-    brochure:     {ko:"분양 브로슈어용",       en:"for a premium sales brochure, aspirational marketing quality", img:"assets/archi_sample_brochure.png",     tag:"분양 브로슈어 퀄리티", defaults:{material:"stone", light:"golden"}},
-    presentation: {ko:"건축사무소 발표용",     en:"for an architecture firm presentation board, precise and professional", img:"assets/archi_sample_presentation.png", tag:"발표용 보드 퀄리티", defaults:{material:"wood", light:"day"}},
-    realistic:    {ko:"실사 기반 렌더링",      en:"photorealistic site-accurate rendering with true materials and context", img:"assets/archi_sample_presentation.png", tag:"실사 기반 렌더", defaults:{material:"concrete", light:"day"}}
+    brochure:     {ko:"분양 브로슈어용",       en:"for a premium sales brochure, aspirational marketing quality", img:"assets/archi_sample_brochure.jpg", full:"assets/archi_sample_brochure.png",     tag:"분양 브로슈어 퀄리티", defaults:{material:"stone", light:"golden"}},
+    presentation: {ko:"건축사무소 발표용",     en:"for an architecture firm presentation board, precise and professional", img:"assets/archi_sample_presentation.jpg", full:"assets/archi_sample_presentation.png", tag:"발표용 보드 퀄리티", defaults:{material:"wood", light:"day"}},
+    realistic:    {ko:"실사 기반 렌더링",      en:"photorealistic site-accurate rendering with true materials and context", img:"assets/archi_sample_presentation.jpg", full:"assets/archi_sample_presentation.png", tag:"실사 기반 렌더", defaults:{material:"concrete", light:"day"}}
   };
   const VIEW = {
     bird: {ko:"하이엔드 조감도", en:"bird's-eye aerial view at a 40–45° angle, full massing and surrounding context visible", short:"Bird's-eye"},
@@ -1089,7 +1089,7 @@ textarea.prompt:focus{outline:none;border-color:#B9CBEA;background:#fff}
     document.documentElement.style.setProperty("--render-filter", LIGHT[state.opts.light].filter);
     $("#beforeImg").src = state.plan.src;
     $("#renderTag").textContent = p.tag + " · " + VIEW[state.opts.view].short;
-    $("#dlRender").href = p.img;
+    $("#dlRender").href = p.full;
 
     const pr = buildPrompts();
     $("#enPrompt").value = pr.en;
