@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GOWOON SITE &amp; LAW ANALYZER | 토지 이용 규제·건축 제한 종합 분석</title>
+<meta name="description" content="고운종합건축사사무소 GOWOON SITE &amp; LAW ANALYZER. 지구단위계획 지침·토지이용계획확인원·건축법규를 입력하면 건폐율·용적률·허용용도 등 8개 항목 요약표와 건축사 실무 검토 의견을 정리해 주는 분석 스튜디오.">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="author" content="주식회사 고운종합건축사사무소">
+<meta property="og:title" content="GOWOON SITE &amp; LAW ANALYZER | 토지 이용 규제·건축 제한 종합 분석">
+<meta property="og:description" content="지침·법규 자료를 붙여넣으면 핵심 건축 제한사항 8개 항목표와 실무 검토 의견을 A4 보고서로 정리합니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2440'/%3E%3Cpath d='M18 44V20h10v24H18zm18 0V28h10v16H36z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0E1B2C;
+  --navy:#0F2440;
+  --blue:#2457D6;
+  --blue-dark:#1B45AE;
+  --blue-tint:#EEF3FF;
+  --bg:#F5F7FB;
+  --card:#FFFFFF;
+  --line:#E3E8F1;
+  --line-soft:#EDF1F7;
+  --muted:#5D6C82;
+  --muted-2:#8B99AC;
+  --ok:#128B62;
+  --warn:#B26A12;
+  --radius:18px;
+  --shadow-sm:0 1px 2px rgba(15,36,64,.05), 0 8px 24px -12px rgba(15,36,64,.18);
+  --shadow-md:0 2px 6px rgba(15,36,64,.05), 0 24px 48px -28px rgba(15,36,64,.32);
+  --maxw:1240px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:15px;line-height:1.6;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line-soft)}
+.head-in{display:flex;align-items:center;gap:14px;height:66px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;min-width:0}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--navy);display:grid;place-items:center;flex:none;box-shadow:0 6px 14px -8px rgba(15,36,64,.6)}
+.logo svg{width:20px;height:20px;display:block}
+.brand-txt{min-width:0}
+.brand-txt b{display:block;font-size:15px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.brand-txt span{display:block;font-size:10.5px;letter-spacing:.16em;color:var(--muted-2);font-weight:600;text-transform:uppercase;white-space:nowrap}
+.head-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.status-pill{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;background:#FFF6ED;border:1px solid #F3D9BF;color:#8F5414;font-size:12.5px;font-weight:600;white-space:nowrap;transition:.16s}
+.status-pill:hover{border-color:#EBC7A2}
+.status-pill.ok{background:#EDF9F3;border-color:#C4E8D6;color:#0F7B57}
+.status-pill.ok:hover{border-color:#A9DCC4}
+.status-pill .dot{width:7px;height:7px;border-radius:50%;background:#E08A2E;box-shadow:0 0 0 3px rgba(224,138,46,.16);flex:none}
+.status-pill.ok .dot{background:var(--ok);box-shadow:0 0 0 3px rgba(18,139,98,.16)}
+.icon-btn{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;border:1px solid var(--line);background:#fff;color:var(--navy);transition:.16s}
+.icon-btn:hover{background:#F7F9FD;border-color:#CFD9E8}
+.icon-btn svg{width:18px;height:18px}
+
+/* ---------- hero ---------- */
+.hero{padding:42px 0 8px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.18em;color:var(--blue);text-transform:uppercase}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:var(--blue);display:block}
+.hero h1{margin:14px 0 0;font-size:clamp(26px,4.2vw,40px);line-height:1.22;letter-spacing:-.035em;font-weight:800;color:var(--navy)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{margin:14px 0 0;max-width:680px;color:var(--muted);font-size:15px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{font-size:12.5px;font-weight:600;color:#33445B;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px}
+.tag i{width:5px;height:5px;border-radius:50%;background:var(--blue);display:block}
+
+/* ---------- layout ---------- */
+.studio{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.18fr);gap:20px;padding:28px 0 8px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.card-h{display:flex;align-items:center;gap:10px;padding:18px 20px 0;flex-wrap:wrap}
+.num{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--blue);background:var(--blue-tint);border-radius:7px;padding:3px 7px;flex:none}
+.card-h h2{margin:0;font-size:15.5px;font-weight:750;letter-spacing:-.02em;color:var(--navy)}
+.card-h .hint{margin-left:auto;font-size:12px;color:var(--muted-2)}
+.card-b{padding:16px 20px 20px}
+
+/* ---------- fields ---------- */
+.field{margin-top:14px}
+.field:first-child{margin-top:0}
+.field > label,.field > .lbl{display:block;font-size:12.3px;font-weight:700;color:#33445B;margin-bottom:7px;letter-spacing:-.01em}
+.field > label small{font-weight:500;color:var(--muted-2);margin-left:5px;font-size:11.3px}
+input[type="text"],textarea{
+  width:100%;border:1px solid var(--line);border-radius:11px;background:#fff;padding:0 12px;
+  font-size:13.5px;color:var(--ink);font-family:inherit;letter-spacing:-.01em;transition:.14s
+}
+input[type="text"]{height:44px}
+textarea{padding:11px 12px;line-height:1.68;resize:vertical;min-height:120px}
+input[type="text"]:focus,textarea:focus{outline:none;border-color:#9DB6E4;box-shadow:0 0 0 3px rgba(36,87,214,.1)}
+input[type="text"]::placeholder,textarea::placeholder{color:#A6B2C4}
+
+.seg{display:flex;flex-wrap:wrap;gap:7px}
+.seg button{
+  height:36px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:#fff;
+  font-size:12.6px;font-weight:650;color:#42536B;transition:.14s;display:inline-flex;align-items:center;gap:6px
+}
+.seg button:hover{border-color:#B9CBEA;background:#FAFBFE}
+.seg button.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 8px 16px -12px rgba(15,36,64,.9)}
+
+/* ---------- drop ---------- */
+.drop{
+  position:relative;border:1.5px dashed #C9D5E8;border-radius:14px;background:
+    linear-gradient(#fff,#fff) padding-box,
+    repeating-linear-gradient(45deg,#F7F9FD 0 10px,#fff 10px 20px);
+  transition:.18s;padding:24px 18px;text-align:center;cursor:pointer
+}
+.drop:hover{border-color:#9DB6E4;background:linear-gradient(#FCFDFF,#FCFDFF)}
+.drop.dragover{border-color:var(--blue);background:var(--blue-tint)}
+.drop.shake{animation:shake .34s}
+@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.drop svg{width:32px;height:32px;color:var(--blue);margin:0 auto 9px;display:block}
+.drop b{display:block;font-size:13.6px;color:var(--navy);font-weight:700}
+.drop small{display:block;margin-top:5px;font-size:11.8px;color:var(--muted-2)}
+.drop input[type="file"]{display:none}
+
+.files{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.file-chip{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:10px;background:#FAFBFE;padding:8px 10px}
+.file-chip .fi{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--blue-tint);color:var(--blue);font-size:10px;font-weight:800;flex:none;letter-spacing:.02em}
+.file-chip .fi.pdf{background:#FDEEEA;color:#B4451F}
+.file-chip .fi.img{background:#EDF9F3;color:#0F7B57}
+.file-chip .fn{font-size:12.4px;font-weight:600;color:#33445B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-chip .fs{margin-left:auto;font-size:11.3px;color:var(--muted-2);flex:none}
+.file-chip .fx{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:var(--muted-2);flex:none}
+.file-chip .fx:hover{background:#EFF3F9;color:#B4451F}
+.file-chip .fx svg{width:13px;height:13px}
+
+/* ---------- samples ---------- */
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.sample{display:flex;align-items:flex-start;gap:9px;text-align:left;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;transition:.16s}
+.sample:hover{border-color:#B9CBEA;box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.sample.on{border-color:var(--blue);background:var(--blue-tint);box-shadow:0 0 0 3px rgba(36,87,214,.08)}
+.sample .sn{width:20px;height:20px;border-radius:6px;background:#EEF3FF;color:var(--blue);font-size:10.5px;font-weight:800;display:grid;place-items:center;flex:none;margin-top:1px}
+.sample .st{min-width:0}
+.sample .st b{display:block;font-size:12.2px;font-weight:700;color:var(--navy);line-height:1.35}
+.sample .st span{display:block;font-size:10.8px;color:var(--muted-2);margin-top:2px;line-height:1.4}
+
+.ta-head{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.ta-head .lbl{margin:0;flex:none}
+.ta-head .count{margin-left:auto;font-size:11.2px;color:var(--muted-2);font-variant-numeric:tabular-nums}
+.ta-head .clear{font-size:11.4px;font-weight:650;color:var(--muted);padding:3px 8px;border-radius:7px}
+.ta-head .clear:hover{background:#F2F5FA;color:var(--navy)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 16px;border-radius:10px;font-size:13.5px;font-weight:650;letter-spacing:-.01em;transition:.16s;border:1px solid transparent;white-space:nowrap}
+.btn svg{width:15px;height:15px}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 18px -10px rgba(36,87,214,.9)}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--navy)}
+.btn-ghost:hover{background:#F7F9FD;border-color:#CFD9E8}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:#0A1B31}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.gen-btn{width:100%;height:46px;font-size:14.5px;font-weight:750;margin-top:16px}
+.gen-btn.pulse{animation:btnPulse 1.5s ease 2}
+@keyframes btnPulse{0%,100%{box-shadow:0 14px 30px -16px rgba(36,87,214,.95)}50%{box-shadow:0 0 0 7px rgba(36,87,214,.15),0 14px 30px -16px rgba(36,87,214,.95)}}
+.gen-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.gen-row .btn{height:38px;font-size:12.6px}
+.gen-note{margin:10px 0 0;font-size:11.6px;color:var(--muted-2);line-height:1.6;text-align:center}
+
+/* free chat */
+.free-box{margin-top:14px;border:1px solid #DDE6F7;background:linear-gradient(180deg,#F8FAFF,#FFFFFF);border-radius:13px;padding:12px}
+.free-head{font-size:12.2px;font-weight:750;color:var(--navy);display:flex;align-items:center;gap:7px;flex-wrap:wrap;letter-spacing:-.01em}
+.free-badge{font-size:10.2px;font-weight:800;letter-spacing:.02em;color:#1B45AE;background:#E7EEFF;border-radius:5px;padding:2px 6px}
+.free-head small{font-weight:500;font-size:10.8px;color:var(--muted-2);margin-left:auto}
+.free-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.free-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 10px;border-radius:10px;font-size:12.2px;font-weight:700;line-height:1.3;letter-spacing:-.015em;color:#fff;text-align:center;text-decoration:none;cursor:pointer;transition:transform .16s,box-shadow .16s,filter .16s}
+.free-btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.free-btn:active{transform:none}
+.free-btn.gemini{background:linear-gradient(135deg,#2C60E0,#8B5CF6);box-shadow:0 10px 22px -14px rgba(60,90,220,.95)}
+.free-btn.chatgpt{background:linear-gradient(135deg,#111C2E,#0E7C63);box-shadow:0 10px 22px -14px rgba(15,23,42,.9)}
+.free-btn .ico{font-size:13.5px;line-height:1;flex:none}
+.free-btn.done{filter:brightness(1.12)}
+.free-note{margin:9px 0 0;font-size:11.2px;color:var(--muted-2);line-height:1.6}
+.free-note b{color:#33445B}
+.free-fallback{margin-top:9px}
+.free-fallback textarea{min-height:86px;font-size:11.6px}
+.free-box.compact{background:#FAFBFE;border-color:var(--line);padding:10px}
+.free-box.compact .free-btn{min-height:36px;font-size:11.4px;padding:6px 8px}
+.free-box.compact .free-btns{grid-template-columns:1fr}
+.free-box.compact .free-head{margin-bottom:2px}
+
+/* ---------- result ---------- */
+.result .card-b{padding-top:14px}
+.empty{
+  border:1.5px dashed #DDE4F0;border-radius:14px;padding:38px 22px;text-align:center;background:
+    linear-gradient(#fff,#fff) padding-box, repeating-linear-gradient(45deg,#F8FAFD 0 10px,#fff 10px 20px)
+}
+.empty svg{width:44px;height:44px;color:#B7C6DE;margin:0 auto 12px}
+.empty b{display:block;font-size:14px;color:var(--navy);font-weight:700}
+.empty p{margin:7px auto 0;max-width:420px;font-size:12.4px;color:var(--muted);line-height:1.65}
+.empty ul{margin:14px auto 0;max-width:400px;padding:0;list-style:none;text-align:left;display:flex;flex-direction:column;gap:6px}
+.empty li{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+.empty li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue);flex:none;margin-top:7px}
+
+.loading{display:none;padding:26px 10px 30px;text-align:center}
+.loading.show{display:block}
+.loading .ring{width:44px;height:44px;margin:0 auto 16px;border-radius:50%;border:3px solid #E4EAF5;border-top-color:var(--blue);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading .msg{font-size:13.4px;font-weight:700;color:var(--navy)}
+.loading .sub{margin-top:6px;font-size:11.8px;color:var(--muted-2)}
+.loading .bar{margin:16px auto 0;max-width:320px;height:6px;border-radius:99px;background:#EDF1F7;overflow:hidden}
+.loading .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2C60E0,#8B5CF6);transition:width .45s ease}
+
+.err-card{display:none;border:1px solid #F4D9C7;background:#FFF9F5;border-radius:13px;padding:14px 15px;margin-bottom:14px}
+.err-card.show{display:block}
+.err-card h4{margin:0;font-size:13.5px;font-weight:750;color:#93380F;display:flex;align-items:center;gap:7px;letter-spacing:-.01em}
+.err-card h4 svg{width:16px;height:16px;flex:none}
+.err-card p{margin:7px 0 0;font-size:12.4px;color:#7A4B2C;line-height:1.65}
+.err-card .err-actions{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.err-card .err-actions .btn{height:33px;padding:0 12px;font-size:12.3px}
+.err-raw{margin:10px 0 0;font-size:10.8px;line-height:1.55;color:#95705A;background:#fff;border:1px solid #F3E2D6;border-radius:8px;padding:8px 10px;white-space:pre-wrap;word-break:break-word;max-height:96px;overflow:auto;font-family:ui-monospace,Menlo,Consolas,monospace}
+.err-card .free-box.compact{margin-top:11px}
+
+/* ---------- report ---------- */
+.report{display:none}
+.report.show{display:block}
+.r-head{border-bottom:2px solid var(--navy);padding-bottom:14px}
+.r-brand{font-size:10.6px;font-weight:800;letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
+.r-head h2{margin:8px 0 0;font-size:19px;line-height:1.35;letter-spacing:-.03em;color:var(--navy);font-weight:800}
+.r-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.r-meta span{font-size:11.4px;font-weight:600;color:#33445B;background:#F4F7FC;border:1px solid var(--line-soft);border-radius:6px;padding:3px 8px}
+.r-meta span.tag-sample{background:#FFF6ED;border-color:#F3D9BF;color:#8F5414}
+.r-summary{margin:12px 0 0;font-size:13px;line-height:1.72;color:#2A3B52;background:#F8FAFE;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:10px 12px}
+.sec-t{margin:22px 0 9px;font-size:13.6px;font-weight:800;letter-spacing:-.02em;color:var(--navy);display:flex;align-items:center;gap:8px}
+.sec-t::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--blue);display:block}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+.rtable{width:100%;border-collapse:collapse;font-size:12.4px;line-height:1.6;min-width:560px}
+.rtable th{background:var(--navy);color:#fff;font-size:11.6px;font-weight:700;letter-spacing:-.01em;text-align:left;padding:9px 11px;border:1px solid #1C3457;vertical-align:middle}
+.rtable th:first-child{border-radius:9px 0 0 0;width:98px}
+.rtable th:last-child{border-radius:0 9px 0 0}
+.rtable td{border:1px solid var(--line);padding:10px 11px;vertical-align:top;color:#2A3B52}
+.rtable td.k{width:98px;font-weight:750;color:var(--navy);background:#F7F9FD;white-space:nowrap;font-size:12.2px}
+.rtable tbody tr:nth-child(even) td:not(.k){background:#FCFDFF}
+.rtable td p{margin:0 0 5px}
+.rtable td p:last-child{margin-bottom:0}
+.rtable td p.bul{position:relative;padding-left:9px}
+.rtable td p.bul::before{content:"";position:absolute;left:0;top:8px;width:3px;height:3px;border-radius:50%;background:#9FB0C8}
+.miss{display:inline-block;font-size:11.2px;font-weight:650;color:#8F5414;background:#FFF6ED;border:1px solid #F3D9BF;border-radius:6px;padding:2px 7px;line-height:1.5}
+.opins{display:grid;gap:10px}
+.opin{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#fff;border-left:3px solid var(--blue)}
+.opin.good{border-left-color:#128B62;background:#FAFEFC}
+.opin.risk{border-left-color:#D9741F;background:#FFFCF8}
+.opin.check{border-left-color:#5C6BC0;background:#FBFCFF}
+.opin h4{margin:0 0 8px;font-size:12.9px;font-weight:750;color:var(--navy);letter-spacing:-.01em}
+.opin ul{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.opin li{font-size:12.3px;line-height:1.66;color:#33455C;position:relative;padding-left:11px}
+.opin li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:#9FB0C8}
+.r-foot{margin-top:16px;border-top:1px dashed var(--line);padding-top:10px;font-size:10.9px;line-height:1.65;color:var(--muted-2)}
+.r-foot b{color:var(--muted);font-weight:650}
+.report-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.report-actions[hidden]{display:none}
+.report-actions .btn{height:42px;font-size:12.8px}
+
+/* ---------- how ---------- */
+.how{padding:36px 0 10px}
+.how h2{font-size:13px;font-weight:750;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;margin:0 0 14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.step .n{font-size:11px;font-weight:800;color:var(--blue)}
+.step b{display:block;margin-top:6px;font-size:13.5px;color:var(--navy);font-weight:700}
+.step p{margin:5px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 34px;background:#fff}
+.foot-in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;font-size:12px;color:var(--muted-2)}
+.foot-in b{color:var(--navy);font-weight:700}
+.foot-in .r{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap}
+.foot-in a{color:var(--muted);text-decoration:none}
+.foot-in a:hover{color:var(--blue)}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,22,40,.5);backdrop-filter:blur(3px)}
+.modal.show{display:flex}
+.modal-card{width:100%;max-width:470px;background:#fff;border-radius:16px;box-shadow:var(--shadow-md);max-height:90vh;overflow:auto}
+.modal-h{display:flex;align-items:flex-start;gap:12px;padding:20px 20px 0}
+.modal-h h3{margin:0;font-size:16px;font-weight:750;color:var(--navy);letter-spacing:-.02em}
+.modal-h p{margin:5px 0 0;font-size:12.3px;color:var(--muted);line-height:1.6}
+.modal-x{margin-left:auto;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--muted);flex:none}
+.modal-x:hover{background:#F2F5FA;color:var(--navy)}
+.modal-b{padding:16px 20px 20px}
+.modal-f{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.modal-f .btn{flex:1;min-width:120px}
+.field .key-row{display:flex;gap:8px;align-items:center}
+.field input[type="password"]{
+  flex:1;min-width:0;height:44px;border:1px solid var(--line);border-radius:11px;background:#fff;padding:0 12px;
+  font-size:13px;color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em
+}
+.field input[type="password"]::placeholder{font-family:inherit;font-size:12.2px;color:#A6B2C4;letter-spacing:-.01em}
+.field input[type="password"]:focus{outline:none;border-color:#9DB6E4;box-shadow:0 0 0 3px rgba(36,87,214,.1)}
+.peek{width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:11px;background:#fff;display:grid;place-items:center;color:var(--muted);transition:.14s}
+.peek:hover{background:#F7F9FD;color:var(--navy)}
+.peek svg{width:17px;height:17px}
+.key-state{margin-top:8px;font-size:11.8px;font-weight:650;color:var(--muted);display:flex;align-items:center;gap:7px}
+.key-state .ok-dot{width:7px;height:7px;border-radius:50%;background:#C9D5E8;flex:none}
+.key-state.saved{color:#0F7B57}
+.key-state.saved .ok-dot{background:var(--ok);box-shadow:0 0 0 3px rgba(18,139,98,.14)}
+.field select{width:100%;height:42px;border:1px solid var(--line);border-radius:11px;background:#fff;padding:0 8px;font-size:12.4px;font-weight:600;color:#33445B}
+.field small{display:block;margin-top:8px;font-size:11.2px;color:var(--muted-2);line-height:1.65}
+.field small b{color:#33445B}
+.help-line{margin:12px 0 0;font-size:11.5px;color:var(--muted);line-height:1.7}
+.help-line a{color:var(--blue);font-weight:650;text-decoration:none}
+.help-line a:hover{text-decoration:underline}
+.field-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+.needed-list{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.needed-list li{font-size:12.4px;color:#33455C;line-height:1.6;display:flex;gap:8px;align-items:flex-start;background:#F8FAFE;border:1px solid var(--line-soft);border-radius:9px;padding:9px 11px}
+.needed-list li b{color:var(--navy)}
+.needed-list .ic{flex:none;font-size:13px;line-height:1.5}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:200;background:#0F2440;color:#fff;font-size:12.8px;font-weight:600;padding:11px 18px;border-radius:11px;box-shadow:0 18px 40px -18px rgba(15,36,64,.9);opacity:0;pointer-events:none;transition:.24s;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .studio{grid-template-columns:1fr;gap:16px}
+  .hero{padding:30px 0 4px}
+  .steps{grid-template-columns:1fr}
+  .status-pill span.txt{display:none}
+  .status-pill{padding:0 10px}
+}
+@media (max-width:620px){
+  .wrap{padding:0 15px}
+  .card-h{padding:16px 16px 0}
+  .card-b{padding:14px 16px 18px}
+  .samples{grid-template-columns:1fr}
+  .free-btns{grid-template-columns:1fr}
+  .gen-row{grid-template-columns:1fr}
+  .report-actions{grid-template-columns:1fr}
+  .hero h1{letter-spacing:-.03em}
+  .brand-txt span{display:none}
+  .r-head h2{font-size:17px}
+}
+
+/* ---------- print (A4) ---------- */
+@media print{
+  @page{size:A4;margin:13mm 12mm}
+  html,body{background:#fff!important}
+  body{font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .site-head,.hero,.how,.site-foot,.modal,.toast,
+  .studio > .col.left,.empty,.loading,.err-card,
+  .report-actions,.free-box,.r-meta .tag-sample{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .studio{display:block;padding:0;margin:0}
+  .result{border:0!important;box-shadow:none!important;border-radius:0!important;background:#fff!important}
+  .result .card-h{display:none!important}
+  .result .card-b{padding:0!important}
+  body.has-report .report{display:block!important}
+  .r-head{border-bottom:1.5pt solid #0F2440;padding-bottom:6pt}
+  .r-brand{font-size:7.5pt}
+  .r-head h2{font-size:15pt;margin-top:3pt}
+  .r-meta{margin-top:5pt;gap:3pt}
+  .r-meta span{font-size:8pt;padding:1pt 4pt;border:0;background:#F1F4F9}
+  .r-summary{font-size:9pt;padding:6pt 8pt;margin-top:7pt}
+  .sec-t{font-size:10.5pt;margin:12pt 0 5pt;break-after:avoid}
+  .tbl-scroll{overflow:visible!important;border-radius:0}
+  .rtable{min-width:0;font-size:8.4pt;line-height:1.45}
+  .rtable th{background:#0F2440!important;color:#fff!important;padding:4pt 6pt;font-size:8.2pt}
+  .rtable td{padding:4.5pt 6pt;border:.5pt solid #D5DCE8}
+  .rtable td.k{width:62pt;font-size:8.4pt}
+  .rtable tr{break-inside:avoid}
+  .miss{font-size:8pt;padding:1pt 4pt;background:#FFF6ED!important}
+  .opin{break-inside:avoid;padding:8pt 9pt;margin-bottom:5pt;border:.5pt solid #D5DCE8;border-left:2.5pt solid #2457D6}
+  .opin h4{font-size:9.4pt;margin-bottom:4pt}
+  .opin li{font-size:8.6pt;line-height:1.5}
+  .opins{display:block}
+  .r-foot{font-size:7.6pt;margin-top:9pt}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="./" aria-label="고운종합건축사사무소 홈">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 20V9.6L12 4l8 5.6V20h-6v-6H10v6H4Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-txt">
+        <b>고운종합건축사사무소</b>
+        <span>GOWOON SITE &amp; LAW ANALYZER</span>
+      </span>
+    </a>
+    <div class="head-right">
+      <button class="status-pill" id="keyPill" type="button" title="Gemini API 키 설정">
+        <i class="dot"></i><span class="txt" id="keyPillTxt">Gemini 키 필요</span>
+      </button>
+      <button class="icon-btn" id="openSettings" type="button" aria-label="API 키 설정">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v2.1M12 18.7v2.1M3.2 12h2.1M18.7 12h2.1M5.8 5.8l1.5 1.5M16.7 16.7l1.5 1.5M18.2 5.8l-1.5 1.5M7.3 16.7l-1.5 1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <span class="eyebrow">Site &amp; Law Analyzer</span>
+    <h1>토지 이용 규제 · 건축 제한<br><em>종합 분석서</em></h1>
+    <p>지구단위계획 지침, 토지이용계획확인원, 건축법규 조항을 올리면 건폐율·용적률·용도·높이·후퇴·조경·주차 8개 항목을 한 장의 표로 정리하고, 설계에 바로 반영할 실무 검토 의견을 함께 제시합니다.</p>
+    <div class="hero-tags">
+      <span class="tag"><i></i>8개 항목 고정 요약표</span>
+      <span class="tag"><i></i>독소 조항 · 인센티브 해석</span>
+      <span class="tag"><i></i>A4 인쇄 · 마크다운 복사</span>
+      <span class="tag"><i></i>PDF · 이미지 · 텍스트 입력</span>
+    </div>
+  </section>
+
+  <div class="wrap studio">
+    <!-- ============ 입력 ============ -->
+    <div class="col">
+      <section class="card" id="inputCard">
+        <div class="card-h"><span class="num">A</span><h2>검토 자료 입력</h2><span class="hint">자료 1건 이상</span></div>
+        <div class="card-b">
+
+          <div class="field">
+            <label for="siteName">검토 대상 필지명 <small>선택</small></label>
+            <input id="siteName" type="text" placeholder="예) 세종 다정동 C2-3블록 / 음성 금왕읍 ○○리 산 00" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <span class="lbl">검토 목적</span>
+            <div class="seg" id="purposeSeg" role="group" aria-label="검토 목적">
+              <button type="button" class="on" data-p="신축 규모검토">신축 규모검토</button>
+              <button type="button" data-p="용도변경·인허가">용도변경·인허가</button>
+              <button type="button" data-p="사업성 사전검토">사업성 사전검토</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="lbl">자료 파일 <small>PDF · JPG · PNG · TXT (최대 5개)</small></span>
+            <div class="drop" id="drop" tabindex="0" role="button" aria-label="파일 선택 또는 끌어다 놓기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" stroke-linecap="round"/></svg>
+              <b>파일을 끌어다 놓거나 눌러서 선택</b>
+              <small>토지이용계획확인원 캡처·지침 PDF·메모 TXT 모두 가능</small>
+              <input type="file" id="fileInput" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md,.csv">
+            </div>
+            <div class="files" id="fileList"></div>
+          </div>
+
+          <div class="field">
+            <span class="lbl">샘플 자료 원클릭 <small>바로 테스트</small></span>
+            <div class="samples">
+              <button class="sample" id="sample0" type="button" data-s="0">
+                <span class="sn">①</span>
+                <span class="st"><b>세종시 지구단위계획<br>근린상업용지 지침</b><span>건폐율·용적률·가로활성화선</span></span>
+              </button>
+              <button class="sample" id="sample1" type="button" data-s="1">
+                <span class="sn">②</span>
+                <span class="st"><b>충청권 계획관리지역<br>부지 지침</b><span>창고·공장·경사지·후퇴선</span></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="ta-head">
+              <span class="lbl">지침 · 법규 텍스트 직접 붙여넣기</span>
+              <span class="count" id="textCount">0자</span>
+              <button class="clear" id="clearText" type="button">지우기</button>
+            </div>
+            <textarea id="docText" rows="9" placeholder="지구단위계획 시행지침, 조례 발췌, 토지이용계획확인원 내용, 건축법 조항 등을 그대로 붙여넣으세요.&#10;&#10;예) 제12조(건폐율) 건폐율은 60% 이하로 한다. 대지면적의 5% 이상을 공개공지로 조성하는 경우 6퍼센트포인트 이내에서 완화할 수 있다."></textarea>
+          </div>
+
+          <button class="btn btn-primary gen-btn" id="genBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19V6.5A1.5 1.5 0 0 1 5.5 5H10l2 2.5h6.5A1.5 1.5 0 0 1 20 9v10H4Z" stroke-linejoin="round"/><path d="M8.5 14.5h7" stroke-linecap="round"/></svg>
+            종합 분석서 생성
+          </button>
+          <div class="gen-row">
+            <button class="btn btn-ghost" id="samplePreviewBtn" type="button">📄 샘플 분석서 미리보기</button>
+            <button class="btn btn-ghost" id="demoOtherBtn" type="button">🔁 다른 샘플로 보기</button>
+          </div>
+          <p class="gen-note" id="genNote">Gemini API 키를 연결하면 실제 입력 자료로 분석합니다 · 키 없이도 샘플 미리보기와 무료 Gemini 연동이 가능합니다</p>
+
+          <div class="free-box" id="freeBoxMain">
+            <div class="free-head">
+              무료 Gemini로 분석하기
+              <span class="free-badge">API 키 불필요</span>
+              <small>자료 복사 + 바로 열기</small>
+            </div>
+            <div class="free-btns">
+              <a class="free-btn gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-free="gemini"><span class="ico" aria-hidden="true">✨</span>✨ 프롬프트+자료 전체 복사 + Gemini 열기</a>
+              <a class="free-btn chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener" data-free="chatgpt"><span class="ico" aria-hidden="true">💬</span>💬 복사 + ChatGPT 열기</a>
+            </div>
+            <p class="free-note">지침 원문과 <b>지정 출력 양식(8개 항목표·의견 3카드)</b>이 담긴 완성 프롬프트가 복사됩니다. PDF·이미지는 열린 창에 <b>직접 첨부</b>하고 붙여넣으면 바로 시작됩니다.</p>
+            <div class="free-fallback" id="freeFallback" hidden>
+              <textarea id="freeFallbackTa" readonly aria-label="직접 복사할 프롬프트"></textarea>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ 결과 ============ -->
+    <div class="col">
+      <section class="card result" id="resultCard">
+        <div class="card-h"><span class="num">B</span><h2>종합 분석서</h2><span class="hint" id="reportTag">대기</span></div>
+        <div class="card-b">
+
+          <div class="err-card" id="errCard" role="alert">
+            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5" stroke-linecap="round"/><circle cx="12" cy="16.4" r=".9" fill="currentColor" stroke="none"/></svg><span id="errTitle">분석에 실패했습니다</span></h4>
+            <p id="errMsg"></p>
+            <div class="err-raw" id="errRaw" hidden></div>
+            <div class="err-actions">
+              <button class="btn btn-primary" id="errRetry" type="button">다시 시도</button>
+              <button class="btn btn-ghost" id="errSettings" type="button">키 · 모델 설정</button>
+              <button class="btn btn-ghost" id="errSample" type="button">📄 샘플 분석서 보기</button>
+            </div>
+            <div class="free-box compact">
+              <div class="free-head">키·한도 문제 없이 무료로 계속하기<span class="free-badge">무료</span></div>
+              <div class="free-btns">
+                <a class="free-btn gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-free="gemini"><span class="ico" aria-hidden="true">✨</span>✨ 프롬프트+자료 전체 복사 + Gemini 열기</a>
+                <a class="free-btn chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener" data-free="chatgpt"><span class="ico" aria-hidden="true">💬</span>💬 복사 + ChatGPT 열기</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="loading" id="loading">
+            <div class="ring"></div>
+            <div class="msg" id="loadMsg">자료 구조 파악 중…</div>
+            <div class="sub" id="loadSub">조항 → 수치 → 실무 해석</div>
+            <div class="bar"><i id="barFill"></i></div>
+          </div>
+
+          <div class="empty" id="empty">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 40V12.5A2.5 2.5 0 0 1 11.5 10h13l4 5h8A2.5 2.5 0 0 1 39 17.5V40H9Z" stroke-linejoin="round"/><path d="M16 24.5h16M16 30.5h11M16 36.5h7" stroke-linecap="round"/></svg>
+            <b>아직 분석서가 없습니다</b>
+            <p>왼쪽에 자료를 올리고 <b>종합 분석서 생성</b>을 누르면 이 자리에 8개 항목 요약표와 실무 검토 의견 3카드가 나타납니다.</p>
+            <ul>
+              <li>키가 없으면 <b>샘플 분석서 미리보기</b>로 완성본을 먼저 확인하세요</li>
+              <li>실제 분석은 <b>Gemini API 연동</b> 또는 <b>무료 Gemini·ChatGPT 복사 연동</b>으로 진행됩니다</li>
+            </ul>
+          </div>
+
+          <article class="report" id="report" aria-live="polite">
+            <header class="r-head">
+              <div class="r-brand">고운종합건축사사무소 · GOWOON SITE &amp; LAW ANALYZER</div>
+              <h2>🏛️ 토지 이용 규제 및 건축 제한 종합 분석서</h2>
+              <div class="r-meta" id="rMeta"></div>
+              <p class="r-summary" id="rSummary"></p>
+            </header>
+
+            <h3 class="sec-t">1. 핵심 건축 제한사항 요약표</h3>
+            <div class="tbl-scroll">
+              <table class="rtable">
+                <colgroup><col style="width:98px"><col><col></colgroup>
+                <thead>
+                  <tr><th>구분</th><th>지침 기준 (문서 상 수치 및 조항)</th><th>실무 적용 포인트 (설계 시 주의사항 및 인센티브)</th></tr>
+                </thead>
+                <tbody id="rRows"></tbody>
+              </table>
+            </div>
+
+            <h3 class="sec-t">2. 건축사 실무 설계 검토 의견</h3>
+            <div class="opins">
+              <div class="opin good"><h4>💡 건물 규모 및 사업성 장점</h4><ul id="rStrength"></ul></div>
+              <div class="opin risk"><h4>⚠️ 독소 조항 및 인허가 위험 요인</h4><ul id="rRisk"></ul></div>
+              <div class="opin check"><h4>🔍 추가 확인 필요 사항</h4><ul id="rCheck"></ul></div>
+            </div>
+
+            <div class="r-foot" id="rFoot"></div>
+          </article>
+
+          <div class="report-actions" id="reportActions" hidden>
+            <button class="btn btn-navy" id="printBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 9V4h10v5" stroke-linejoin="round"/><rect x="4" y="9" width="16" height="7" rx="1.6"/><path d="M7 16h10v4H7z" stroke-linejoin="round"/></svg>
+              🖨️ A4 인쇄 / PDF 저장
+            </button>
+            <button class="btn btn-ghost" id="mdBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="3.5" width="12" height="14" rx="2"/><path d="M16 21H6a2 2 0 0 1-2-2V7" stroke-linecap="round"/></svg>
+              📋 보고서 마크다운 복사
+            </button>
+          </div>
+
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="how wrap">
+    <h2>사용 순서</h2>
+    <div class="steps">
+      <div class="step"><span class="n">STEP 1</span><b>자료 넣기</b><p>지침 PDF·확인원 캡처·조례 텍스트를 올립니다. 샘플 ①·②로 흐름을 먼저 확인할 수 있습니다.</p></div>
+      <div class="step"><span class="n">STEP 2</span><b>8개 항목 정리</b><p>건폐율·용적률·용도·높이·후퇴·조경·주차를 문서 수치와 조항 그대로 표에 담습니다.</p></div>
+      <div class="step"><span class="n">STEP 3</span><b>보고서로 내보내기</b><p>A4 인쇄·PDF 저장 또는 마크다운 복사로 노션·메모·공문에 바로 붙입니다.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <b>고운종합건축사사무소</b>
+    <span>세종특별자치시 한누리대로 2144, 스마트허브Ⅱ 8층 802B호</span>
+    <span>대표전화 044-866-0825</span>
+    <div class="r">
+      <a href="./">종합 홍보 홈</a>
+      <a href="./archi-vision.html">2D→3D ARCHI VISION</a>
+      <span>GOWOON SITE &amp; LAW ANALYZER · v1.0</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ 설정 모달 ============ -->
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal-card">
+    <div class="modal-h">
+      <div>
+        <h3 id="settingsTitle">Gemini API 연결</h3>
+        <p>키를 넣으면 업로드한 지침·확인원을 실제로 읽어 분석서를 만듭니다.</p>
+      </div>
+      <button class="modal-x" id="closeSettings" type="button" aria-label="닫기">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-b">
+      <div class="field">
+        <label for="apiKeyInput">Gemini API 키</label>
+        <div class="key-row">
+          <input id="apiKeyInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza… 또는 AQ.Ab8… (Google AI Studio에서 발급)">
+          <button class="peek" id="peekKey" type="button" aria-label="키 표시 전환" title="키 표시">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.9"/></svg>
+          </button>
+        </div>
+        <div class="key-state" id="keyState"><i class="ok-dot"></i>저장된 키 없음</div>
+        <small>키는 <b>내 브라우저(localStorage)에만 저장</b>되며 외부 서버로 전송되지 않고, Google Gemini API 호출에만 사용됩니다. <b>ARCHI VISION</b>과 같은 키를 공유합니다.</small>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="modelSelect">분석 모델</label>
+          <select id="modelSelect">
+            <option value="gemini-2.5-flash">gemini-2.5-flash — 추천(빠름)</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro — 정밀</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash — 예비</option>
+          </select>
+          <small>텍스트·이미지·PDF를 한 번에 읽는 멀티모달 호출입니다. 응답은 JSON 스키마로 받아 표에 그대로 넣습니다.</small>
+        </div>
+      </div>
+      <p class="help-line">키 발급: <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio → API 키 만들기</a> · 무료 등급으로도 테스트할 수 있습니다.</p>
+      <div class="modal-f">
+        <button class="btn btn-primary" id="saveKey" type="button">저장</button>
+        <button class="btn btn-ghost" id="deleteKey" type="button">키 삭제</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 키 필요 모달 ============ -->
+<div class="modal" id="keyNeededModal" role="dialog" aria-modal="true" aria-labelledby="neededTitle">
+  <div class="modal-card">
+    <div class="modal-h">
+      <div>
+        <h3 id="neededTitle">분석을 어떻게 진행할까요?</h3>
+        <p>Gemini API 키가 없어도 두 가지 방법으로 바로 결과를 볼 수 있습니다.</p>
+      </div>
+      <button class="modal-x" id="closeNeeded" type="button" aria-label="닫기">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-b">
+      <ul class="needed-list">
+        <li><span class="ic">📄</span><div><b>샘플 분석서 미리보기</b> — 완성된 분석서가 어떻게 나오는지 즉시 확인(시연용).</div></li>
+        <li><span class="ic">✨</span><div><b>무료 Gemini / ChatGPT</b> — 입력 자료와 양식 프롬프트 전체를 복사해 채팅창에서 분석.</div></li>
+        <li><span class="ic">🔑</span><div><b>Gemini API 키 연결</b> — 이 화면에서 바로 표·의견 카드로 자동 정리(키는 브라우저에만 저장).</div></li>
+      </ul>
+      <div class="modal-f">
+        <button class="btn btn-navy" id="neededSample" type="button">📄 샘플 보기</button>
+        <button class="btn btn-primary" id="neededEnterKey" type="button">🔑 키 입력</button>
+      </div>
+      <p class="help-line">무료 연동은 아래 <b>✨ 프롬프트+자료 전체 복사 + Gemini 열기</b> 버튼을 사용하세요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<textarea id="freePromptDump" hidden aria-hidden="true" tabindex="-1"></textarea>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   0. 유틸
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s == null ? "" : s)
+  .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+  .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+
+let toastTimer = null;
+function showToast(msg){
+  const t = $("#toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove("show"), 2400);
+}
+
+function todayStr(){
+  const d = new Date();
+  const p = n => String(n).padStart(2,"0");
+  return d.getFullYear() + "." + p(d.getMonth()+1) + "." + p(d.getDate());
+}
+function fmtSize(bytes){
+  if(bytes < 1024) return bytes + "B";
+  if(bytes < 1024*1024) return (bytes/1024).toFixed(0) + "KB";
+  return (bytes/1024/1024).toFixed(1) + "MB";
+}
+
+/* ============================================================
+   1. 고정 양식 정의
+   ============================================================ */
+const ROW_KEYS = ["건폐율","용적률","허용 용도","불허 용도","높이·층수 제한","건축선 및 후퇴","조경 및 공개공지","주차 및 기타"];
+const ROW_KW = {
+  "건폐율": ["건폐"],
+  "용적률": ["용적"],
+  "허용 용도": ["허용"],
+  "불허 용도": ["불허","금지","제한 용도"],
+  "높이·층수 제한": ["높이","층수","층"],
+  "건축선 및 후퇴": ["건축선","후퇴","지정선","한계선"],
+  "조경 및 공개공지": ["조경","공개공지","녹지"],
+  "주차 및 기타": ["주차","기타","부대"]
+};
+const MISSING_TEXT = "문서 미기재 (지자체 조례 확인 필요)";
+
+/* ============================================================
+   2. 샘플 자료 (시연용 가상 문서)
+   ============================================================ */
+const SAMPLES = [
+  {
+    key: "sejong",
+    short: "샘플 ① 세종 지구단위계획 근린상업용지",
+    site: "세종특별자치시 다정동 C2-3블록 (근린상업용지 2,140㎡)",
+    purpose: "신축 규모검토",
+    text:
+`[샘플 ①] 세종특별자치시 지구단위계획 시행지침 발췌
+대상지: 세종특별자치시 다정동 C2-3블록 (근린상업용지, 대지면적 2,140㎡)
+※ 웹앱 시연용 가상 지침입니다. 실제 건축 협의 시 세종특별자치시 고시 원문을 확인하십시오.
+
+제1조(목적) 이 지침은 「국토의 계획 및 이용에 관한 법률」 제52조에 따라 수립된 다정동 지구단위계획구역 내 건축물의 용도·규모·경관에 관한 사항을 정함을 목적으로 한다.
+
+제8조(용도제한)
+① 근린상업용지 내 건축물은 「세종특별자치시 도시계획 조례」 별표 2의 근린상업용지 허용용도에 적합하여야 한다.
+② 허용용도: 제1종 근린생활시설, 제2종 근린생활시설, 판매시설, 업무시설, 관광숙박시설, 운동시설, 위락시설(단란주점·유흥주점 제외).
+③ 3층 이상 층에 한하여 세대별 전용면적 35제곱미터 이하의 주거형 업무시설(오피스텔)을 허용한다.
+④ 불허용도: 단독주택, 공동주택(아파트·연립·다세대주택), 공장, 창고시설, 위험물 저장 및 처리시설, 장례시설, 동물 및 식물 관련 시설 중 축사·도축장.
+
+제12조(건폐율)
+① 건폐율은 60퍼센트 이하로 한다.
+② 대지면적의 5퍼센트 이상을 공개공지로 조성하는 경우 6퍼센트포인트 이내에서 완화할 수 있다. 이 경우 공개공지는 필로티 또는 개방형 광장 형태로 조성하여야 한다.
+
+제13조(용적률)
+① 기준 용적률은 250퍼센트 이하로 한다.
+② 다음 각 호의 공공기여를 이행하는 경우 허용 용적률 300퍼센트 이하까지 완화할 수 있다.
+  1. 공개공지 5퍼센트 이상 조성
+  2. 「녹색건축물 조성 지원법」에 따른 친환경 건축물 인증 취득
+③ 지하층은 용적률 산정 시 제외하며, 지하 2층까지 허용한다.
+
+제15조(높이 및 층수)
+① 건축물의 최고 높이는 22미터 이하, 최고 층수는 5층 이하로 한다.
+② 폭 20미터 이상의 중심가로에 접한 대지는 30미터·7층까지 완화할 수 있다.
+
+제17조(건축선 및 후퇴)
+① 건축물의 외벽은 전면 도로 경계선에서 3미터 이상 후퇴하여야 한다(가로활성화선).
+② 측면은 1미터, 후면은 2미터 이상 후퇴한다.
+③ 후퇴 구간에는 담장·주차장·계단 등 고정 시설물을 설치할 수 없으며, 조경 및 보행공간으로 조성한다.
+
+제19조(조경 및 공개공지)
+① 대지면적의 10퍼센트 이상을 조경면적으로 확보하여야 한다.
+② 옥상조경은 조경면적의 50퍼센트까지 인정한다.
+③ 공개공지는 일반인이 상시 통행할 수 있도록 개방하고, 야간 조명 및 벤치 등 편의시설을 설치한다.
+
+제21조(주차 및 기타)
+① 주차대수는 근린상업용지 1대당 200제곱미터로 산정한다.
+② 가로활성화선에 접한 1층 전면부에는 주차를 허용하지 않으며, 지하주차장으로 유도한다.
+③ 차량출입구는 이면도로에 한하여 설치하고 보행동선과 분리한다.
+④ 1층 외벽은 투명 유리로, 2층 이상은 석재·금속 패널을 권장하며 원색(채도 8 이상) 사용을 제한한다.`,
+    report: {
+      site: "세종특별자치시 다정동 C2-3블록 (근린상업용지 2,140㎡)",
+      purpose: "신축 규모검토",
+      summary: "기준 용적률 250%에 공공기여 완화 50%p가 붙는 근린상업용지로, 5층·22m 한도 안에서 상가+업무 복합 개발이 가장 안정적입니다. 다만 건축선 3m 후퇴와 공개공지 5%가 겹치면 실제 건축면적이 지침 표기보다 줄어들므로, 완화 인센티브를 전제로 규모를 잡아야 합니다.",
+      rows: [
+        { label:"건폐율", doc:"제12조 ①: 건폐율 60% 이하.\n② 대지면적 5% 이상 공개공지 조성 시 6%p 이내 완화(최대 66%).", practice:"완화 적용 시 1층 바닥면적을 66%까지 확보할 수 있으나, 공개공지는 필로티 또는 개방형 광장 형태만 인정됩니다. 1층 상가 전면과 완화용 공개공지 위치가 겹치지 않도록 배치를 먼저 확정하십시오." },
+        { label:"용적률", doc:"제13조 ①: 기준 250% 이하.\n② 공공기여(공개공지 5%·친환경 인증) 시 허용 300% 이하.\n③ 지하층 용적률 제외, 지하 2층까지 허용.", practice:"기준 250%에서 상한 300%까지 50%p 여지가 있으나 공공기여 협의가 전제입니다. 지하 2층을 주차·기계실로 쓰면 지상 연면적을 판매·업무에 집중할 수 있습니다. 지하 굴착 깊이와 지하수위는 별도 확인 대상입니다." },
+        { label:"허용 용도", doc:"제8조 ②: 제1·2종 근린생활시설, 판매시설, 업무시설, 관광숙박시설, 운동시설, 위락시설(단란·유흥주점 제외).\n③ 3층 이상 층에 세대별 35㎡ 이하 주거형 업무시설(오피스텔) 허용.", practice:"1층은 근린생활시설·판매시설, 2층 이상은 업무시설로 층별 배분하는 구성이 가장 무난합니다. 오피스텔은 3층 이상·세대별 35㎡ 제한이라 코어 면적 비중이 커지고 세대수 확보에 한계가 있습니다." },
+        { label:"불허 용도", doc:"제8조 ④: 단독주택, 공동주택(아파트·연립·다세대), 공장, 창고시설, 위험물 저장 및 처리시설, 장례시설, 축사·도축장 불허.", practice:"주거·물류 수요를 상가로 전환하는 임대 전략은 불가합니다. 인접 필지에 창고·공장이 들어올 수 없어 주거환경은 양호하나, 위락시설(단란·유흥 제외) 입점 시 주변 상가·학원과의 민원 가능성을 검토하십시오." },
+        { label:"높이·층수 제한", doc:"제15조 ①: 최고 22m 이하, 5층 이하.\n② 폭 20m 이상 중심가로 접한 대지는 30m·7층까지 완화.", practice:"층고 4.2m 기준 5층이면 21m로 한도에 근접합니다. 1층 층고를 4.5m 이상으로 올리면 상부 층고를 눌러야 하므로 단면 계획을 초기 확정하십시오. 정북 일조·가로 경관 심의에서 높이 완화 적용 여부를 함께 확인해야 합니다." },
+        { label:"건축선 및 후퇴", doc:"제17조 ①: 전면 도로 경계에서 3m 이상 후퇴(가로활성화선).\n② 측면 1m, 후면 2m 이상.\n③ 후퇴 구간에 담장·주차장·계단 등 고정 시설물 설치 불가(조경·보행공간만).", practice:"전면 3m 후퇴 + 필로티를 조합하면 1층 임대면적이 실질적으로 줄어듭니다. 대지 2,140㎡ 기준 전면 3m 후퇴만으로 약 60~90㎡가 제외될 수 있으니, 지상 1층 상가 배치 시 후퇴선을 도면에 먼저 그려놓고 평면을 잡으십시오." },
+        { label:"조경 및 공개공지", doc:"제19조 ①: 대지면적 10% 이상 조경.\n② 옥상조경은 조경면적의 50%까지 인정.\n③ 공개공지는 상시 개방 + 야간 조명·벤치 설치.", practice:"지상 조경 5% + 옥상조경 5% 조합이 일반적입니다. 공개공지는 용적률 50%p·건폐율 6%p 완화와 직결되므로, 완화를 받을 경우 옥상이 아닌 지상 개방형 광장으로 조성해야 인정됩니다." },
+        { label:"주차 및 기타", doc:"제21조 ①: 근린상업 1대/200㎡.\n② 가로활성화선 접한 1층 전면부 주차 불허 → 지하주차 유도.\n③ 차량출입구는 이면도로만, 보행동선 분리.\n④ 1층 투명 유리, 2층 이상 석재·금속 패널 권장, 원색(채도 8 이상) 제한.", practice:"연면적 5,000㎡ 기준 약 25대가 필요해 지하 1~2층 주차 계획이 필수입니다. 출입구가 이면도로로 한정되므로 이면도로 폭과 회전 반경을 먼저 확인하고, 1층 전면 주차 불허는 임차인 민원 요인이므로 지하 주차 안내·유도 표지를 계획에 포함하십시오." }
+      ],
+      strengths: [
+        "기준 용적률 250%에 공공기여 완화 50%p가 더해져 5층 규모에서도 연면적을 크게 확보할 수 있습니다.",
+        "지하 2층까지 용적률 산정에서 제외되어, 지하 주차·창고를 확보하면서 지상은 판매·업무 면적에 집중할 수 있습니다.",
+        "근린상업용지 특성상 1층 상가 + 2층 이상 업무·오피스텔 복합 구성이 가능해 층별 임대 수익을 분산할 수 있습니다."
+      ],
+      risks: [
+        "건축선 3m 후퇴와 공개공지 5%가 동시에 적용되면 실제 건축 가능 면적이 지침 표기 수치보다 8~10% 줄어듭니다. 완화 인센티브를 전제로 규모를 잡지 않으면 사업성이 어긋납니다.",
+        "오피스텔은 3층 이상·세대별 35㎡ 이하로 제한되어, 코어를 제외한 실사용 면적이 25㎡ 내외로 떨어집니다. 세대수 확보를 위한 평면 효율 검토가 필요합니다.",
+        "1층 전면 주차 불허 + 차량출입 이면도로 한정으로 상가 방문객 주차 민원이 예상됩니다. 이면도로 폭이 6m 미만이면 진출입 동선 자체가 문제가 될 수 있습니다.",
+        "위락시설 허용 범위가 업종별로 다르고 단란·유흥주점은 제외되어 있어, 임차인 업종에 따라 용도변경 인허가가 필요합니다."
+      ],
+      checks: [
+        "공개공지 완화(건폐율 6%p)와 친환경 인증 완화(용적률 50%p)의 동시 적용 가능 여부 — 세종특별자치시 도시계획과 확인.",
+        "가로활성화선 3m 후퇴 구간 지하에 지하층 외벽·구조물을 설치할 수 있는지(지하 건축선 적용 여부).",
+        "중심가로 폭 20m 이상 여부 — 해당되면 7층·30m 완화 적용 가능, 도로 현황 측량으로 확인.",
+        "대지 2,140㎡의 정확한 지적도와 실제 도로 경계(후퇴선 산정 기준)."
+      ],
+      note: "샘플 자료(가상 지침)에 대한 시연용 분석서입니다. 실제 인허가 판단에는 세종특별자치시 고시 원문과 건축과 협의가 필요합니다."
+    }
+  },
+  {
+    key: "chungcheong",
+    short: "샘플 ② 충청권 계획관리지역 부지",
+    site: "충청북도 음성군 금왕읍 ○○리 산 00 (계획관리지역 3,960㎡)",
+    purpose: "사업성 사전검토",
+    text:
+`[샘플 ②] 충청권 계획관리지역 부지 지침 발췌
+대상지: 충청북도 음성군 금왕읍 ○○리 산 00 (계획관리지역 3,960㎡, 준보전산지 일부 포함)
+※ 웹앱 시연용 가상 지침입니다. 실제 인허가 시 음성군 조례·산지전용 기준 원문을 확인하십시오.
+
+1. 지역·지구: 계획관리지역, 자연경관지구(일부), 준보전산지
+2. 건폐율: 40퍼센트 이하. 다만 평균경사도 15도 초과 구간이 대지면적의 30퍼센트 이상인 경우 30퍼센트 이하로 한다.
+3. 용적률: 100퍼센트 이하(지하층 제외).
+4. 허용 용도: 창고시설, 제1종·제2종 근린생활시설, 공장(대기오염물질 배출시설 4·5종), 연구소, 운수시설(화물터미널 제외), 지붕형 태양광발전설비.
+5. 불허 용도: 숙박시설, 위락시설, 공동주택, 위험물 저장 및 처리시설, 축사·도축장·동물화장시설.
+6. 높이·층수: 최고 15미터 이하, 4층 이하. 표고 100미터 이상 구간은 12미터·3층 이하.
+7. 건축선 및 후퇴: 지방도 329호선 경계에서 10미터 이상 후퇴(도로 확장 예정), 가각부 5미터. 후퇴 구간은 진입로·조경으로 조성하고 담장 설치 불가.
+8. 조경: 대지면적의 10퍼센트 이상, 평균경사도 15도 초과 구간 포함 시 15퍼센트 이상. 옹벽 상부 및 법면 식재를 포함하여 산정할 수 있다.
+9. 주차: 창고시설 1대당 400제곱미터, 사무실 1대당 200제곱미터. 진출입로 폭 6미터 이상, 도로 접속부 30미터 이내 가시거리 확보.
+10. 기타
+  - 성토고 2미터 초과 또는 절성토량 5,000세제곱미터 초과 시 옹벽 구조검토 및 경관심의 대상.
+  - 개발행위허가 면적 5,000제곱미터 초과 시 경관심의, 30만제곱미터 초과 시 재해영향성검토.
+  - 외장재 색채는 자연경관지구 기준(채도 4 이하, 명도 7 이상) 적용, 반사유리 사용 제한.`,
+    report: {
+      site: "충청북도 음성군 금왕읍 ○○리 산 00 (계획관리지역 3,960㎡)",
+      purpose: "사업성 사전검토",
+      summary: "계획관리지역 40%·100% 한도에서 창고 1동(연면적 1,200~1,500㎡) 신축이 가장 현실적입니다. 다만 산지 경사 구간이 대지의 30%를 넘으면 건폐율이 30%로 떨어지고 성토고 2m 초과 시 옹벽·경관심의로 공사비가 커지므로, 평균경사도와 표고 100m 이상 면적을 먼저 확정해야 사업성이 나옵니다.",
+      rows: [
+        { label:"건폐율", doc:"2항: 40% 이하.\n단, 평균경사도 15도 초과 구간이 대지면적의 30% 이상이면 30% 이하.", practice:"3,960㎡ × 40% = 1,584㎡가 이론상 최대이나, 경사 구간 비중에 따라 1,188㎡(30%)로 줄 수 있습니다. 성토·절토 후 유효 대지면적을 다시 산정해 footprint를 확정하십시오." },
+        { label:"용적률", doc:"3항: 100% 이하(지하층 제외).", practice:"4층 이하·15m 한도와 결합하면 1~2층 창고가 자연스럽습니다. 지하층을 계획하면 용적률에서 빠지지만 산지 지하굴착은 암반·배수 리스크가 커 실익이 적습니다." },
+        { label:"허용 용도", doc:"4항: 창고시설, 1·2종 근린생활시설, 공장(대기오염물질 배출 4·5종), 연구소, 운수시설(화물터미널 제외), 지붕형 태양광발전설비.", practice:"창고 + 사무동(근린생활시설) + 지붕형 태양광 조합이 인허가가 가장 단순합니다. 공장은 배출시설 4·5종만 허용되므로 도장·세척 등 3종 이상 공정은 처음부터 제외해야 합니다." },
+        { label:"불허 용도", doc:"5항: 숙박시설, 위락시설, 공동주택, 위험물 저장 및 처리시설, 축사·도축장·동물화장시설 불허.", practice:"물류 외 임대 수요(숙박·주거)를 기대하기 어렵습니다. 창고 임차 수요(금왕읍 공장·물류 배후)를 기준으로 수익성을 계산해야 하며, 위험물 취급 화주는 입주 불가입니다." },
+        { label:"높이·층수 제한", doc:"6항: 최고 15m 이하, 4층 이하.\n표고 100m 이상 구간은 12m·3층 이하.", practice:"창고 유효고 10m(랙 4단) 확보 시 건물 높이 13~14m로 한도에 근접합니다. 표고 100m 이상 구간에 건물이 걸치면 12m로 낮아져 랙 단수가 줄고 임대 경쟁력이 떨어집니다." },
+        { label:"건축선 및 후퇴", doc:"7항: 지방도 329호선 경계에서 10m 이상 후퇴(도로 확장 예정), 가각부 5m. 후퇴 구간은 진입로·조경, 담장 설치 불가.", practice:"후퇴 10m는 손실이 아니라 대형차 진입로·대기 공간으로 활용할 수 있는 기회입니다. 다만 회전 반경·진출입로 폭 6m를 확보하려면 후퇴 구간 폭이 최소 12~15m 필요할 수 있어 도로 경계 측량이 선행되어야 합니다." },
+        { label:"조경 및 공개공지", doc:"8항: 대지면적 10% 이상, 평균경사도 15도 초과 구간 포함 시 15% 이상. 옹벽 상부·법면 식재 포함 산정 가능.", practice:"경사지 법면 식재를 조경면적으로 인정받으면 별도 조경 면적 부담이 줄어듭니다. 다만 법면 식재는 경관심의에서 수종·밀도 기준을 요구하므로 조경계획을 심의 전에 확정하십시오." },
+        { label:"주차 및 기타", doc:"9항: 창고 1대/400㎡, 사무실 1대/200㎡. 진출입로 폭 6m 이상, 접속부 30m 이내 가시거리.\n10항: 성토고 2m 초과 또는 절성토량 5,000㎥ 초과 시 옹벽 구조검토·경관심의. 개발행위허가 5,000㎡ 초과 시 경관심의. 외장재 채도 4 이하·명도 7 이상, 반사유리 제한.", practice:"연면적 1,400㎡ 창고면 4대 수준으로 주차 부담은 크지 않습니다. 문제는 절성토량입니다 — 3,960㎡ 부지에서 성토고 2m를 넘기면 옹벽 구조검토가 붙어 공사비가 15~20% 늘어납니다. 외장재는 무채색 계열(백색·회색·베이지)로 초기 확정하는 편이 심의에 유리합니다." }
+      ],
+      strengths: [
+        "계획관리지역 100% 용적률과 창고 1대/400㎡ 주차 기준을 감안하면 연면적 1,200~1,500㎡ 규모 창고 1동이 인허가·공사비 면에서 가장 안정적입니다.",
+        "지방도 후퇴 10m 구간을 진입로·대기 공간으로 쓰면 부지 손실을 실사용 면적으로 되돌릴 수 있습니다.",
+        "지붕형 태양광이 허용되어 창고 지붕을 활용한 전기요금 절감·임대 부가수익을 설계 단계에서 함께 검토할 수 있습니다."
+      ],
+      risks: [
+        "평균경사도 15도 초과 구간이 30%를 넘으면 건폐율이 40%에서 30%로 떨어져 건축면적이 약 400㎡ 줄어듭니다. 유효 건축면적이 사업성 판단의 핵심 변수입니다.",
+        "성토고 2m 초과 시 옹벽 구조검토·경관심의가 추가되어 공사비가 15~20% 상승하고 인허가 기간이 늘어납니다.",
+        "개발행위허가 + 경관심의 + (필요 시) 산지전용·재해영향검토가 중첩되면 인허가에 6개월 이상 걸릴 수 있습니다.",
+        "지방도 329호선 확장 계획이 미확정이면 후퇴선이 바뀔 수 있어, 확정 전 설계·매입을 진행하면 재설계 위험이 있습니다.",
+        "창고 외 용도(숙박·주거)가 모두 불허되어 임차 수요가 물류·제조 배후로 한정됩니다."
+      ],
+      checks: [
+        "대지 평균경사도와 표고 100m 이상 구간 면적 — 음성군 산지전용·개발행위 기준으로 실측 확인.",
+        "지방도 329호선 확장 계획 고시 여부와 최종 후퇴선 — 충청북도 도로관리사업소 확인.",
+        "준보전산지 포함 면적, 산지전용허가 가능 면적, 대체산림자원조성비 예상액.",
+        "진출입로 접속 위치의 도로 접속 허가 가능 여부(가시거리 30m) — 음성군 건설교통과.",
+        "금왕읍 일대 창고 임대 시세(평당 2.2~2.3만 원 수준)와 공실 기간 — 사업수지 재검토."
+      ],
+      note: "샘플 자료(가상 지침)에 대한 시연용 분석서입니다. 실제 인허가 판단에는 음성군 조례 원문과 담당 부서 협의가 필요합니다."
+    }
+  }
+];
+
+/* ============================================================
+   3. 상태
+   ============================================================ */
+const state = {
+  files: [],          // {id,name,size,kind,text,base64,mimeType}
+  sample: 0,          // 현재 불러온 샘플 index (null = 없음)
+  purpose: "신축 규모검토",
+  report: null,       // 현재 렌더된 report 객체
+  mode: "sample",
+  busy: false
+};
+
+/* ============================================================
+   4. API 키 (archi-vision 과 공유)
+   ============================================================ */
+const LS_KEYNAME = "gowoon_gemini_api_key";
+const LS_MODEL   = "gowoon_regulation_model";
+const API_HOST = "https://generativelanguage.googleapis.com/v1beta/models/";
+const REQ_TIMEOUT = 180000;
+
+function lsGet(k){ try{ return localStorage.getItem(k) || ""; }catch(e){ return ""; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
+function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+function apiKey(){ return lsGet(LS_KEYNAME).trim(); }
+function currentModel(){ return lsGet(LS_MODEL) || "gemini-2.5-flash"; }
+
+function syncKeyUI(){
+  const has = !!apiKey();
+  const pill = $("#keyPill");
+  pill.classList.toggle("ok", has);
+  $("#keyPillTxt").textContent = has ? "Gemini 연결됨" : "Gemini 키 필요";
+  const ks = $("#keyState");
+  ks.classList.toggle("saved", has);
+  ks.innerHTML = has ? '<i class="ok-dot"></i>키 저장됨 · ' + esc(currentModel()) : '<i class="ok-dot"></i>저장된 키 없음';
+  $("#modelSelect").value = currentModel();
+}
+
+/* ============================================================
+   5. 입력 UI
+   ============================================================ */
+function setPurpose(p){
+  state.purpose = p;
+  $$("#purposeSeg button").forEach(b => b.classList.toggle("on", b.dataset.p === p));
+}
+$$("#purposeSeg button").forEach(b=>{
+  b.addEventListener("click", ()=> setPurpose(b.dataset.p));
+});
+
+function updateCount(){
+  const v = $("#docText").value;
+  $("#textCount").textContent = v.trim().length.toLocaleString("ko-KR") + "자";
+}
+$("#docText").addEventListener("input", ()=>{
+  updateCount();
+  if(state.sample !== null){
+    // 사용자가 직접 내용을 고치면 샘플 상태 해제(미리보기 대상이 흐려짐)
+    if($("#docText").value.trim() !== SAMPLES[state.sample].text.trim()){
+      state.sample = null; renderSampleState();
+    }
+  }
+});
+
+function renderSampleState(){
+  $$(".sample").forEach((el,i)=> el.classList.toggle("on", state.sample === i));
+}
+
+function loadSample(i){
+  const s = SAMPLES[i];
+  if(!s) return;
+  state.sample = i;
+  $("#docText").value = s.text;
+  $("#siteName").value = s.site;
+  setPurpose(s.purpose);
+  updateCount(); renderSampleState();
+  showToast("샘플 " + (i === 0 ? "①" : "②") + " 자료를 불러왔습니다 · 미리보기를 눌러 보세요");
+}
+
+$$(".sample").forEach(el=>{
+  el.addEventListener("click", ()=> loadSample(Number(el.dataset.s)));
+});
+
+$("#clearText").addEventListener("click", ()=>{
+  $("#docText").value = "";
+  state.sample = null;
+  renderSampleState(); updateCount();
+});
+
+/* ---- 파일 ---- */
+function fileKind(f){
+  const n = (f.name || "").toLowerCase();
+  const t = (f.type || "").toLowerCase();
+  if(t.includes("pdf") || n.endsWith(".pdf")) return "pdf";
+  if(t.startsWith("image/") || /\.(png|jpe?g|webp)$/.test(n)) return "image";
+  if(t.startsWith("text/") || /\.(txt|md|csv)$/.test(n)) return "text";
+  return "other";
+}
+
+function readAsDataURL(file){
+  return new Promise((resolve,reject)=>{
+    const r = new FileReader();
+    r.onload = ()=> resolve(String(r.result || ""));
+    r.onerror = ()=> reject(new Error("파일을 읽지 못했습니다"));
+    r.readAsDataURL(file);
+  });
+}
+
+function readImageResized(file){
+  return new Promise((resolve,reject)=>{
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = ()=>{
+      try{
+        const max = 1600;
+        let w = img.naturalWidth || 1200, h = img.naturalHeight || 900;
+        const sc = Math.min(1, max / Math.max(w,h));
+        w = Math.max(1, Math.round(w*sc)); h = Math.max(1, Math.round(h*sc));
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#fff"; ctx.fillRect(0,0,w,h);
+        ctx.drawImage(img,0,0,w,h);
+        const dataUrl = c.toDataURL("image/jpeg", 0.88);
+        URL.revokeObjectURL(url);
+        resolve({ mimeType:"image/jpeg", base64: dataUrl.split(",")[1] || "", w, h });
+      }catch(e){ URL.revokeObjectURL(url); reject(e); }
+    };
+    img.onerror = ()=>{ URL.revokeObjectURL(url); reject(new Error("이미지 형식을 읽지 못했습니다")); };
+    img.src = url;
+  });
+}
+
+async function addFiles(list){
+  const arr = Array.from(list || []);
+  if(!arr.length) return;
+  for(const f of arr){
+    if(state.files.length >= 5){ showToast("파일은 최대 5개까지 올릴 수 있습니다"); break; }
+    const kind = fileKind(f);
+    if(kind === "other"){ showToast(f.name + " — PDF·이미지·TXT만 지원합니다"); continue; }
+    if(state.files.some(x => x.name === f.name && x.size === f.size)) continue;
+    const rec = { id: "f" + Date.now() + Math.random().toString(36).slice(2,7), name: f.name, size: f.size, kind: kind };
+    try{
+      if(kind === "text"){
+        rec.text = (await f.text()).slice(0, 400000);
+      } else if(kind === "image"){
+        if(f.size > 12*1024*1024){ showToast(f.name + " — 이미지는 12MB 이하만 가능합니다"); continue; }
+        const r = await readImageResized(f);
+        rec.base64 = r.base64; rec.mimeType = r.mimeType;
+      } else if(kind === "pdf"){
+        if(f.size > 15*1024*1024){ showToast(f.name + " — PDF는 15MB 이하만 가능합니다"); continue; }
+        const durl = await readAsDataURL(f);
+        rec.base64 = durl.split(",")[1] || ""; rec.mimeType = "application/pdf";
+      }
+      state.files.push(rec);
+    }catch(err){
+      showToast(f.name + " 읽기 실패: " + (err.message || "알 수 없는 오류"));
+    }
+  }
+  renderFiles();
+}
+
+function renderFiles(){
+  const box = $("#fileList");
+  box.innerHTML = "";
+  state.files.forEach(f=>{
+    const cls = f.kind === "pdf" ? "pdf" : (f.kind === "image" ? "img" : "");
+    const lbl = f.kind === "pdf" ? "PDF" : (f.kind === "image" ? "IMG" : "TXT");
+    const el = document.createElement("div");
+    el.className = "file-chip";
+    el.innerHTML =
+      '<span class="fi ' + cls + '">' + lbl + '</span>' +
+      '<span class="fn">' + esc(f.name) + '</span>' +
+      '<span class="fs">' + fmtSize(f.size) + '</span>' +
+      '<button class="fx" type="button" aria-label="파일 제거"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg></button>';
+    el.querySelector(".fx").addEventListener("click", ()=>{
+      state.files = state.files.filter(x => x.id !== f.id);
+      renderFiles();
+    });
+    box.appendChild(el);
+  });
+}
+
+const drop = $("#drop");
+const fileInput = $("#fileInput");
+drop.addEventListener("click", e=>{
+  /* 파일 input 을 프로그램적으로 클릭하면 그 click 이벤트가 drop 으로 버블링되어
+     다시 input.click() 을 부르는 재귀가 생기므로 자기 자신이면 무시한다 */
+  if(e.target === fileInput) return;
+  fileInput.click();
+});
+drop.addEventListener("keydown", e=>{
+  if(e.key === "Enter" || e.key === " "){ e.preventDefault(); fileInput.click(); }
+});
+fileInput.addEventListener("change", ()=>{ addFiles(fileInput.files); fileInput.value = ""; });
+["dragenter","dragover"].forEach(ev=> drop.addEventListener(ev, e=>{ e.preventDefault(); e.stopPropagation(); drop.classList.add("dragover"); }));
+["dragleave","drop"].forEach(ev=> drop.addEventListener(ev, e=>{ e.preventDefault(); e.stopPropagation(); if(ev === "dragleave") drop.classList.remove("dragover"); }));
+drop.addEventListener("drop", e=>{
+  drop.classList.remove("dragover");
+  if(e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+});
+window.addEventListener("dragover", e=> e.preventDefault());
+window.addEventListener("drop", e=> e.preventDefault());
+
+/* ============================================================
+   6. Gemini 호출
+   ============================================================ */
+function buildSystemPrompt(){
+  return [
+    "당신은 30년 경력의 도시계획가이자 토지 이용 규제·지구단위계획·건축법규 분석 전문 수석 건축 컨설턴트입니다.",
+    "단순 법적 조항 요약을 넘어, 건축사가 건물 덩어리(규모) 계획·용도 배분·법적 가용 유효 면적 산정 등 실제 설계에 즉시 반영할 수 있도록 실무적 예외 조건, 완화·인센티브 혜택, 독소 조항까지 종합해 제시합니다.",
+    "",
+    "출력 규칙:",
+    "1. rows 배열에는 다음 8개 항목을 정확히 이 순서와 이름으로 넣습니다: " + ROW_KEYS.join(" / ") + ".",
+    "2. 각 항목의 doc 에는 문서에 명시된 수치와 조항 번호를 그대로 옮깁니다. 문서에 언급이 없거나 판단할 수 없으면 doc 을 정확히 \"" + MISSING_TEXT + "\" 로 쓰고 missing 을 true 로 합니다.",
+    "3. practice 에는 건축사 시점에서 실제 평면·단면·배치 계획에 미치는 영향, 완화 조건, 유효 면적 손실, 공사비·기간 리스크를 구체적으로 씁니다.",
+    "4. strengths(장점·사업성), risks(독소 조항·인허가 위험), checks(지자체 확인 필요 사항)에 각각 2~5개의 문장을 넣습니다.",
+    "5. summary 에는 이 필지의 결론(가능한 규모·가장 현실적인 개발 방향과 핵심 리스크)을 3~4문장으로 씁니다.",
+    "6. 문서에 없는 수치를 지어내지 마십시오. 추정이 필요하면 '추정' 또는 '확인 필요'로 명시합니다.",
+    "7. 말투는 전문적이고 신뢰감 있는 건축 컨설턴트의 어조로 씁니다.",
+    "8. 응답은 지정된 JSON 스키마만 출력합니다."
+  ].join("\n");
+}
+
+const SCHEMA = {
+  type: "OBJECT",
+  properties: {
+    site: { type:"STRING" },
+    purpose: { type:"STRING" },
+    summary: { type:"STRING" },
+    rows: {
+      type:"ARRAY",
+      items:{
+        type:"OBJECT",
+        properties:{
+          label:{ type:"STRING" },
+          doc:{ type:"STRING" },
+          practice:{ type:"STRING" },
+          missing:{ type:"BOOLEAN" }
+        },
+        required:["label","doc","practice"]
+      }
+    },
+    strengths:{ type:"ARRAY", items:{ type:"STRING" } },
+    risks:{ type:"ARRAY", items:{ type:"STRING" } },
+    checks:{ type:"ARRAY", items:{ type:"STRING" } },
+    note:{ type:"STRING" }
+  },
+  required:["rows","strengths","risks","checks"]
+};
+
+function buildUserPrompt(src){
+  const lines = [];
+  lines.push("[필지] " + (src.site || "미지정"));
+  lines.push("[검토 목적] " + (src.purpose || "신축 규모검토"));
+  lines.push("");
+  lines.push("아래 자료를 근거로 「토지 이용 규제 및 건축 제한 종합 분석서」를 JSON으로 작성해 주세요.");
+  if(src.files.length){
+    lines.push("");
+    lines.push("[첨부 자료] " + src.files.map(f => f.name + " (" + (f.kind === "pdf" ? "PDF" : (f.kind === "image" ? "이미지" : "텍스트")) + ")").join(", "));
+  }
+  if(src.text){
+    lines.push("");
+    lines.push("[지침·법규 원문]");
+    lines.push(src.text.slice(0, 120000));
+  }
+  lines.push("");
+  lines.push("첨부된 이미지(토지이용계획확인원·지침 캡처)와 PDF의 조항·수치를 직접 읽고 반영하십시오. 읽을 수 없는 부분은 지어내지 말고 \"" + MISSING_TEXT + "\"로 표시하십시오.");
+  return lines.join("\n");
+}
+
+async function requestModel(model, parts, auth){
+  const useKeyParam = auth !== "bearer";
+  const base = API_HOST + model + ":generateContent";
+  const url = useKeyParam ? base + "?key=" + encodeURIComponent(apiKey()) : base;
+  const payload = {
+    systemInstruction: { parts: [{ text: buildSystemPrompt() }] },
+    contents: [{ role: "user", parts: parts }],
+    generationConfig: {
+      temperature: 0.25,
+      responseMimeType: "application/json",
+      responseSchema: SCHEMA,
+      maxOutputTokens: 8192
+    }
+  };
+  const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  let timedOut = false;
+  const timer = setTimeout(()=>{ timedOut = true; if(ctrl) ctrl.abort(); }, REQ_TIMEOUT);
+  let res, text;
+  try{
+    const headers = { "Content-Type": "application/json" };
+    if(!useKeyParam) headers["Authorization"] = "Bearer " + apiKey();
+    res = await fetch(url, { method:"POST", headers: headers, body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined });
+    text = await res.text();
+  }catch(err){
+    clearTimeout(timer);
+    throw { kind: timedOut ? "TIMEOUT" : "NETWORK", message: (err && err.message) || String(err) };
+  }
+  clearTimeout(timer);
+  let json = null;
+  try{ json = text ? JSON.parse(text) : null; }catch(e){}
+  if(!res.ok || (json && json.error)){
+    const e = (json && json.error) || {};
+    const det = (e.details || []).find(d=> d && d.reason) || {};
+    throw {
+      kind:"API", status: res.status, code: e.code || res.status,
+      reason: det.reason || "", message: e.message || text || ("HTTP " + res.status),
+      auth: useKeyParam ? "key" : "bearer"
+    };
+  }
+  return json;
+}
+
+function isAuthErr(e){
+  if(!e) return false;
+  const st = e.status || e.code || 0;
+  return st === 401 || (st === 400 && /API_KEY_INVALID|API key not valid|ACCESS_TOKEN_TYPE/i.test((e.reason || "") + " " + (e.message || "")));
+}
+
+async function callModel(parts){
+  const model = currentModel();
+  try{
+    return await requestModel(model, parts, "key");
+  }catch(e1){
+    if(!isAuthErr(e1)) throw e1;
+    try{
+      return await requestModel(model, parts, "bearer");
+    }catch(e2){
+      e2.triedBoth = true;
+      e2.keyAuthMsg = e1.reason || e1.message || "";
+      throw e2;
+    }
+  }
+}
+
+function extractText(json){
+  const cand = (json && json.candidates && json.candidates[0]) || {};
+  const parts = (cand.content && cand.content.parts) || [];
+  return parts.map(p => p.text || "").join("").trim();
+}
+
+function parseJsonLoose(txt){
+  let s = String(txt || "").trim();
+  s = s.replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
+  try{ return JSON.parse(s); }catch(e){}
+  const a = s.indexOf("{"), b = s.lastIndexOf("}");
+  if(a >= 0 && b > a){
+    try{ return JSON.parse(s.slice(a, b+1)); }catch(e){}
+  }
+  return null;
+}
+
+/* ============================================================
+   7. 정규화 + 렌더
+   ============================================================ */
+function toLines(v){
+  if(v == null) return [];
+  if(Array.isArray(v)) return v.flatMap(x => toLines(x));
+  return String(v).split(/\n+/).map(s => s.replace(/^[\s•·\-–—*]+/, "").trim()).filter(Boolean);
+}
+
+function pickRow(rows, key){
+  const kws = ROW_KW[key] || [];
+  let best = null, bestScore = 0;
+  rows.forEach(r=>{
+    if(r._used) return;
+    const label = String(r.label || "");
+    let sc = 0;
+    if(label.replace(/\s/g,"") === key.replace(/\s/g,"")) sc += 10;
+    kws.forEach(k=>{ if(label.includes(k)) sc += 3; });
+    // '허용' 키워드는 '불허'에도 걸리므로 감점
+    if(key === "허용 용도" && /불허|금지/.test(label)) sc -= 6;
+    if(key === "불허 용도" && !/불허|금지|제한/.test(label)) sc -= 2;
+    if(sc > bestScore){ bestScore = sc; best = r; }
+  });
+  if(best && bestScore > 0){ best._used = true; return best; }
+  return null;
+}
+
+function normalize(raw, src){
+  const out = {
+    site: (raw && raw.site ? String(raw.site) : (src && src.site) || "미지정"),
+    purpose: (raw && raw.purpose ? String(raw.purpose) : (src && src.purpose) || state.purpose),
+    summary: (raw && raw.summary ? String(raw.summary) : ""),
+    rows: [],
+    strengths: toLines(raw && (raw.strengths || raw.strength)),
+    risks: toLines(raw && (raw.risks || raw.risk)),
+    checks: toLines(raw && (raw.checks || raw.check)),
+    note: (raw && raw.note) ? String(raw.note) : "",
+    source: (src && src.source) || ""
+  };
+  const inRows = Array.isArray(raw && raw.rows) ? raw.rows.map(r=>(Object.assign({}, r))) : [];
+  ROW_KEYS.forEach(key=>{
+    const hit = pickRow(inRows, key);
+    const docLines = toLines(hit && hit.doc);
+    const doc = docLines.join("\n");
+    const missing = !hit || !doc || doc.includes("문서 미기재") || /^[-–—]*$/.test(doc);
+    out.rows.push({
+      label: key,
+      doc: doc || MISSING_TEXT,
+      practice: toLines(hit && hit.practice).join("\n") || "문서에 근거가 없어 실무 적용 포인트를 도출하지 못했습니다. 관할 지자체 조례 확인 후 보완하십시오.",
+      missing: missing
+    });
+  });
+  if(!out.summary){
+    out.summary = "입력 자료에서 확인된 수치를 기준으로 8개 항목을 정리했습니다. 표에서 '문서 미기재'로 표시된 항목은 관할 지자체 조례 확인이 필요합니다.";
+  }
+  if(!out.strengths.length) out.strengths = ["자료에 명시된 기준만으로는 사업성 장점을 특정하기 어렵습니다. 허용 용도와 완화 조항을 추가로 확인해 주세요."];
+  if(!out.risks.length) out.risks = ["문서에서 위험 요인을 명확히 확인하지 못했습니다. 인허가 단계의 심의 기준을 별도로 확인하십시오."];
+  if(!out.checks.length) out.checks = ["지자체 조례 원문(건폐율·용적률 조항)과 현황 도로 경계를 확인하십시오."];
+  return out;
+}
+
+function paraHtml(text){
+  return toLines(text).map(l => '<p class="bul">' + esc(l) + '</p>').join("");
+}
+
+function renderReport(rep, meta){
+  state.report = rep;
+  document.body.classList.add("has-report");
+  $("#empty").style.display = "none";
+  const rb = $("#report");
+  rb.classList.add("show");
+
+  const tag = meta && meta.sample ? "샘플 미리보기" : "Gemini 분석";
+  $("#reportTag").textContent = tag;
+
+  const metaEl = $("#rMeta");
+  metaEl.innerHTML = "";
+  const chips = [];
+  if(rep.site) chips.push(["필지", rep.site]);
+  if(rep.purpose) chips.push(["목적", rep.purpose]);
+  chips.push(["작성", todayStr()]);
+  if(meta && meta.sample) chips.push(["구분", "샘플 자료(시연용)", true]);
+  chips.forEach(c=>{
+    const s = document.createElement("span");
+    if(c[2]) s.className = "tag-sample";
+    s.textContent = c[0] + " · " + c[1];
+    metaEl.appendChild(s);
+  });
+
+  $("#rSummary").textContent = rep.summary || "";
+
+  const tb = $("#rRows");
+  tb.innerHTML = "";
+  rep.rows.forEach(r=>{
+    const tr = document.createElement("tr");
+    const docCell = r.missing
+      ? '<p><span class="miss">' + esc(MISSING_TEXT) + '</span></p>'
+      : paraHtml(r.doc);
+    tr.innerHTML =
+      '<td class="k">' + esc(r.label) + '</td>' +
+      '<td>' + docCell + '</td>' +
+      '<td>' + paraHtml(r.practice) + '</td>';
+    tb.appendChild(tr);
+  });
+
+  const fillList = (sel, items)=>{
+    const ul = $(sel);
+    ul.innerHTML = "";
+    (items.length ? items : ["—"]).forEach(t=>{
+      const li = document.createElement("li");
+      li.textContent = t;
+      ul.appendChild(li);
+    });
+  };
+  fillList("#rStrength", rep.strengths);
+  fillList("#rRisk", rep.risks);
+  fillList("#rCheck", rep.checks);
+
+  const footParts = [];
+  if(rep.source) footParts.push("<b>검토 자료</b> " + esc(rep.source));
+  if(rep.note) footParts.push(esc(rep.note));
+  footParts.push("본 분석서는 입력 자료에 근거한 실무 검토 의견이며 법적 효력이 없습니다. 최종 인허가 판단 전 관할 지자체 조례·고시 원문과 건축과 협의를 거치십시오.");
+  $("#rFoot").innerHTML = footParts.join(" · ");
+
+  $("#reportActions").hidden = false;
+  rb.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ============================================================
+   8. 실행
+   ============================================================ */
+function collectSources(){
+  const text = $("#docText").value.trim();
+  const files = state.files.slice();
+  return {
+    text: text,
+    files: files,
+    site: $("#siteName").value.trim(),
+    purpose: state.purpose,
+    source: (files.length ? files.map(f=>f.name).join(", ") : "") ||
+            (state.sample !== null ? SAMPLES[state.sample].short : "") ||
+            (text ? "붙여넣은 텍스트" : ""),
+    hasContent: !!(text || files.length)
+  };
+}
+
+function setBusy(on){
+  state.busy = on;
+  $("#genBtn").disabled = on;
+  $("#samplePreviewBtn").disabled = on;
+  $("#loading").classList.toggle("show", on);
+  if(on){
+    $("#errCard").classList.remove("show");
+    $("#empty").style.display = "none";
+    $("#report").classList.remove("show");
+    $("#reportActions").hidden = true;
+    startLoadTicker();
+  } else {
+    stopLoadTicker();
+  }
+}
+
+let loadTimer = null, loadPct = 0;
+const LOAD_STEPS = [
+  "자료 구조 파악 중…",
+  "조항 번호와 수치 추출 중…",
+  "용도·규모 제한 교차 확인 중…",
+  "실무 적용 포인트 도출 중…",
+  "보고서 조판 중…"
+];
+function startLoadTicker(){
+  loadPct = 6;
+  let step = 0;
+  $("#barFill").style.width = loadPct + "%";
+  $("#loadMsg").textContent = LOAD_STEPS[0];
+  $("#loadSub").textContent = "입력 자료 → 8개 항목 → 검토 의견";
+  clearInterval(loadTimer);
+  loadTimer = setInterval(()=>{
+    loadPct = Math.min(94, loadPct + Math.max(1, (94 - loadPct) * 0.08));
+    $("#barFill").style.width = loadPct.toFixed(1) + "%";
+    const next = Math.min(LOAD_STEPS.length - 1, Math.floor(loadPct / 20));
+    if(next !== step){ step = next; $("#loadMsg").textContent = LOAD_STEPS[step]; }
+  }, 700);
+}
+function stopLoadTicker(){
+  clearInterval(loadTimer);
+  loadTimer = null;
+  $("#barFill").style.width = "100%";
+}
+
+function hideErr(){
+  $("#errCard").classList.remove("show");
+  $("#errRaw").hidden = true;
+}
+
+function showErr(title, msg, raw){
+  document.body.classList.remove("has-report");
+  $("#loading").classList.remove("show");
+  $("#errTitle").textContent = title || "분석에 실패했습니다";
+  $("#errMsg").textContent = msg || "";
+  if(raw){
+    $("#errRaw").hidden = false;
+    $("#errRaw").textContent = String(raw).slice(0, 1200);
+  } else {
+    $("#errRaw").hidden = true;
+  }
+  $("#errCard").classList.add("show");
+  $("#empty").style.display = "none";
+  $("#report").classList.remove("show");
+  $("#reportActions").hidden = true;
+  $("#errCard").scrollIntoView({ behavior:"smooth", block:"nearest" });
+}
+
+function errMessageOf(e){
+  const st = (e && (e.status || e.code)) || 0;
+  const reason = (e && e.reason) || "";
+  const m = (e && e.message) || "";
+  if(!e) return "알 수 없는 오류가 발생했습니다.";
+  switch(e.kind){
+    case "TIMEOUT":
+      return "응답이 180초 안에 오지 않았습니다. 자료가 많으면 텍스트만 붙여넣고 다시 시도하거나, 무료 Gemini 연동을 사용해 주세요.";
+    case "NETWORK":
+      return "네트워크 연결이 끊겼거나 브라우저가 요청을 막았습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.";
+    default: break;
+  }
+  if(isAuthErr(e)) return "API 키가 거부되었습니다(401). 설정에서 키를 다시 저장해 주세요. " + (reason ? "[" + reason + "]" : "");
+  if(st === 429) return "무료 등급 호출 한도를 초과했습니다(429). 잠시 후 다시 시도하거나, 아래 무료 Gemini·ChatGPT 버튼으로 이어서 진행하세요.";
+  if(st === 403) return "이 키로는 해당 모델을 사용할 수 없습니다(403). 다른 모델을 선택하거나 키 권한을 확인해 주세요.";
+  if(st === 404) return "모델 이름을 찾을 수 없습니다(404). 설정에서 gemini-2.5-flash로 바꿔 다시 시도해 주세요.";
+  if(st === 400) return "요청 형식이 거부되었습니다(400). 첨부 파일 용량이 큰 경우 텍스트만으로 다시 시도해 주세요.";
+  if(st === 500 || st === 503) return "Google 서버가 일시적으로 응답하지 않습니다(" + st + "). 잠시 후 다시 시도해 주세요.";
+  return (st ? "[" + st + (reason ? " " + reason : "") + "] " : "") + (m || "다시 시도해 주세요.");
+}
+
+async function generate(){
+  if(state.busy) return;
+  if(!apiKey()){ openKeyNeeded(); return; }
+  const src = collectSources();
+  if(!src.hasContent){
+    showErr("검토 자료가 없습니다", "PDF·이미지·TXT를 올리거나, 지침·법규 텍스트를 붙여넣어 주세요. 샘플 ①·② 버튼으로 예시 자료를 불러올 수도 있습니다.");
+    return;
+  }
+
+  // 인라인 전송 총량 확인(약 18MB)
+  const inlineBytes = src.files.reduce((n,f)=> n + (f.base64 ? Math.ceil(f.base64.length * 0.75) : 0), 0);
+  if(inlineBytes > 18*1024*1024){
+    showErr("첨부 용량이 큽니다", "한 번에 보낼 수 있는 첨부는 약 18MB입니다. PDF를 나누거나 텍스트로 옮겨 다시 시도해 주세요. 파일을 줄이지 않으려면 무료 Gemini 버튼으로 채팅창에 직접 첨부하세요.");
+    return;
+  }
+
+  setBusy(true);
+  try{
+    const parts = [{ text: buildUserPrompt(src) }];
+    src.files.forEach(f=>{
+      if(f.base64){
+        parts.push({ inlineData: { mimeType: f.mimeType, data: f.base64 } });
+      } else if(f.text){
+        parts.push({ text: "\n[파일: " + f.name + "]\n" + f.text.slice(0, 60000) });
+      }
+    });
+    const json = await callModel(parts);
+    const txt = extractText(json);
+    if(!txt){
+      const fr = json && json.candidates && json.candidates[0] && json.candidates[0].finishReason;
+      throw { kind:"PARSE", message: "모델이 빈 응답을 반환했습니다" + (fr ? " (finishReason: " + fr + ")" : "") };
+    }
+    const raw = parseJsonLoose(txt);
+    if(!raw){
+      throw { kind:"PARSE", message:"응답을 JSON으로 해석하지 못했습니다", raw: txt };
+    }
+    const rep = normalize(raw, src);
+    setBusy(false);
+    hideErr();
+    renderReport(rep, { sample:false });
+    showToast("분석서를 생성했습니다. A4 인쇄·마크다운 복사로 바로 내보낼 수 있습니다.");
+  }catch(e){
+    setBusy(false);
+    if(e && e.kind === "PARSE"){
+      showErr("응답 형식을 해석하지 못했습니다", "모델이 지정된 표 형식 대신 자유 문장을 반환했습니다. 다시 시도하거나, 무료 Gemini 버튼으로 이어서 진행하세요.", e.raw || e.message);
+    } else {
+      showErr("분석에 실패했습니다", errMessageOf(e), (e && (e.message || "")) + (e && e.triedBoth ? "\n(key 인증: " + (e.keyAuthMsg || "") + ")" : ""));
+    }
+  }
+}
+
+$("#genBtn").addEventListener("click", generate);
+$("#errRetry").addEventListener("click", ()=>{ hideErr(); generate(); });
+
+/* ---- 샘플 미리보기 ---- */
+function previewSample(i){
+  const idx = (typeof i === "number") ? i : (state.sample == null ? 0 : state.sample);
+  const s = SAMPLES[idx];
+  if(!s) return;
+  hideErr();
+  $("#loading").classList.remove("show");
+  const rep = normalize(s.report, { site: s.site, purpose: s.purpose, source: s.short });
+  renderReport(rep, { sample: true });
+  showToast("샘플 " + (idx === 0 ? "①" : "②") + " 분석서를 미리보기로 열었습니다");
+}
+$("#samplePreviewBtn").addEventListener("click", ()=> previewSample());
+$("#demoOtherBtn").addEventListener("click", ()=>{
+  const cur = state.report && state.report.source && state.report.source.includes("②") ? 1 : 0;
+  previewSample(cur === 0 ? 1 : 0);
+});
+$("#errSample").addEventListener("click", ()=> previewSample());
+
+/* ============================================================
+   9. 출력 (인쇄 / 마크다운)
+   ============================================================ */
+$("#printBtn").addEventListener("click", ()=>{
+  if(!state.report){ showToast("먼저 분석서를 생성해 주세요"); return; }
+  window.print();
+});
+
+function buildMarkdown(rep){
+  const L = [];
+  L.push("# 🏛️ 토지 이용 규제 및 건축 제한 종합 분석서");
+  L.push("");
+  L.push("- **필지**: " + (rep.site || "미지정"));
+  L.push("- **검토 목적**: " + (rep.purpose || ""));
+  L.push("- **작성일**: " + todayStr() + "  |  고운종합건축사사무소 · GOWOON SITE & LAW ANALYZER");
+  if(rep.source) L.push("- **검토 자료**: " + rep.source);
+  L.push("");
+  if(rep.summary){ L.push("> " + rep.summary.replace(/\n/g, " ")); L.push(""); }
+  L.push("## 1. 핵심 건축 제한사항 요약표");
+  L.push("");
+  L.push("| 구분 | 지침 기준 (문서 상 수치 및 조항) | 실무 적용 포인트 (설계 시 주의사항 및 인센티브) |");
+  L.push("| :--- | :--- | :--- |");
+  const cell = t => String(t || "").split(/\n+/).filter(Boolean).map(s => s.replace(/\|/g, "\\|").trim()).join("<br>") || "-";
+  rep.rows.forEach(r=>{
+    L.push("| **" + r.label + "** | " + (r.missing ? MISSING_TEXT : cell(r.doc)) + " | " + cell(r.practice) + " |");
+  });
+  L.push("");
+  L.push("## 2. 건축사 실무 설계 검토 의견");
+  L.push("");
+  const block = (title, arr)=>{
+    L.push("### " + title);
+    arr.forEach(t => L.push("- " + String(t).replace(/\n/g, " ")));
+    L.push("");
+  };
+  block("💡 건물 규모 및 사업성 장점", rep.strengths);
+  block("⚠️ 독소 조항 및 인허가 위험 요인", rep.risks);
+  block("🔍 추가 확인 필요 사항", rep.checks);
+  L.push("---");
+  L.push("*" + (rep.note ? rep.note + " " : "") + "본 분석서는 입력 자료에 근거한 실무 검토 의견이며 법적 효력이 없습니다. 최종 인허가 판단 전 관할 지자체 조례·고시 원문과 건축과 협의를 거치십시오.*");
+  L.push("");
+  L.push("고운종합건축사사무소 · 세종특별자치시 한누리대로 2144, 스마트허브Ⅱ 8층 802B호 · 044-866-0825");
+  return L.join("\n");
+}
+
+$("#mdBtn").addEventListener("click", ()=>{
+  if(!state.report){ showToast("먼저 분석서를 생성해 주세요"); return; }
+  const md = buildMarkdown(state.report);
+  copyText(md, $("#mdBtn"), "보고서 마크다운을 복사했습니다. 노션·메모에 붙여넣으세요.");
+});
+
+/* ============================================================
+   10. 무료 Gemini · ChatGPT (프롬프트 + 자료 전체 복사)
+   ============================================================ */
+const FREE_HEAD = "아래 자료를 30년 경력 도시계획가·건축법규 전문 컨설턴트의 시각으로 분석해 「토지 이용 규제 및 건축 제한 종합 분석서」를 작성해 주세요.";
+
+function buildFreePrompt(){
+  const src = collectSources();
+  const L = [];
+  L.push(FREE_HEAD);
+  L.push("");
+  L.push("[필지] " + (src.site || "미지정"));
+  L.push("[검토 목적] " + (src.purpose || "신축 규모검토"));
+  L.push("");
+  L.push("[요청 사항]");
+  L.push("1) 핵심 건축 제한사항 요약표 — 3열(구분 / 지침 기준(문서 상 수치 및 조항) / 실무 적용 포인트(설계 시 주의사항 및 인센티브))");
+  L.push("   행은 아래 8개로 고정: " + ROW_KEYS.join(", "));
+  L.push("2) 건축사 실무 설계 검토 의견 — ① 💡 건물 규모 및 사업성 장점 ② ⚠️ 독소 조항 및 인허가 위험 요인 ③ 🔍 추가 확인 필요 사항 (각 2~5개 항목)");
+  L.push("3) 규칙: 문서에 명시된 수치와 조항 번호를 그대로 인용하고, 문서에 없는 항목은 반드시 \"" + MISSING_TEXT + "\"로 표시. 추정치는 '추정/확인 필요'로 구분. 말투는 전문적이고 신뢰감 있는 건축 컨설턴트의 어조.");
+  L.push("");
+  if(src.text){
+    L.push("[지침·법규 원문]");
+    L.push(src.text.slice(0, 60000));
+    L.push("");
+  }
+  if(src.files.length){
+    L.push("[첨부 파일] " + src.files.map(f => f.name).join(", "));
+    L.push("※ 이 프롬프트에는 파일 내용이 포함되지 않습니다. 열린 채팅창에 위 파일을 직접 첨부해 주세요.");
+    L.push("");
+  }
+  if(!src.text && !src.files.length){
+    L.push("[자료] (아직 입력된 자료가 없습니다. 지침·법규 텍스트를 붙여넣거나 파일을 첨부한 뒤 다시 복사하세요.)");
+    L.push("");
+  }
+  L.push("[출력] 위 양식 그대로, 표는 마크다운 표로 작성해 주세요.");
+  return L.join("\n");
+}
+
+function writeClipboard(text){
+  return new Promise((resolve, reject)=>{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(()=> resolve(true), ()=> reject());
+      return;
+    }
+    reject();
+  });
+}
+function legacyCopy(text){
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.setAttribute("readonly","");
+  ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "-9999px"; ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  let ok = false;
+  try{ ta.select(); ta.setSelectionRange(0, ta.value.length); ok = document.execCommand("copy"); }catch(e){ ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+function copyText(text, btn, okMsg){
+  const okay = ()=>{
+    if(btn){
+      const span = btn.querySelector("span");
+      btn.classList.add("done");
+      if(span){
+        const old = span.textContent;
+        span.textContent = "복사됨";
+        setTimeout(()=>{ btn.classList.remove("done"); span.textContent = old; }, 1600);
+      } else {
+        setTimeout(()=> btn.classList.remove("done"), 1400);
+      }
+    }
+    showToast(okMsg || "클립보드에 복사했습니다.");
+  };
+  writeClipboard(text).then(okay, ()=>{
+    if(legacyCopy(text)) okay();
+    else showToast("복사가 막혔습니다. 화면의 프롬프트를 직접 선택해 복사해 주세요");
+  });
+}
+
+function openFreeChat(which, btn){
+  const text = buildFreePrompt();
+  const dump = $("#freePromptDump");
+  if(dump) dump.value = text;
+  const okay = ()=>{
+    showToast("프롬프트가 복사됐습니다! 열린 창에 자료(파일)를 첨부하고 붙여넣으세요");
+    if(btn){ btn.classList.add("done"); setTimeout(()=> btn.classList.remove("done"), 1400); }
+  };
+  const fail = ()=>{
+    if(legacyCopy(text)){ okay(); return; }
+    const box = $("#freeFallback"), ta = $("#freeFallbackTa");
+    if(box && ta){ ta.value = text; box.hidden = false; ta.focus(); ta.select(); }
+    showToast("자동 복사가 막혔습니다. 화면의 프롬프트를 직접 복사해 붙여넣어 주세요");
+  };
+  writeClipboard(text).then(okay, fail);
+}
+
+document.addEventListener("click", function(e){
+  const b = e.target.closest("[data-free]");
+  if(!b) return;
+  /* preventDefault 없이 두어 target=_blank 새 탭 열기는 브라우저가 직접 처리 */
+  openFreeChat(b.getAttribute("data-free"), b);
+});
+
+/* ============================================================
+   11. 설정 모달
+   ============================================================ */
+const modal = $("#settingsModal");
+const needed = $("#keyNeededModal");
+
+function openSettings(){
+  syncKeyUI();
+  const inp = $("#apiKeyInput");
+  inp.value = apiKey();
+  modal.classList.add("show");
+  setTimeout(()=> inp.focus(), 80);
+}
+function closeSettings(){ modal.classList.remove("show"); }
+function openKeyNeeded(){ needed.classList.add("show"); setTimeout(()=> $("#neededEnterKey").focus(), 60); }
+function closeNeeded(){ needed.classList.remove("show"); }
+
+$("#openSettings").addEventListener("click", openSettings);
+$("#keyPill").addEventListener("click", openSettings);
+$("#closeSettings").addEventListener("click", closeSettings);
+$("#errSettings").addEventListener("click", openSettings);
+$("#closeNeeded").addEventListener("click", closeNeeded);
+$("#neededEnterKey").addEventListener("click", ()=>{ closeNeeded(); openSettings(); });
+$("#neededSample").addEventListener("click", ()=>{ closeNeeded(); previewSample(); });
+
+[modal, needed].forEach(m=>{
+  m.addEventListener("click", e=>{ if(e.target === m){ m.classList.remove("show"); } });
+});
+document.addEventListener("keydown", e=>{
+  if(e.key === "Escape"){ modal.classList.remove("show"); needed.classList.remove("show"); }
+});
+
+$("#peekKey").addEventListener("click", ()=>{
+  const i = $("#apiKeyInput");
+  i.type = i.type === "password" ? "text" : "password";
+});
+
+function saveKey(){
+  const v = $("#apiKeyInput").value.trim().replace(/\s+/g, "");
+  if(!v){ showToast("API 키를 입력해 주세요"); $("#apiKeyInput").focus(); return; }
+  if(lsSet(LS_KEYNAME, v)){
+    lsSet(LS_MODEL, $("#modelSelect").value || "gemini-2.5-flash");
+    syncKeyUI();
+    closeSettings();
+    showToast("Gemini 키를 저장했습니다");
+    $("#genBtn").classList.add("pulse");
+    setTimeout(()=> $("#genBtn").classList.remove("pulse"), 3200);
+  } else {
+    showToast("브라우저 저장이 차단되었습니다. 쿠키·저장소 설정을 확인해 주세요");
+  }
+}
+$("#saveKey").addEventListener("click", saveKey);
+$("#apiKeyInput").addEventListener("keydown", e=>{ if(e.key === "Enter"){ e.preventDefault(); saveKey(); } });
+$("#deleteKey").addEventListener("click", ()=>{
+  lsDel(LS_KEYNAME); lsDel(LS_MODEL);
+  $("#apiKeyInput").value = "";
+  syncKeyUI();
+  showToast("저장된 키를 삭제했습니다");
+});
+$("#modelSelect").addEventListener("change", ()=>{
+  if(apiKey()){ lsSet(LS_MODEL, $("#modelSelect").value); syncKeyUI(); }
+});
+
+/* ============================================================
+   12. 초기화 — 첫 화면에 샘플 ① 자동 로드
+   ============================================================ */
+(function init(){
+  syncKeyUI();
+  updateCount();
+  renderSampleState();
+  loadSample(0);                 // 샘플 ① 자동 로드 (바로 테스트 가능)
+  updateCount();
+  renderSampleState();
+  if(!apiKey()) setTimeout(()=> $("#genBtn").classList.add("pulse"), 1200);
+})();
+
+})();
+</script>
+</body>
+</html>
