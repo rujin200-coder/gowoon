@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GOWOON ARCHI VISION | 2D 도면 → 하이엔드 3D 조감도</title>
+<meta name="description" content="고운종합건축사사무소 GOWOON ARCHI VISION. 2D 설계도면을 업로드하면 하이엔드 건축 조감도 렌더링 옵션과 국문·영문 프롬프트를 자동으로 조립해 주는 AI 시각화 스튜디오.">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="author" content="주식회사 고운종합건축사사무소">
+<meta property="og:title" content="GOWOON ARCHI VISION | 2D 도면 → 하이엔드 3D 조감도">
+<meta property="og:description" content="2D 설계도면 한 장으로 하이엔드 건축 조감도 프리셋·프롬프트를 설계하는 고운건축 AI 시각화 스튜디오 시안.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2440'/%3E%3Cpath d='M18 44V20h10v24H18zm18 0V28h10v16H36z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0E1B2C;
+  --navy:#0F2440;
+  --blue:#2457D6;
+  --blue-dark:#1B45AE;
+  --blue-tint:#EEF3FF;
+  --bg:#F5F7FB;
+  --card:#FFFFFF;
+  --line:#E3E8F1;
+  --line-soft:#EDF1F7;
+  --muted:#5D6C82;
+  --muted-2:#8B99AC;
+  --ok:#128B62;
+  --radius:18px;
+  --shadow-sm:0 1px 2px rgba(15,36,64,.05), 0 8px 24px -12px rgba(15,36,64,.18);
+  --shadow-md:0 2px 6px rgba(15,36,64,.05), 0 24px 48px -28px rgba(15,36,64,.32);
+  --maxw:1240px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:15px;line-height:1.6;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line-soft)}
+.head-in{display:flex;align-items:center;gap:14px;height:66px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;min-width:0}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--navy);display:grid;place-items:center;flex:none;box-shadow:0 6px 14px -8px rgba(15,36,64,.6)}
+.logo svg{width:20px;height:20px;display:block}
+.brand-txt{min-width:0}
+.brand-txt b{display:block;font-size:15px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.brand-txt span{display:block;font-size:10.5px;letter-spacing:.16em;color:var(--muted-2);font-weight:600;text-transform:uppercase;white-space:nowrap}
+.head-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.status-pill{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;background:#F0F6FF;border:1px solid #D9E4FA;color:#20418C;font-size:12.5px;font-weight:600;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(18,139,98,.14);flex:none}
+.icon-btn{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;border:1px solid var(--line);background:#fff;color:var(--navy);transition:.16s}
+.icon-btn:hover{background:#F7F9FD;border-color:#CFD9E8}
+.icon-btn svg{width:18px;height:18px}
+
+/* ---------- hero ---------- */
+.hero{padding:44px 0 10px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.18em;color:var(--blue);text-transform:uppercase}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:var(--blue);display:block}
+.hero h1{margin:14px 0 0;font-size:clamp(27px,4.2vw,42px);line-height:1.22;letter-spacing:-.035em;font-weight:800;color:var(--navy)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{margin:14px 0 0;max-width:640px;color:var(--muted);font-size:15px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{font-size:12.5px;font-weight:600;color:#33445B;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px}
+.tag i{width:5px;height:5px;border-radius:50%;background:var(--blue);display:block}
+
+/* ---------- layout ---------- */
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:20px;padding:30px 0 8px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.card-h{display:flex;align-items:center;gap:10px;padding:18px 20px 0}
+.num{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--blue);background:var(--blue-tint);border-radius:7px;padding:3px 7px;flex:none}
+.card-h h2{margin:0;font-size:15.5px;font-weight:750;letter-spacing:-.02em;color:var(--navy)}
+.card-h .hint{margin-left:auto;font-size:12px;color:var(--muted-2)}
+.card-b{padding:16px 20px 20px}
+
+/* ---------- upload ---------- */
+.drop{
+  position:relative;border:1.5px dashed #C9D5E8;border-radius:14px;background:
+    linear-gradient(#fff,#fff) padding-box,
+    repeating-linear-gradient(45deg,#F7F9FD 0 10px,#fff 10px 20px);
+  transition:.18s;padding:26px 18px;text-align:center
+}
+.drop:hover{border-color:#9DB6E4;background:linear-gradient(#FCFDFF,#FCFDFF)}
+.drop.dragover{border-color:var(--blue);background:var(--blue-tint)}
+.drop.shake{animation:shake .34s}
+@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.drop svg{width:34px;height:34px;color:var(--blue);margin:0 auto 10px;display:block}
+.drop b{display:block;font-size:14px;color:var(--navy);font-weight:700}
+.drop small{display:block;margin-top:5px;font-size:12px;color:var(--muted-2)}
+.drop-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 16px;border-radius:10px;font-size:13.5px;font-weight:650;letter-spacing:-.01em;transition:.16s;border:1px solid transparent;white-space:nowrap}
+.btn svg{width:15px;height:15px}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 18px -10px rgba(36,87,214,.9)}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--navy)}
+.btn-ghost:hover{background:#F7F9FD;border-color:#CFD9E8}
+.btn-quiet{height:34px;padding:0 12px;font-size:12.5px;font-weight:600;color:var(--muted);border-radius:9px}
+.btn-quiet:hover{background:#F2F5FA;color:var(--navy)}
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.sample{display:flex;align-items:center;gap:10px;text-align:left;padding:9px;border:1px solid var(--line);border-radius:12px;background:#fff;transition:.16s}
+.sample:hover{border-color:#B9CBEA;box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.sample.on{border-color:var(--blue);background:var(--blue-tint);box-shadow:0 0 0 3px rgba(36,87,214,.08)}
+.sample .thumb{width:56px;height:40px;border-radius:7px;overflow:hidden;flex:none;border:1px solid var(--line);background:#fff}
+.sample .thumb img{width:100%;height:100%;object-fit:cover}
+.sample .s-txt{min-width:0}
+.sample .s-txt b{display:block;font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.3}
+.sample .s-txt span{display:block;font-size:11px;color:var(--muted-2);margin-top:2px}
+.file-row{display:none;align-items:center;gap:10px;margin-top:12px;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:#FAFBFE}
+.file-row.show{display:flex}
+.file-row .fname{font-size:12.5px;font-weight:600;color:#33445B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-row .fsize{margin-left:auto;font-size:11.5px;color:var(--muted-2);flex:none}
+
+/* ---------- options ---------- */
+.opt-group{padding:14px 0;border-top:1px solid var(--line-soft)}
+.opt-group:first-of-type{border-top:0;padding-top:4px}
+.opt-label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-bottom:9px}
+.opt-label span{font-size:10.5px;font-weight:700;letter-spacing:.05em;color:var(--muted-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;text-transform:none}
+.seg{display:flex;flex-wrap:wrap;gap:7px}
+.seg button{
+  padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;
+  font-size:12.8px;font-weight:600;color:#40506A;transition:.15s;line-height:1.25;letter-spacing:-.01em
+}
+.seg button:hover{border-color:#C3D2EA;background:#FAFBFE}
+.seg button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 6px 14px -10px rgba(15,36,64,.9)}
+.seg.purpose button{padding:10px 13px;flex:1 1 auto;min-width:calc(33.333% - 7px);display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left}
+.seg.purpose button b{font-size:13px;font-weight:700}
+.seg.purpose button small{font-size:10.5px;font-weight:600;opacity:.62;letter-spacing:0}
+.seg.purpose button[aria-pressed="true"] small{opacity:.78}
+
+/* ---------- keywords ---------- */
+.kw-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.kw-title{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.count{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--blue);background:var(--blue-tint);border-radius:999px;padding:3px 9px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 11px 6px 9px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;font-size:12.3px;font-weight:600;color:#4A5A71;transition:.14s
+}
+.chip .ck{width:14px;height:14px;border-radius:50%;border:1.5px solid #C2CEE1;display:grid;place-items:center;flex:none;transition:.14s}
+.chip .ck svg{width:9px;height:9px;opacity:0;transform:scale(.6);transition:.14s;color:#fff}
+.chip[aria-pressed="true"]{background:#F3F7FF;border-color:#C5D6F6;color:#1B3E8C}
+.chip[aria-pressed="true"] .ck{background:var(--blue);border-color:var(--blue)}
+.chip[aria-pressed="true"] .ck svg{opacity:1;transform:scale(1)}
+.chip.neg[aria-pressed="true"]{background:#FFF6F3;border-color:#FBDCCF;color:#9A4A22}
+.chip.neg[aria-pressed="true"] .ck{background:#D9662F;border-color:#D9662F}
+.switch-row{display:flex;align-items:center;gap:9px;margin-top:4px;font-size:12px;color:var(--muted)}
+
+/* ---------- right column ---------- */
+.preview-card .card-b{padding-top:14px}
+.canvas-shell{position:relative;border-radius:13px;overflow:hidden;border:1px solid var(--line);background:#F4F7FB;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+#planCanvas{display:block;width:100%;height:auto}
+.canvas-badge{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:11px;font-weight:700;color:var(--navy);letter-spacing:.02em}
+.canvas-badge i{width:6px;height:6px;border-radius:50%;background:var(--blue);display:block}
+.canvas-meta{position:absolute;right:12px;bottom:11px;font-size:10.5px;font-weight:600;color:#7B8AA0;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+.plan-name{margin-top:11px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.plan-name b{color:var(--navy);font-weight:700}
+.plan-name .sep{color:#C6D1E2}
+
+.gen-btn{
+  width:100%;height:54px;border-radius:14px;font-size:15px;font-weight:750;letter-spacing:-.015em;
+  background:linear-gradient(135deg,#2C60E0,#1B3F9E);color:#fff;display:flex;align-items:center;justify-content:center;gap:9px;
+  box-shadow:0 14px 30px -16px rgba(36,87,214,.95);transition:.18s
+}
+.gen-btn:hover{transform:translateY(-1px);box-shadow:0 18px 34px -16px rgba(36,87,214,.95)}
+.gen-btn:active{transform:translateY(0)}
+.gen-btn svg{width:19px;height:19px}
+.gen-btn:disabled{opacity:.65;cursor:progress;transform:none}
+.gen-note{text-align:center;font-size:11.5px;color:var(--muted-2);margin-top:2px}
+
+/* result */
+.result{display:none}
+.result.show{display:block;animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ba-wrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#EEF2F8;touch-action:pan-y;user-select:none;aspect-ratio:16/10}
+.ba-layer{position:absolute;inset:0}
+.ba-layer img{width:100%;height:100%;object-fit:contain;background:#F1F5FA}
+.ba-before{z-index:1}
+.ba-after{z-index:2;clip-path:inset(0 0 0 var(--split,50%))}
+.ba-after img{object-fit:cover;filter:var(--render-filter,none);transition:filter .6s ease}
+.ba-line{position:absolute;z-index:3;top:0;bottom:0;left:var(--split,50%);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(15,36,64,.12),0 0 14px rgba(15,36,64,.28);pointer-events:none}
+.ba-knob{position:absolute;z-index:4;top:50%;left:var(--split,50%);transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px -6px rgba(15,36,64,.45);display:grid;place-items:center;cursor:ew-resize;color:var(--navy)}
+.ba-knob svg{width:18px;height:18px}
+.ba-tag{position:absolute;z-index:5;top:12px;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:5px 9px;border-radius:7px;backdrop-filter:blur(6px)}
+.ba-tag.b{left:12px;background:rgba(255,255,255,.94);color:var(--navy);border:1px solid var(--line)}
+.ba-tag.a{right:12px;background:rgba(15,36,64,.86);color:#fff}
+.ba-foot{display:flex;align-items:center;gap:10px;margin-top:11px;font-size:11.5px;color:var(--muted-2)}
+.ba-foot .r{margin-left:auto;display:flex;gap:6px}
+
+/* prompts */
+.prompt-block{margin-top:14px}
+.prompt-h{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.prompt-h b{font-size:12px;font-weight:750;letter-spacing:.03em;color:var(--navy);text-transform:uppercase}
+.prompt-h .lang{font-size:10px;font-weight:700;color:var(--muted-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.copy-btn{margin-left:auto;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:11.5px;font-weight:650;color:var(--navy);transition:.14s}
+.copy-btn:hover{background:var(--blue-tint);border-color:#C5D6F6;color:#1B3E8C}
+.copy-btn svg{width:12px;height:12px}
+.copy-btn.done{background:#EDF8F2;border-color:#C4E7D7;color:#0F7B57}
+textarea.prompt{
+  width:100%;border:1px solid var(--line);border-radius:11px;background:#FAFBFE;padding:11px 13px;
+  font-family:inherit;font-size:12.4px;line-height:1.65;color:#33445B;resize:vertical;min-height:84px;letter-spacing:0
+}
+textarea.prompt.en{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:11.8px;line-height:1.7}
+textarea.prompt.neg{background:#FFFCFA;border-color:#F6E3D8;color:#7C4A2B;min-height:66px}
+textarea.prompt:focus{outline:none;border-color:#B9CBEA;background:#fff}
+
+/* loading */
+.loading{display:none;padding:8px 0 2px}
+.loading.show{display:block}
+.load-stage{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#F1F5FA;aspect-ratio:16/10;display:grid;place-items:center}
+.load-stage::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(0deg,rgba(36,87,214,.05) 0 1px,transparent 1px 28px),
+  repeating-linear-gradient(90deg,rgba(36,87,214,.05) 0 1px,transparent 1px 28px)}
+.scan{position:absolute;left:0;right:0;height:38%;background:linear-gradient(180deg,rgba(36,87,214,0),rgba(36,87,214,.16),rgba(36,87,214,0));animation:scan 1.5s ease-in-out infinite}
+@keyframes scan{0%{top:-38%}100%{top:100%}}
+.load-in{position:relative;text-align:center;padding:20px}
+.load-in .ring{width:40px;height:40px;border-radius:50%;border:2.5px solid #D6E1F5;border-top-color:var(--blue);margin:0 auto 14px;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load-msg{font-size:13px;font-weight:700;color:var(--navy)}
+.load-sub{font-size:11.5px;color:var(--muted-2);margin-top:3px;font-variant-numeric:tabular-nums}
+.bar{height:4px;border-radius:99px;background:#DFE7F4;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2C60E0,#5B8BF5);border-radius:99px;transition:width .45s ease}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(12,26,45,.36);backdrop-filter:blur(3px)}
+.modal.show{display:flex}
+.modal-card{width:min(520px,100%);background:#fff;border-radius:20px;box-shadow:0 40px 80px -30px rgba(12,26,45,.5);overflow:hidden;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.modal-h{display:flex;align-items:flex-start;gap:12px;padding:22px 22px 0}
+.modal-h h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--navy)}
+.modal-h p{margin:5px 0 0;font-size:12.5px;color:var(--muted)}
+.modal-x{margin-left:auto;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:var(--muted);flex:none}
+.modal-x:hover{background:#F2F5FA}
+.modal-b{padding:18px 22px 22px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.field .fake-input{display:flex;align-items:center;gap:8px;height:44px;border:1px solid var(--line);border-radius:11px;background:#F7F9FD;padding:0 12px;color:var(--muted-2);font-size:13px;font-family:ui-monospace,Menlo,monospace}
+.lock{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#20418C;background:#EEF3FF;border:1px solid #D9E4FA;border-radius:7px;padding:3px 8px;white-space:nowrap}
+.field small{display:block;margin-top:8px;font-size:11.5px;color:var(--muted-2);line-height:1.6}
+.map{display:grid;gap:8px;margin:16px 0 0}
+.map-row{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#41526B;background:#FAFBFE;border:1px solid var(--line-soft);border-radius:10px;padding:9px 11px}
+.map-row b{font-weight:700;color:var(--navy);flex:none}
+.map-row span{margin-left:auto;font-size:11px;font-weight:700;color:var(--ok)}
+.modal-foot{display:flex;gap:8px;margin-top:18px}
+.modal-foot .btn{flex:1}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);z-index:120;background:var(--navy);color:#fff;font-size:13px;font-weight:650;padding:11px 18px;border-radius:11px;box-shadow:0 18px 40px -18px rgba(15,36,64,.9);opacity:0;pointer-events:none;transition:.22s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* how */
+.how{padding:36px 0 10px}
+.how h2{font-size:13px;font-weight:750;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;margin:0 0 14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.step .n{font-size:11px;font-weight:800;color:var(--blue)}
+.step b{display:block;margin-top:6px;font-size:13.5px;color:var(--navy);font-weight:700}
+.step p{margin:5px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 34px;background:#fff}
+.foot-in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;font-size:12px;color:var(--muted-2)}
+.foot-in b{color:var(--navy);font-weight:700}
+.foot-in .r{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap}
+.foot-in a{color:var(--muted);text-decoration:none}
+.foot-in a:hover{color:var(--blue)}
+
+/* responsive */
+@media (max-width:960px){
+  .studio{grid-template-columns:1fr;gap:16px}
+  .hero{padding:30px 0 4px}
+  .steps{grid-template-columns:1fr}
+  .status-pill span.txt{display:none}
+  .status-pill{padding:0 10px}
+  .seg.purpose button{min-width:calc(50% - 7px)}
+}
+@media (max-width:560px){
+  .wrap{padding:0 15px}
+  .head-in{height:60px;gap:10px}
+  .logo{width:34px;height:34px;border-radius:9px}
+  .brand-txt b{font-size:13.5px}
+  .brand-txt span{font-size:9px;letter-spacing:.12em}
+  .card-h{padding:15px 15px 0}
+  .card-b{padding:13px 15px 16px}
+  .samples{grid-template-columns:1fr}
+  .seg.purpose button{min-width:100%}
+  .seg.purpose button small{display:none}
+  .seg button{font-size:12.3px;padding:8px 11px}
+  .ba-wrap{aspect-ratio:4/3}
+  .gen-btn{height:50px;font-size:14px}
+  .foot-in .r{margin-left:0}
+  .hero-tags .tag{font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="./" aria-label="고운종합건축사사무소 홈">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 20V8.5L12 3l9 5.5V20h-6.2v-6.4H9.2V20H3Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.6 8.6h3.1" stroke="#7FA8FF" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-txt">
+        <b>고운종합건축사사무소</b>
+        <span>GOWOON · ARCHI VISION</span>
+      </span>
+    </a>
+    <div class="head-right">
+      <span class="status-pill" title="Gemini API 키 연결 준비됨 — 시안 모드로 동작 중">
+        <i class="dot" aria-hidden="true"></i><span class="txt">Gemini API 연결 준비됨</span>
+      </span>
+      <button class="icon-btn" id="openSettings" aria-label="AI 연결 설정 열기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <span class="eyebrow">Architectural Visualization Studio</span>
+    <h1>도면 한 장으로,<br><em>하이엔드 3D 조감도</em>까지</h1>
+    <p>2D 설계도면을 올리고 목적·시점·외장재·시간대를 고르면, 하이엔드 조감도 프리셋과 국문·영문 프롬프트를 자동으로 조립합니다. 고운종합건축사사무소의 시각화 작업 흐름을 그대로 담은 내부 시안입니다.</p>
+    <div class="hero-tags">
+      <span class="tag"><i></i>실사 기반 렌더링</span>
+      <span class="tag"><i></i>긍정 키워드 5종 · 네거티브 17종 기본 적용</span>
+      <span class="tag"><i></i>국문·영문 프롬프트 원클릭 복사</span>
+    </div>
+  </section>
+
+  <section class="studio wrap">
+
+    <!-- LEFT -->
+    <div class="col">
+      <section class="card">
+        <div class="card-h"><span class="num">01</span><h2>2D 설계도면</h2><span class="hint">JPG · PNG</span></div>
+        <div class="card-b">
+          <div class="drop" id="dropZone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" stroke-linecap="round"/></svg>
+            <b>도면 이미지를 끌어다 놓으세요</b>
+            <small>또는 파일 선택 · 도면이 없으면 아래 샘플로 바로 테스트</small>
+            <div class="drop-actions">
+              <button class="btn btn-primary" id="pickFile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5h4l2 2.5h7A1.5 1.5 0 0 1 20 9v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18V6.5Z" stroke-linejoin="round"/></svg>
+                도면 파일 선택
+              </button>
+              <button class="btn btn-ghost" id="clearPlan">비우기</button>
+            </div>
+            <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" hidden>
+          </div>
+
+          <div class="file-row" id="fileRow">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" stroke-linejoin="round"/><path d="M14 3v5h5"/></svg>
+            <span class="fname" id="fileName">—</span>
+            <span class="fsize" id="fileSize"></span>
+          </div>
+
+          <div class="samples">
+            <button class="sample" data-sample="house" aria-pressed="false">
+              <span class="thumb"><img id="thumbHouse" alt=""></span>
+              <span class="s-txt"><b>모던 단독주택</b><span>2층 평면도 · 샘플 ①</span></span>
+            </button>
+            <button class="sample" data-sample="retail" aria-pressed="false">
+              <span class="thumb"><img id="thumbRetail" alt=""></span>
+              <span class="s-txt"><b>근린생활시설</b><span>대지 배치도 · 샘플 ②</span></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-h"><span class="num">02</span><h2>렌더링 옵션</h2><span class="hint" id="optSummary">3 × 3 × 4 × 3</span></div>
+        <div class="card-b">
+          <div class="opt-group">
+            <div class="opt-label">목적 프리셋 <span>PURPOSE</span></div>
+            <div class="seg purpose" data-group="purpose">
+              <button data-val="brochure" aria-pressed="true"><b>분양 브로슈어용</b><small>고급스러운 홍보 퀄리티</small></button>
+              <button data-val="presentation" aria-pressed="false"><b>건축사무소 발표용</b><small>정확한 매스·구조 표현</small></button>
+              <button data-val="realistic" aria-pressed="false"><b>실사 기반 렌더링</b><small>현장·재료 사실감 우선</small></button>
+            </div>
+          </div>
+          <div class="opt-group">
+            <div class="opt-label">시점 <span>VIEW</span></div>
+            <div class="seg" data-group="view">
+              <button data-val="bird" aria-pressed="true">하이엔드 조감도</button>
+              <button data-val="eye" aria-pressed="false">아이레벨 투시도</button>
+              <button data-val="court" aria-pressed="false">중정·테라스 뷰</button>
+            </div>
+          </div>
+          <div class="opt-group">
+            <div class="opt-label">외장재 <span>MATERIAL</span></div>
+            <div class="seg" data-group="material">
+              <button data-val="concrete" aria-pressed="false">노출콘크리트</button>
+              <button data-val="stone" aria-pressed="true">라임스톤·석재</button>
+              <button data-val="wood" aria-pressed="false">목재 루버+유리</button>
+              <button data-val="metal" aria-pressed="false">메탈·징크 패널</button>
+            </div>
+          </div>
+          <div class="opt-group">
+            <div class="opt-label">조명 / 시간대 <span>LIGHT</span></div>
+            <div class="seg" data-group="light">
+              <button data-val="day" aria-pressed="false">맑은 주광</button>
+              <button data-val="golden" aria-pressed="true">골든아워 노을</button>
+              <button data-val="blue" aria-pressed="false">블루아워 야경</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-h"><span class="num">03</span><h2>하이엔드 키워드</h2><span class="hint">기본 활성</span></div>
+        <div class="card-b">
+          <div class="kw-head">
+            <span class="kw-title">긍정 키워드</span>
+            <span class="count" id="posCount">5 / 5</span>
+          </div>
+          <div class="chips" id="posChips"></div>
+
+          <div class="kw-head" style="margin-top:18px">
+            <span class="kw-title">제외 키워드 (Negative)</span>
+            <span class="count" id="negCount" style="background:#FFF3ED;color:#B4562A">17 / 17</span>
+          </div>
+          <div class="chips" id="negChips"></div>
+          <div class="switch-row">
+            <button class="btn-quiet" id="allNeg">전체 켜기</button>
+            <button class="btn-quiet" id="noneNeg">전체 끄기</button>
+            <span style="margin-left:auto" id="negHint">17종 모두 기본으로 제외됩니다</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col">
+      <section class="card preview-card">
+        <div class="card-h"><span class="num">A</span><h2>도면 미리보기</h2><span class="hint" id="viewHint">Bird's-eye · 준비됨</span></div>
+        <div class="card-b">
+          <div class="canvas-shell" id="canvasShell">
+            <canvas id="planCanvas" width="1120" height="700" aria-label="업로드한 2D 도면 미리보기"></canvas>
+            <span class="canvas-badge"><i></i>2D PLAN</span>
+            <span class="canvas-meta" id="canvasMeta">—</span>
+          </div>
+          <div class="plan-name">
+            <span>도면</span><b id="planLabel">모던 단독주택 2층 평면도</b>
+            <span class="sep">·</span><span id="planState">샘플 ①</span>
+          </div>
+        </div>
+      </section>
+
+      <div>
+        <button class="gen-btn" id="generateBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9L12 3.5Z" stroke-linejoin="round"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" stroke-linejoin="round"/></svg>
+          하이엔드 조감도 생성 미리보기
+        </button>
+        <p class="gen-note" id="genNote">선택한 옵션으로 렌더 프리셋과 프롬프트를 조립합니다 · API 키 없이 시안 동작</p>
+      </div>
+
+      <section class="card result" id="resultCard">
+        <div class="card-h"><span class="num">B</span><h2>Before / After</h2><span class="hint" id="renderTag">렌더 결과</span></div>
+        <div class="card-b">
+          <div class="loading" id="loading">
+            <div class="load-stage">
+              <div class="scan"></div>
+              <div class="load-in">
+                <div class="ring"></div>
+                <div class="load-msg" id="loadMsg">도면 구조 분석 중…</div>
+                <div class="load-sub" id="loadSub">평면 → 매스 변환 · 0%</div>
+                <div class="bar"><i id="barFill"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ba-wrap" id="baWrap">
+            <div class="ba-layer ba-before" id="baBefore"><img id="beforeImg" alt="업로드한 2D 도면"></div>
+            <div class="ba-layer ba-after" id="baAfter"><img id="afterImg" alt="하이엔드 3D 조감도 렌더 결과"></div>
+            <div class="ba-line"></div>
+            <div class="ba-knob" id="baKnob" role="slider" tabindex="0" aria-label="전후 비교 슬라이더" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9.5 8 5.5 12l4 4M14.5 8l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="ba-tag b">BEFORE · 2D 도면</span>
+            <span class="ba-tag a">AFTER · 하이엔드 조감도</span>
+          </div>
+          <div class="ba-foot">
+            <span>가운데 손잡이를 좌우로 끌어 비교하세요</span>
+            <span class="r">
+              <a class="copy-btn" id="dlRender" href="#" download="archi_vision_render.png" style="text-decoration:none">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 4v11m0 0-4-4m4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19h14" stroke-linecap="round"/></svg>
+                렌더 이미지 저장
+              </a>
+            </span>
+          </div>
+
+          <div class="prompt-block">
+            <div class="prompt-h"><b>영문 프롬프트</b><span class="lang">EN</span>
+              <button class="copy-btn" data-copy="enPrompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="9" width="10" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v9A1.5 1.5 0 0 0 5.5 17" stroke-linecap="round"/></svg><span>복사</span></button>
+            </div>
+            <textarea class="prompt en" id="enPrompt" readonly rows="4"></textarea>
+          </div>
+
+          <div class="prompt-block">
+            <div class="prompt-h"><b>한글 프롬프트</b><span class="lang">KO</span>
+              <button class="copy-btn" data-copy="koPrompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="9" width="10" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v9A1.5 1.5 0 0 0 5.5 17" stroke-linecap="round"/></svg><span>복사</span></button>
+            </div>
+            <textarea class="prompt" id="koPrompt" readonly rows="3"></textarea>
+          </div>
+
+          <div class="prompt-block">
+            <div class="prompt-h"><b>네거티브 프롬프트</b><span class="lang" id="negTag">17</span>
+              <button class="copy-btn" data-copy="negPrompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="9" width="10" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v9A1.5 1.5 0 0 0 5.5 17" stroke-linecap="round"/></svg><span>복사</span></button>
+            </div>
+            <textarea class="prompt neg" id="negPrompt" readonly rows="3"></textarea>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="how wrap">
+    <h2>Workflow</h2>
+    <div class="steps">
+      <div class="step"><span class="n">STEP 1</span><b>도면 올리기</b><p>사용권·배치도·평면도 이미지를 그대로 올립니다. 도면 없이 샘플로 흐름을 먼저 확인할 수 있습니다.</p></div>
+      <div class="step"><span class="n">STEP 2</span><b>프리셋 설계</b><p>용도(분양·발표·실사), 시점, 외장재, 시간대를 조합해 렌더 톤을 맞춥니다.</p></div>
+      <div class="step"><span class="n">STEP 3</span><b>프롬프트 복사</b><p>자동 조립된 국문·영문·네거티브 프롬프트를 복사해 렌더링 툴에 붙여 넣습니다.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <b>고운종합건축사사무소</b>
+    <span>세종특별자치시 한누리대로 2144, 스마트허브Ⅱ 8층 802B호</span>
+    <span>대표전화 044-866-0825</span>
+    <div class="r">
+      <a href="./">종합 홍보 홈</a>
+      <a href="./kgh.html">한옥 전문</a>
+      <span>GOWOON ARCHI VISION · 시안 v1.0</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal-card">
+    <div class="modal-h">
+      <div>
+        <h3 id="settingsTitle">AI 렌더링 연결</h3>
+        <p>Gemini 이미지 모델 연결을 위한 준비 상태입니다.</p>
+      </div>
+      <button class="modal-x" id="closeSettings" aria-label="닫기">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-b">
+      <div class="field">
+        <label for="apiKey">Gemini API 키</label>
+        <div class="fake-input">
+          <span style="letter-spacing:2px">••••••••••••••••••••</span>
+          <span class="lock" style="margin-left:auto">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+            추후 연결 예정
+          </span>
+        </div>
+        <small>현재는 시안 모드로 동작합니다. 도면 분석·프리셋 조립·프롬프트 생성은 모두 실제로 작동하며, 렌더 이미지는 대표 샘플 렌더로 대체됩니다. 키를 연결하면 같은 흐름 그대로 실시간 생성으로 전환됩니다.</small>
+      </div>
+      <div class="map">
+        <div class="map-row"><b>도면 분석</b><span>준비됨</span></div>
+        <div class="map-row"><b>프리셋 · 네거티브 조립</b><span>작동 중</span></div>
+        <div class="map-row"><b>실시간 이미지 생성</b><span>키 연결 후</span></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="settingsClose2">닫기</button>
+        <button class="btn btn-primary" id="settingsDemo" style="opacity:.85">연결 준비 중</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- data ---------------- */
+  const POS = [
+    {ko:"하이엔드 건축 조감도", en:"high-end architectural aerial rendering"},
+    {ko:"분양 브로슈어용", en:"sales brochure quality"},
+    {ko:"건축사무소 발표용", en:"architecture firm presentation quality"},
+    {ko:"실사 기반 렌더링", en:"photorealistic rendering"},
+    {ko:"매우 현실적인 소재 표현", en:"highly realistic material representation"}
+  ];
+  const NEG = [
+    {ko:"과도한 왜곡", en:"excessive distortion"},
+    {ko:"만화풍", en:"cartoon style"},
+    {ko:"일러스트 느낌", en:"illustration look"},
+    {ko:"비현실적인 구조 변경", en:"unrealistic structural change"},
+    {ko:"과장된 반사", en:"exaggerated reflections"},
+    {ko:"과도한 안개", en:"excessive fog"},
+    {ko:"저해상도", en:"low resolution"},
+    {ko:"흐릿한 디테일", en:"blurry details"},
+    {ko:"흔들린 원근", en:"tilted perspective"},
+    {ko:"어색한 사람", en:"awkward human figures"},
+    {ko:"불필요한 장식 요소", en:"unnecessary decorative elements"},
+    {ko:"비대칭 왜곡", en:"asymmetric distortion"},
+    {ko:"영화 포스터 같은 과장된 연출", en:"over-dramatic movie-poster effects"},
+    {ko:"도면과 다른 형태", en:"deviation from the floor plan geometry"},
+    {ko:"유리 과다 반사", en:"excessive glass reflection"},
+    {ko:"플라스틱 같은 질감", en:"plastic-like texture"},
+    {ko:"장난감 같은 축척", en:"toy-like scale"}
+  ];
+  const PURPOSE = {
+    brochure:     {ko:"분양 브로슈어용",       en:"for a premium sales brochure, aspirational marketing quality", img:"assets/archi_sample_brochure.png",     tag:"분양 브로슈어 퀄리티", defaults:{material:"stone", light:"golden"}},
+    presentation: {ko:"건축사무소 발표용",     en:"for an architecture firm presentation board, precise and professional", img:"assets/archi_sample_presentation.png", tag:"발표용 보드 퀄리티", defaults:{material:"wood", light:"day"}},
+    realistic:    {ko:"실사 기반 렌더링",      en:"photorealistic site-accurate rendering with true materials and context", img:"assets/archi_sample_presentation.png", tag:"실사 기반 렌더", defaults:{material:"concrete", light:"day"}}
+  };
+  const VIEW = {
+    bird: {ko:"하이엔드 조감도", en:"bird's-eye aerial view at a 40–45° angle, full massing and surrounding context visible", short:"Bird's-eye"},
+    eye:  {ko:"아이레벨 투시도", en:"eye-level perspective from the street, human-scale framing", short:"Eye-level"},
+    court:{ko:"중정·테라스 뷰", en:"courtyard and terrace view inside the mass, layered interior-exterior depth", short:"Courtyard"}
+  };
+  const MAT = {
+    concrete:{ko:"노출콘크리트", en:"exposed architectural concrete with fine board-form texture", short:"Concrete"},
+    stone:   {ko:"라임스톤·석재", en:"limestone and natural stone cladding with precise joints", short:"Limestone"},
+    wood:    {ko:"목재 루버+유리", en:"timber louvers combined with full-height glazing", short:"Timber + glass"},
+    metal:   {ko:"메탈·징크 패널", en:"matte metal and zinc panel cladding with standing seams", short:"Metal / zinc"}
+  };
+  const LIGHT = {
+    day:    {ko:"맑은 주광", en:"clear midday sunlight, soft natural shadows, bright sky", filter:"saturate(1.02) brightness(1.04) contrast(1.02)"},
+    golden: {ko:"골든아워 노을", en:"golden-hour sunset light, warm low sun, long soft shadows", filter:"sepia(.16) saturate(1.14) brightness(1.03) contrast(1.03)"},
+    blue:   {ko:"블루아워 야경", en:"blue-hour dusk, cool ambient light with warm interior lighting glowing", filter:"hue-rotate(-12deg) saturate(1.12) brightness(.82) contrast(1.08)"}
+  };
+
+  /* ---------------- state ---------------- */
+  const state = {
+    plan: null,            // {src, label, state, kind}
+    opts: {purpose:"brochure", view:"bird", material:"stone", light:"golden"},
+    pos: new Set(POS.map((_,i)=>i)),
+    neg: new Set(NEG.map((_,i)=>i)),
+    rendering: false
+  };
+
+  const $ = (s,r)=> (r||document).querySelector(s);
+  const $$ = (s,r)=> Array.from((r||document).querySelectorAll(s));
+
+  /* ---------------- sample plans (inline SVG) ---------------- */
+  function svgToDataUrl(svg){
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace(/\s{2,}/g," "));
+  }
+
+  const HOUSE_SVG = `
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+    <rect width="800" height="520" fill="#FBFCFE"/>
+    <g stroke="#EDF1F7" stroke-width="1">
+      ${Array.from({length:15},(_,i)=>`<line x1="${40+i*50}" y1="30" x2="${40+i*50}" y2="490"/>`).join("")}
+      ${Array.from({length:10},(_,i)=>`<line x1="40" y1="${30+i*50}" x2="760" y2="${30+i*50}"/>`).join("")}
+    </g>
+    <g>
+      <rect x="80" y="80" width="640" height="360" fill="#FFFFFF" stroke="#16304F" stroke-width="5"/>
+      <rect x="80" y="80" width="640" height="360" fill="none" stroke="#16304F" stroke-width="1.2" opacity=".28" stroke-dasharray="10 8"/>
+      <!-- interior walls -->
+      <g stroke="#16304F" stroke-width="3" stroke-linecap="square">
+        <line x1="80" y1="240" x2="720" y2="240"/>
+        <line x1="250" y1="80" x2="250" y2="240"/>
+        <line x1="380" y1="80" x2="380" y2="240"/>
+        <line x1="480" y1="80" x2="480" y2="240"/>
+        <line x1="600" y1="80" x2="600" y2="240"/>
+        <line x1="390" y1="240" x2="390" y2="440"/>
+        <line x1="560" y1="240" x2="560" y2="440"/>
+      </g>
+      <!-- room fills -->
+      <rect x="82" y="82" width="166" height="156" fill="#F5F8FD"/>
+      <rect x="252" y="82" width="126" height="156" fill="#F1F6F4"/>
+      <rect x="382" y="82" width="96" height="156" fill="#F5F8FD"/>
+      <rect x="482" y="82" width="116" height="156" fill="#F5F8FD"/>
+      <rect x="602" y="82" width="116" height="156" fill="#F5F8FD"/>
+      <rect x="82" y="242" width="306" height="196" fill="#EEF4FC"/>
+      <rect x="392" y="242" width="166" height="196" fill="#F6F8FB"/>
+      <rect x="562" y="242" width="156" height="196" fill="#F2F7F3"/>
+      <!-- labels -->
+      <g font-family="Malgun Gothic,sans-serif" font-size="15" fill="#3A4C64" text-anchor="middle">
+        <text x="165" y="160">침실 1</text><text x="165" y="180" font-size="10" fill="#8B99AC">3,900 × 3,600</text>
+        <text x="315" y="158">욕실 1</text><text x="433" y="160">계단</text>
+        <text x="540" y="160">드레스룸</text>
+        <text x="660" y="160">침실 2</text><text x="660" y="180" font-size="10" fill="#8B99AC">3,300 × 3,600</text>
+        <text x="235" y="330" font-size="17">거실 · Living</text><text x="235" y="352" font-size="10" fill="#8B99AC">6,200 × 5,400</text>
+        <text x="475" y="330" font-size="16">주방 · 식당</text><text x="475" y="352" font-size="10" fill="#8B99AC">3,900 × 4,200</text>
+        <text x="640" y="330" font-size="15">테라스</text><text x="640" y="352" font-size="10" fill="#8B99AC">Deck · Outdoor</text>
+      </g>
+      <!-- stairs -->
+      <g stroke="#16304F" stroke-width="1.6" fill="none" opacity=".75">
+        ${Array.from({length:6},(_,i)=>`<line x1="386" y1="${96+i*20}" x2="472" y2="${96+i*20}"/>`).join("")}
+        <path d="M470 200 h-10 v-16" stroke-width="1.8"/>
+      </g>
+      <!-- doors -->
+      <g stroke="#16304F" stroke-width="1.4" fill="none" opacity=".8">
+        <path d="M150 240 a34 34 0 0 1 34 -34"/><line x1="150" y1="240" x2="150" y2="206"/>
+        <path d="M330 240 a34 34 0 0 0 34 34" />
+        <path d="M520 240 a32 32 0 0 1 32 32"/>
+        <path d="M600 200 a30 30 0 0 1 30 30" />
+      </g>
+      <!-- windows -->
+      <g stroke="#3D6FB8" stroke-width="4" opacity=".85">
+        <line x1="95" y1="80" x2="225" y2="80"/><line x1="270" y1="80" x2="360" y2="80"/>
+        <line x1="500" y1="80" x2="580" y2="80"/><line x1="620" y1="80" x2="700" y2="80"/>
+        <line x1="80" y1="270" x2="80" y2="400"/><line x1="720" y1="270" x2="720" y2="410"/>
+        <line x1="110" y1="440" x2="290" y2="440"/><line x1="600" y1="440" x2="700" y2="440"/>
+      </g>
+      <!-- entry -->
+      <g stroke="#2457D6" stroke-width="2.4" fill="none">
+        <path d="M235 440 v34"/><path d="M235 474 l-7 -10 h14 z" fill="#2457D6"/>
+      </g>
+      <text x="252" y="500" font-family="Malgun Gothic,sans-serif" font-size="11" fill="#2457D6">주출입</text>
+      <!-- dimensions -->
+      <g stroke="#93A3B8" stroke-width="1" font-family="sans-serif" font-size="10" fill="#7B8AA0">
+        <line x1="80" y1="58" x2="720" y2="58"/>
+        <line x1="80" y1="52" x2="80" y2="64"/><line x1="250" y1="52" x2="250" y2="64"/><line x1="390" y1="52" x2="390" y2="64"/><line x1="560" y1="52" x2="560" y2="64"/><line x1="720" y1="52" x2="720" y2="64"/>
+        <text x="165" y="50" text-anchor="middle">4,200</text>
+        <text x="320" y="50" text-anchor="middle">3,700</text>
+        <text x="475" y="50" text-anchor="middle">4,400</text>
+        <text x="640" y="50" text-anchor="middle">4,100</text>
+        <line x1="58" y1="80" x2="58" y2="440"/><line x1="52" y1="80" x2="64" y2="80"/><line x1="52" y1="240" x2="64" y2="240"/><line x1="52" y1="440" x2="64" y2="440"/>
+        <text x="46" y="165" text-anchor="middle" transform="rotate(-90 46 165)">4,200</text>
+        <text x="46" y="345" text-anchor="middle" transform="rotate(-90 46 345)">5,400</text>
+      </g>
+    </g>
+    <g font-family="Malgun Gothic,sans-serif">
+      <rect x="596" y="466" width="164" height="40" fill="#fff" stroke="#D6E0EE"/>
+      <text x="606" y="482" font-size="11" fill="#16304F" font-weight="bold">모던 단독주택 · 2층 평면도</text>
+      <text x="606" y="497" font-size="9" fill="#8B99AC">SCALE 1:100 · GOWOON ARCHI VISION</text>
+    </g>
+    <g transform="translate(724 466)">
+      <circle cx="16" cy="16" r="15" fill="#fff" stroke="#C9D5E8"/>
+      <path d="M16 4 l4 10 h-8 z" fill="#16304F"/><path d="M16 28 l-4 -10 h8 z" fill="#C9D5E8"/>
+      <text x="16" y="9" font-family="sans-serif" font-size="7" fill="#fff" text-anchor="middle">N</text>
+    </g>
+  </svg>`;
+
+  const RETAIL_SVG = `
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+    <rect width="800" height="520" fill="#FBFCFE"/>
+    <g stroke="#EDF1F7" stroke-width="1">
+      ${Array.from({length:15},(_,i)=>`<line x1="${40+i*50}" y1="30" x2="${40+i*50}" y2="490"/>`).join("")}
+      ${Array.from({length:10},(_,i)=>`<line x1="40" y1="${30+i*50}" x2="760" y2="${30+i*50}"/>`).join("")}
+    </g>
+    <!-- roads -->
+    <rect x="0" y="446" width="800" height="74" fill="#F2F4F8"/>
+    <g stroke="#DCE3EE" stroke-width="1"><line x1="0" y1="452" x2="800" y2="452"/></g>
+    <g stroke="#C9D3E2" stroke-width="1.4" stroke-dasharray="16 12"><line x1="0" y1="484" x2="800" y2="484"/></g>
+    <text x="26" y="476" font-family="Malgun Gothic,sans-serif" font-size="11" fill="#8B99AC">도로 6.0m</text>
+    <g stroke="#DCE3EE" stroke-width="1"><rect x="0" y="430" width="800" height="16" fill="#F7F9FC"/></g>
+    <text x="700" y="442" font-family="Malgun Gothic,sans-serif" font-size="9" fill="#A6B2C4">보도</text>
+
+    <!-- site -->
+    <path d="M70 70 H730 V430 H70 Z" fill="#FCFEFD" stroke="#16304F" stroke-width="2.4" stroke-dasharray="14 7"/>
+    <g font-family="Malgun Gothic,sans-serif" font-size="9" fill="#7B8AA0"><text x="78" y="62">대지경계선</text></g>
+
+    <!-- building footprint -->
+    <rect x="150" y="120" width="330" height="200" fill="#E8EEF9" stroke="#16304F" stroke-width="4"/>
+    <g stroke="#8FA6CB" stroke-width="1">
+      ${Array.from({length:7},(_,i)=>`<line x1="${150+i*47}" y1="120" x2="${150+i*47}" y2="320"/>`).join("")}
+    </g>
+    <text x="315" y="212" font-family="Malgun Gothic,sans-serif" font-size="16" fill="#16304F" text-anchor="middle" font-weight="bold">근린생활시설</text>
+    <text x="315" y="234" font-family="Malgun Gothic,sans-serif" font-size="11" fill="#5D6C82" text-anchor="middle">지상 2층 · 연면적 396.7㎡</text>
+    <text x="315" y="252" font-family="Malgun Gothic,sans-serif" font-size="10" fill="#8B99AC" text-anchor="middle">1F 카페 · 2F 사무소</text>
+
+    <!-- canopy / terrace -->
+    <rect x="490" y="150" width="150" height="120" fill="#F1F7F2" stroke="#7FA98C" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="565" y="206" font-family="Malgun Gothic,sans-serif" font-size="11" fill="#4C7A5D" text-anchor="middle">테라스</text>
+    <text x="565" y="222" font-family="Malgun Gothic,sans-serif" font-size="9" fill="#7FA98C" text-anchor="middle">조경 · 파고라</text>
+
+    <!-- parking -->
+    <g stroke="#16304F" stroke-width="2" fill="#FFFFFF">
+      ${[0,1,2,3,4,5].map(i=>`<rect x="${110+i*52}" y="352" width="52" height="76"/>`).join("")}
+    </g>
+    <g font-family="Malgun Gothic,sans-serif" fill="#2457D6" text-anchor="middle" font-size="12" font-weight="bold">
+      ${[0,1,2,3,4,5].map(i=>`<text x="${136+i*52}" y="396">P</text>`).join("")}
+    </g>
+    <text x="86" y="396" font-family="Malgun Gothic,sans-serif" font-size="10" fill="#5D6C82" transform="rotate(-90 86 396)">주차장 6대</text>
+
+    <!-- trees -->
+    <g stroke="#6E9B7C" stroke-width="1.6" fill="#EAF4EC">
+      <circle cx="540" cy="330" r="20"/><circle cx="600" cy="300" r="14"/><circle cx="660" cy="350" r="18"/><circle cx="300" cy="360" r="16"/><circle cx="720" cy="120" r="14"/><circle cx="110" cy="140" r="13"/>
+    </g>
+    <text x="660" y="392" font-family="Malgun Gothic,sans-serif" font-size="10" fill="#4C7A5D" text-anchor="middle">조경</text>
+
+    <!-- entrance arrow -->
+    <g stroke="#2457D6" stroke-width="2.6" fill="none">
+      <path d="M480 400 V340"/><path d="M480 328 l-8 12 h16 z" fill="#2457D6"/>
+    </g>
+    <text x="496" y="418" font-family="Malgun Gothic,sans-serif" font-size="10" fill="#2457D6">보행 동선</text>
+
+    <!-- north & scale in frame -->
+    <g transform="translate(716 44)">
+      <circle cx="16" cy="16" r="15" fill="#fff" stroke="#C9D5E8"/>
+      <path d="M16 4 l4 10 h-8 z" fill="#16304F"/><path d="M16 28 l-4 -10 h8 z" fill="#C9D5E8"/>
+      <text x="16" y="9" font-family="sans-serif" font-size="7" fill="#fff" text-anchor="middle">N</text>
+    </g>
+    <g font-family="Malgun Gothic,sans-serif">
+      <rect x="70" y="466" width="240" height="40" fill="#fff" stroke="#D6E0EE"/>
+      <line x1="82" y1="486" x2="182" y2="486" stroke="#16304F" stroke-width="2"/>
+      <line x1="82" y1="481" x2="82" y2="491" stroke="#16304F" stroke-width="2"/>
+      <line x1="182" y1="481" x2="182" y2="491" stroke="#16304F" stroke-width="2"/>
+      <line x1="132" y1="482" x2="132" y2="490" stroke="#16304F" stroke-width="1.4"/>
+      <text x="132" y="479" font-size="9" fill="#5D6C82" text-anchor="middle">0</text>
+      <text x="188" y="479" font-size="9" fill="#5D6C82">10m</text>
+      <text x="194" y="494" font-size="9" fill="#8B99AC">배치도 SCALE 1:300</text>
+    </g>
+  </svg>`;
+
+  const SAMPLES = {
+    house:  {src: svgToDataUrl(HOUSE_SVG),  label:"모던 단독주택 2층 평면도", state:"샘플 ①"},
+    retail: {src: svgToDataUrl(RETAIL_SVG), label:"근린생활시설 대지 배치도", state:"샘플 ②"}
+  };
+
+  /* ---------------- canvas preview ---------------- */
+  const canvas = $("#planCanvas"), ctx = canvas.getContext("2d");
+  let currentImg = null;
+
+  function drawPreview(src){
+    const img = new Image();
+    img.onload = function(){
+      currentImg = img;
+      paintPreview();
+      $("#canvasMeta").textContent = img.naturalWidth + " × " + img.naturalHeight + " px";
+    };
+    img.onerror = function(){ showToast("이미지를 불러오지 못했습니다. 다른 파일을 선택해 주세요."); };
+    img.src = src;
+  }
+
+  function paintPreview(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = canvas.clientWidth || 560;
+    const h = Math.round(w * 0.625);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.height = h + "px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle = "#F3F6FC"; ctx.fillRect(0,0,w,h);
+
+    // blueprint grid
+    ctx.strokeStyle = "rgba(36,87,214,.07)"; ctx.lineWidth = 1;
+    for(let x=0; x<w; x+=24){ ctx.beginPath(); ctx.moveTo(x+.5,0); ctx.lineTo(x+.5,h); ctx.stroke(); }
+    for(let y=0; y<h; y+=24){ ctx.beginPath(); ctx.moveTo(0,y+.5); ctx.lineTo(w,y+.5); ctx.stroke(); }
+
+    if(currentImg){
+      const pad = Math.max(14, w*0.045);
+      const availW = w - pad*2, availH = h - pad*2;
+      const r = Math.min(availW/currentImg.naturalWidth, availH/currentImg.naturalHeight);
+      const dw = currentImg.naturalWidth*r, dh = currentImg.naturalHeight*r;
+      const dx = (w-dw)/2, dy = (h-dh)/2;
+      ctx.save();
+      ctx.shadowColor = "rgba(15,36,64,.14)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+      ctx.fillStyle = "#fff"; ctx.fillRect(dx,dy,dw,dh);
+      ctx.restore();
+      ctx.drawImage(currentImg, dx, dy, dw, dh);
+      ctx.strokeStyle = "rgba(22,48,79,.14)"; ctx.lineWidth = 1; ctx.strokeRect(dx+.5,dy+.5,dw-1,dh-1);
+    }
+    // corner brackets
+    const m = 10, len = 16;
+    ctx.strokeStyle = "rgba(36,87,214,.5)"; ctx.lineWidth = 1.6;
+    [[m,m,1,1],[w-m,m,-1,1],[m,h-m,1,-1],[w-m,h-m,-1,-1]].forEach(([x,y,sx,sy])=>{
+      ctx.beginPath(); ctx.moveTo(x+sx*len,y); ctx.lineTo(x,y); ctx.lineTo(x,y+sy*len); ctx.stroke();
+    });
+  }
+  window.addEventListener("resize", ()=>{ if(currentImg) paintPreview(); });
+
+  /* ---------------- plan handling ---------------- */
+  function setPlan(plan, el){
+    state.plan = plan;
+    $$(".sample").forEach(b=>{ b.classList.toggle("on", b===el); b.setAttribute("aria-pressed", b===el ? "true":"false"); });
+    $("#planLabel").textContent = plan.label;
+    $("#planState").textContent = plan.state;
+    drawPreview(plan.src);
+    if(plan.file){
+      $("#fileRow").classList.add("show");
+      $("#fileName").textContent = plan.label;
+      $("#fileSize").textContent = plan.size;
+    } else {
+      $("#fileRow").classList.remove("show");
+    }
+  }
+
+  function loadFile(file){
+    if(!file) return;
+    if(!/^image\/(png|jpeg|webp)$/.test(file.type)){
+      showToast("JPG · PNG · WEBP 이미지만 올릴 수 있습니다.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = e => {
+      const kb = file.size < 1024*1024 ? Math.round(file.size/1024)+" KB" : (file.size/1024/1024).toFixed(1)+" MB";
+      setPlan({src:e.target.result, label:file.name.replace(/\.[^.]+$/,""), state:"업로드 도면", file:true, size:kb}, null);
+      showToast("도면을 불러왔습니다.");
+    };
+    reader.readAsDataURL(file);
+  }
+
+  const drop = $("#dropZone"), fileInput = $("#fileInput");
+  $("#pickFile").addEventListener("click", e=>{ e.stopPropagation(); fileInput.click(); });
+  drop.addEventListener("click", e=>{ if(e.target.closest("button")) return; fileInput.click(); });
+  fileInput.addEventListener("change", e=>{ loadFile(e.target.files[0]); fileInput.value = ""; });
+  ["dragenter","dragover"].forEach(ev=> drop.addEventListener(ev, e=>{ e.preventDefault(); drop.classList.add("dragover"); }));
+  ["dragleave","drop"].forEach(ev=> drop.addEventListener(ev, e=>{ e.preventDefault(); drop.classList.remove("dragover"); }));
+  drop.addEventListener("drop", e=>{
+    const f = e.dataTransfer.files && e.dataTransfer.files[0];
+    loadFile(f);
+  });
+  $("#clearPlan").addEventListener("click", e=>{
+    e.stopPropagation();
+    state.plan = null; currentImg = null;
+    $$(".sample").forEach(b=>{ b.classList.remove("on"); b.setAttribute("aria-pressed","false"); });
+    $("#fileRow").classList.remove("show");
+    $("#planLabel").textContent = "도면 없음";
+    $("#planState").textContent = "샘플을 선택하거나 파일을 올려 주세요";
+    $("#canvasMeta").textContent = "—";
+    paintPreview();
+    $("#resultCard").classList.remove("show");
+  });
+  $$(".sample").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const key = btn.dataset.sample;
+      setPlan({src:SAMPLES[key].src, label:SAMPLES[key].label, state:SAMPLES[key].state}, btn);
+    });
+  });
+
+  /* ---------------- option controls ---------------- */
+  function setOption(group, val){
+    state.opts[group] = val;
+    $$('[data-group="'+group+'"] button').forEach(b=>{
+      b.setAttribute("aria-pressed", b.dataset.val===val ? "true":"false");
+    });
+    updateSummary();
+  }
+
+  function updateSummary(){
+    const o = state.opts;
+    $("#viewHint").textContent = VIEW[o.view].short + " · " + LIGHT[o.light].ko;
+    $("#optSummary").textContent = PURPOSE[o.purpose].tag;
+  }
+
+  $$(".seg").forEach(seg=>{
+    seg.addEventListener("click", e=>{
+      const btn = e.target.closest("button[data-val]");
+      if(!btn) return;
+      const group = seg.dataset.group;
+      setOption(group, btn.dataset.val);
+      if(group === "purpose"){
+        // purpose preset also sets a sensible material/light default
+        const d = PURPOSE[btn.dataset.val].defaults;
+        setOption("material", d.material);
+        setOption("light", d.light);
+        showToast(PURPOSE[btn.dataset.val].ko + " 프리셋 적용 · " + MAT[d.material].ko + " / " + LIGHT[d.light].ko);
+      }
+    });
+  });
+
+  /* ---------------- keyword chips ---------------- */
+  function chipHtml(item, type, idx, on){
+    return '<button class="chip ' + (type==='neg'?'neg':'') + '" data-type="'+type+'" data-idx="'+idx+'" aria-pressed="'+on+'">'
+      + '<span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M5 12.5l4.5 4.5L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+      + item.ko + '</button>';
+  }
+  function renderChips(){
+    $("#posChips").innerHTML = POS.map((it,i)=>chipHtml(it,'pos',i,state.pos.has(i))).join("");
+    $("#negChips").innerHTML = NEG.map((it,i)=>chipHtml(it,'neg',i,state.neg.has(i))).join("");
+    updateCounts();
+  }
+  function updateCounts(){
+    $("#posCount").textContent = state.pos.size + " / " + POS.length;
+    $("#negCount").textContent = state.neg.size + " / " + NEG.length;
+    $("#negTag").textContent = String(state.neg.size);
+    $("#negHint").textContent = state.neg.size === NEG.length ? "17종 모두 기본으로 제외됩니다" : state.neg.size + "종 제외 적용";
+  }
+  document.addEventListener("click", e=>{
+    const chip = e.target.closest(".chip");
+    if(!chip) return;
+    const i = Number(chip.dataset.idx), set = chip.dataset.type === "pos" ? state.pos : state.neg;
+    if(set.has(i)) set.delete(i); else set.add(i);
+    chip.setAttribute("aria-pressed", set.has(i) ? "true":"false");
+    updateCounts();
+  });
+  $("#allNeg").addEventListener("click", ()=>{
+    NEG.forEach((_,i)=>state.neg.add(i)); renderChips();
+  });
+  $("#noneNeg").addEventListener("click", ()=>{
+    state.neg.clear(); renderChips();
+  });
+
+  /* ---------------- prompt assembly ---------------- */
+  function buildPrompts(){
+    const o = state.opts;
+    const posOk = POS.filter((_,i)=>state.pos.has(i));
+    const negOk = NEG.filter((_,i)=>state.neg.has(i));
+    const posEn = posOk.map(p=>p.en);
+    const posKo = posOk.map(p=>p.ko);
+
+    const en = [
+      "High-end architectural rendering of the building shown in the uploaded 2D drawing, " + VIEW[o.view].en + ", " + MAT[o.material].en + ", " + LIGHT[o.light].en + ", " + PURPOSE[o.purpose].en,
+      (posEn.length ? posEn.join(", ") : ""),
+      "geometry strictly matching the source plan, correct scale and proportions, realistic landscape and context, professional architectural photography, 8K, ultra-detailed, 16:9"
+    ].filter(Boolean).join(". ").replace(/\.\s*\./g,".") + ".";
+
+    const ko = [
+      "업로드한 2D 설계도면의 건물을 그대로 반영한 하이엔드 건축 조감도",
+      VIEW[o.view].ko + " 시점", MAT[o.material].ko + " 외장", LIGHT[o.light].ko,
+      PURPOSE[o.purpose].ko + " 퀄리티",
+      (posKo.length ? posKo.join(" · ") : ""),
+      "도면 형태와 정확히 일치, 실제 축척과 비례, 현실적인 조경과 주변 맥락, 전문 건축 사진, 8K 초고해상도, 16:9"
+    ].filter(Boolean).join(". ") + ".";
+
+    const neg = negOk.length ? negOk.map(n=>n.en).join(", ") : "(제외 키워드 없음 — 03 키워드 영역에서 선택)";
+
+    return {en, ko, neg, posOk, negOk};
+  }
+
+  /* ---------------- comparison slider ---------------- */
+  const baWrap = $("#baWrap");
+  let split = 50;
+  function setSplit(v){
+    split = Math.max(2, Math.min(98, v));
+    baWrap.style.setProperty("--split", split + "%");
+    $("#baKnob").setAttribute("aria-valuenow", Math.round(split));
+  }
+  function splitFromEvent(e){
+    const r = baWrap.getBoundingClientRect();
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    setSplit(x / r.width * 100);
+  }
+  let dragging = false;
+  const startDrag = e=>{ dragging = true; splitFromEvent(e); e.preventDefault(); };
+  baWrap.addEventListener("pointerdown", startDrag);
+  baWrap.addEventListener("pointermove", e=>{ if(dragging) splitFromEvent(e); });
+  window.addEventListener("pointerup", ()=>{ dragging = false; });
+  $("#baKnob").addEventListener("keydown", e=>{
+    if(e.key === "ArrowLeft"){ setSplit(split - 4); e.preventDefault(); }
+    if(e.key === "ArrowRight"){ setSplit(split + 4); e.preventDefault(); }
+  });
+
+  /* ---------------- generation ---------------- */
+  const STAGES = [
+    ["도면 구조 분석 중…", "벽체·개구부 인식"],
+    ["매스 변환 중…", "층고·지붕 형상 구성"],
+    ["재료·조명 매핑 중…", "외장재 질감과 시간대 적용"],
+    ["하이엔드 후처리 중…", "색보정·디테일 보정"],
+    ["프롬프트 조립 중…", "국문·영문·네거티브 정리"]
+  ];
+
+  async function generate(){
+    if(state.rendering) return;
+    if(!state.plan){
+      drop.classList.add("shake");
+      setTimeout(()=>drop.classList.remove("shake"), 400);
+      showToast("먼저 도면을 선택하거나 샘플 도면을 불러와 주세요.");
+      return;
+    }
+    state.rendering = true;
+    const btn = $("#generateBtn");
+    btn.disabled = true;
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9" stroke-dasharray="40 60" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.9s" repeatCount="indefinite"/></circle></svg> 렌더링 준비 중…';
+
+    const card = $("#resultCard");
+    card.classList.add("show");
+    $("#loading").classList.add("show");
+    baWrap.style.display = "none";
+    card.querySelector(".ba-foot").style.display = "none";
+    $$(".prompt-block").forEach(p=>p.style.display = "none");
+
+    // stage animation
+    for(let i=0;i<STAGES.length;i++){
+      $("#loadMsg").textContent = STAGES[i][0];
+      $("#loadSub").textContent = STAGES[i][1] + " · " + Math.round((i+1)/STAGES.length*100) + "%";
+      $("#barFill").style.width = Math.round((i+1)/STAGES.length*100) + "%";
+      await new Promise(r=>setTimeout(r, 520 + Math.random()*260));
+    }
+
+    // paint result
+    const p = PURPOSE[state.opts.purpose];
+    $("#afterImg").src = p.img;
+    $("#afterImg").style.setProperty("--x","");
+    document.documentElement.style.setProperty("--render-filter", LIGHT[state.opts.light].filter);
+    $("#beforeImg").src = state.plan.src;
+    $("#renderTag").textContent = p.tag + " · " + VIEW[state.opts.view].short;
+    $("#dlRender").href = p.img;
+
+    const pr = buildPrompts();
+    $("#enPrompt").value = pr.en;
+    $("#koPrompt").value = pr.ko;
+    $("#negPrompt").value = pr.neg;
+
+    $("#loading").classList.remove("show");
+    baWrap.style.display = "block";
+    card.querySelector(".ba-foot").style.display = "flex";
+    $$(".prompt-block").forEach(q=>q.style.display = "block");
+    setSplit(50);
+    card.scrollIntoView({behavior:"smooth", block:"nearest"});
+
+    btn.disabled = false;
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9L12 3.5Z" stroke-linejoin="round"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" stroke-linejoin="round"/></svg> 하이엔드 조감도 생성 미리보기';
+    state.rendering = false;
+    showToast("렌더 미리보기와 프롬프트가 준비되었습니다.");
+  }
+  $("#generateBtn").addEventListener("click", generate);
+
+  /* ---------------- copy ---------------- */
+  function copyText(text, btn){
+    const ok = ()=>{
+      const label = btn.querySelector("span");
+      const old = label.textContent;
+      btn.classList.add("done"); label.textContent = "복사됨";
+      setTimeout(()=>{ btn.classList.remove("done"); label.textContent = old; }, 1600);
+      showToast("클립보드에 복사했습니다.");
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok).catch(()=>fallback(text, ok));
+    } else fallback(text, ok);
+  }
+  function fallback(text, ok){
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); ok(); }catch(e){ showToast("복사에 실패했습니다. 직접 선택해 주세요."); }
+    document.body.removeChild(ta);
+  }
+  document.addEventListener("click", e=>{
+    const b = e.target.closest("[data-copy]");
+    if(!b) return;
+    const ta = document.getElementById(b.dataset.copy);
+    if(!ta.value){ showToast("먼저 렌더 미리보기를 생성해 주세요."); return; }
+    copyText(ta.value, b);
+  });
+
+  /* ---------------- toast ---------------- */
+  let toastTimer;
+  function showToast(msg){
+    const t = $("#toast");
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>t.classList.remove("show"), 2200);
+  }
+
+  /* ---------------- settings modal ---------------- */
+  const modal = $("#settingsModal");
+  function openModal(){ modal.classList.add("show"); $("#closeSettings").focus(); }
+  function closeModal(){ modal.classList.remove("show"); }
+  $("#openSettings").addEventListener("click", openModal);
+  $("#closeSettings").addEventListener("click", closeModal);
+  $("#settingsClose2").addEventListener("click", closeModal);
+  $("#settingsDemo").addEventListener("click", ()=> showToast("Gemini API 키 연결은 다음 단계에서 활성화됩니다."));
+  modal.addEventListener("click", e=>{ if(e.target === modal) closeModal(); });
+  document.addEventListener("keydown", e=>{ if(e.key === "Escape") closeModal(); });
+
+  /* ---------------- init ---------------- */
+  $("#thumbHouse").src = SAMPLES.house.src;
+  $("#thumbRetail").src = SAMPLES.retail.src;
+  renderChips();
+  updateSummary();
+  setPlan({src:SAMPLES.house.src, label:SAMPLES.house.label, state:SAMPLES.house.state}, $('.sample[data-sample="house"]'));
+  // canvas must have layout width before first paint
+  requestAnimationFrame(()=>{ if(currentImg) paintPreview(); });
+  setTimeout(()=>{ if(currentImg) paintPreview(); }, 120);
+})();
+</script>
+</body>
+</html>
