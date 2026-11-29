@@ -1146,19 +1146,16 @@ function buildUserPrompt(src){
   return lines.join("\n");
 }
 
-async function requestModel(model, parts, auth){
+async function requestModel(model, parts, auth, structured){
   const useKeyParam = auth !== "bearer";
   const base = API_HOST + model + ":generateContent";
   const url = useKeyParam ? base + "?key=" + encodeURIComponent(apiKey()) : base;
+  const gen = { temperature: 0.25, maxOutputTokens: 8192 };
+  if(structured){ gen.responseMimeType = "application/json"; gen.responseSchema = SCHEMA; }
   const payload = {
     systemInstruction: { parts: [{ text: buildSystemPrompt() }] },
     contents: [{ role: "user", parts: parts }],
-    generationConfig: {
-      temperature: 0.25,
-      responseMimeType: "application/json",
-      responseSchema: SCHEMA,
-      maxOutputTokens: 8192
-    }
+    generationConfig: gen
   };
   const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
   let timedOut = false;
@@ -1194,15 +1191,29 @@ function isAuthErr(e){
   return st === 401 || (st === 400 && /API_KEY_INVALID|API key not valid|ACCESS_TOKEN_TYPE/i.test((e.reason || "") + " " + (e.message || "")));
 }
 
+/* 모델·API 버전이 responseSchema 구성을 거부하는 경우(400) → 스키마 없이 한 번 더.
+   프롬프트가 이미 JSON 형식을 지시하므로 결과는 동일하게 받을 수 있다. */
+function isSchemaErr(e){
+  if(!e || (e.status || e.code) !== 400) return false;
+  return /schema|responseMime|response_mime|generationConfig|generation_config|Invalid JSON payload/i.test((e.message || "") + " " + (e.reason || ""));
+}
+
 async function callModel(parts){
   const model = currentModel();
+  const run = (auth, structured)=> requestModel(model, parts, auth, structured);
   try{
-    return await requestModel(model, parts, "key");
+    return await run("key", true);
   }catch(e1){
+    if(isSchemaErr(e1)){
+      try{ return await run("key", false); }catch(e1b){ e1 = e1b; }
+    }
     if(!isAuthErr(e1)) throw e1;
     try{
-      return await requestModel(model, parts, "bearer");
+      return await run("bearer", true);
     }catch(e2){
+      if(isSchemaErr(e2)){
+        try{ return await run("bearer", false); }catch(e2b){ e2 = e2b; }
+      }
       e2.triedBoth = true;
       e2.keyAuthMsg = e1.reason || e1.message || "";
       throw e2;
