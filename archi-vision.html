@@ -1766,7 +1766,7 @@ button.status-pill:hover{border-color:#C6D6F2}
 
     /* 복사·팝업 모두 사용자 제스처 안에서 끝나야 하므로 창을 먼저 연다 */
     let win = null;
-    try{ win = window.open(url, "_blank", "noopener"); }catch(e){ win = null; }
+    try{ win = window.open(url, "_blank"); if(win) win.opener = null; }catch(e){ win = null; }
 
     const ok = function(){
       showToast("프롬프트가 복사됐습니다! 열린 창에 도면과 함께 붙여넣으세요");
@@ -1780,7 +1780,7 @@ button.status-pill:hover{border-color:#C6D6F2}
     };
     writeClipboard(text).then(ok, fail);
 
-    if(!win){ setTimeout(function(){ showToast("팝업이 차단되었습니다. 주소창에 " + url + " 을(를) 열어 주세요"); }, 1600); }
+    if(!win){ setTimeout(function(){ showToast("팝업이 차단되었습니다. 주소창에 " + url + " 을(를) 열어 주세요"); }, 2300); }
   }
 
   document.addEventListener("click", function(e){
