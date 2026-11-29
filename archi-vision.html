@@ -1257,9 +1257,12 @@ button.status-pill:hover{border-color:#C6D6F2}
     };
   }
 
-  /* 네이티브 REST: POST /v1beta/models/{model}:generateContent?key=... */
-  async function requestImage(model, img, prompt, aspect, size, useImageConfig){
-    const url = API_HOST + model.id + ":generateContent?key=" + encodeURIComponent(apiKey());
+  /* 네이티브 REST: POST /v1beta/models/{model}:generateContent
+     auth="key" → ?key=... / auth="bearer" → Authorization: Bearer ... */
+  async function requestImage(model, img, prompt, aspect, size, useImageConfig, auth){
+    const base = API_HOST + model.id + ":generateContent";
+    const useKeyParam = auth !== "bearer";
+    const url = useKeyParam ? base + "?key=" + encodeURIComponent(apiKey()) : base;
     const gen = { responseModalities: ["TEXT", "IMAGE"] };
     if(useImageConfig){
       const ic = {};
@@ -1279,9 +1282,11 @@ button.status-pill:hover{border-color:#C6D6F2}
     const timer = setTimeout(function(){ timedOut = true; if(ctrl) ctrl.abort(); }, REQ_TIMEOUT);
     let res, text;
     try{
+      const headers = { "Content-Type": "application/json" };
+      if(!useKeyParam) headers["Authorization"] = "Bearer " + apiKey();
       res = await fetch(url, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: headers,
         body: JSON.stringify(payload),
         signal: ctrl ? ctrl.signal : undefined
       });
@@ -1296,9 +1301,33 @@ button.status-pill:hover{border-color:#C6D6F2}
     if(!res.ok || (json && json.error)){
       const info = sizeOfErr(res.status, json, text);
       info.kind = "API";
+      info.auth = useKeyParam ? "key" : "bearer";
       throw info;
     }
     return json;
+  }
+
+  function isAuthErr(e){
+    if(!e) return false;
+    const st = e.status || e.code || 0;
+    return st === 401 || (st === 400 && /API_KEY_INVALID|API key not valid/i.test((e.reason || "") + " " + (e.message || "")));
+  }
+
+  /* ?key= 로 먼저 시도하고, 인증이 거부되면 Authorization: Bearer 로 한 번 더
+     (AIza… 기존 키와 AQ.…. 신형 키를 모두 받아들이기 위한 이중 경로) */
+  async function callModel(model, img, prompt, aspect, size, useImageConfig){
+    try{
+      return { json: await requestImage(model, img, prompt, aspect, size, useImageConfig, "key"), auth: "key" };
+    }catch(e1){
+      if(!isAuthErr(e1)) throw e1;
+      try{
+        return { json: await requestImage(model, img, prompt, aspect, size, useImageConfig, "bearer"), auth: "bearer" };
+      }catch(e2){
+        e2.triedBoth = true;
+        e2.keyAuthMsg = e1.reason || e1.message || "";
+        throw e2;
+      }
+    }
   }
 
   function extractImage(json){
@@ -1355,9 +1384,10 @@ button.status-pill:hover{border-color:#C6D6F2}
     } else {
       const st = err.status || err.code || 0;
       const reason = (err.reason || "") + " " + (err.apiStatus || "") + " " + (err.message || "");
-      if(st === 400 && /API_KEY_INVALID|API key not valid/i.test(reason)){
-        title = "API 키가 올바르지 않습니다 (400)";
-        msg = "키를 다시 확인해 주세요. Google AI Studio > API 키에서 복사한 값을 그대로 붙여 넣으세요. (AIza… / AQ.Ab8… 두 형식 모두 사용할 수 있습니다.)";
+      const both = err.triedBoth ? " 같은 키로 ?key= 방식과 Authorization: Bearer 방식 두 가지를 모두 시도했지만 거부되었습니다." : "";
+      if(st === 401 || (st === 400 && /API_KEY_INVALID|API key not valid|ACCESS_TOKEN_TYPE/i.test(reason))){
+        title = "키가 인증되지 않았습니다 (" + st + ")";
+        msg = "키를 다시 확인해 주세요. Google AI Studio > API 키에서 값을 공백 없이 그대로 복사해 넣고, 그 키에 결제(유료 등급)가 연결되어 있는지도 확인해 주세요." + both + " 키가 만료·삭제되었다면 AI Studio에서 새 키를 발급하면 바로 사용할 수 있습니다.";
       } else if(st === 400){
         title = "요청 형식이 거부되었습니다 (400)";
         msg = (err.message || "") + " — 설정에서 모델을 바꿔 다시 시도해 보세요.";
@@ -1475,18 +1505,19 @@ button.status-pill:hover{border-color:#C6D6F2}
       for(let i=0;i<order.length;i++){
         const m = modelDef(order[i]);
         try{
-          json = await requestImage(m, img, prompt, aspect, sizeFor(m), true);
-          used = m;
+          const r = await callModel(m, img, prompt, aspect, sizeFor(m), true);
+          json = r.json; used = m;
           break;
         }catch(err){
           last = err;
+          if(isAuthErr(err)) throw err;   /* 키 문제는 모델을 바꿔도 같으므로 즉시 중단 */
           /* imageConfig 미지원 응답이면 설정 없이 한 번 더 */
           if(err.kind === "API" && err.status === 400 && /image(config|size|_size)|aspect ?ratio/i.test(err.message || "")){
             try{
-              json = await requestImage(m, img, prompt, aspect, "", false);
-              used = m;
+              const r2 = await callModel(m, img, prompt, aspect, "", false);
+              json = r2.json; used = m;
               break;
-            }catch(e2){ last = e2; }
+            }catch(e2){ last = e2; if(isAuthErr(e2)) throw e2; }
           }
           const gone = last && last.kind === "API" && (last.status === 404 || /not found|not supported|not available|unsupported/i.test(last.message || ""));
           if(gone && i < order.length - 1){
