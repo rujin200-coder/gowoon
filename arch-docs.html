@@ -398,6 +398,9 @@ input[type="text"]::placeholder,textarea::placeholder{color:#A6B2C4}
   .mode-tabs{grid-template-columns:1fr}
   .mode-tab .mt small{white-space:normal}
 }
+@media (min-width:1081px){
+  #inputCol .card,#dailyCol .card{position:sticky;top:82px}
+}
 @media (max-width:620px){
   .wrap{padding:0 15px}
   .card-h{padding:16px 16px 0}
@@ -1680,9 +1683,11 @@ function applyResultView(){
   if(m === "tender"){
     $("#emptyTitle").textContent = "아직 점검표가 없습니다";
     $("#emptyDesc").innerHTML = "왼쪽에 공고문·지침서를 넣고 <b>서류 점검표 만들기</b>를 누르면 이 자리에 개요·일정, 제출 서류 체크리스트, 실격·감점 조항, 담당자 재확인 항목이 정리됩니다.";
+    $("#emptyList").innerHTML = "<li>키가 없으면 <b>샘플 점검표 미리보기</b>로 완성본을 먼저 확인하세요</li><li>실제 점검은 <b>Gemini API 연동</b> 또는 <b>무료 Gemini·ChatGPT 복사 연동</b>으로 진행됩니다</li>";
   } else {
     $("#emptyTitle").textContent = "아직 초안이 없습니다";
     $("#emptyDesc").innerHTML = "왼쪽에 현장 메모를 넣고 <b>일보·회의록 초안 만들기</b>를 누르면 일시·공정·참석자 요약과 공정별·안건별 본문, 보완 자료, 서명 대기 항목이 정리됩니다.";
+    $("#emptyList").innerHTML = "<li>키가 없으면 <b>샘플 초안 미리보기</b>로 완성본을 먼저 확인하세요</li><li>실제 작성은 <b>Gemini API 연동</b> 또는 <b>무료 Gemini·ChatGPT 복사 연동</b>으로 진행됩니다</li>";
   }
 }
 
@@ -1788,6 +1793,7 @@ const MODES = {
     loadSub: "공고문 → 서류 → 실격 조항",
     emptyContentMsg: "공고문·지침서 파일을 올리거나 텍스트를 붙여넣어 주세요. 샘플 ①·② 버튼으로 예시 자료를 불러올 수도 있습니다.",
     previewLabel: "점검표",
+    genDone: "점검표를 만들었습니다. A4 인쇄·마크다운 복사로 바로 내보낼 수 있습니다.",
     markdown: mdTender,
     freePrompt: freeTender
   },
@@ -1803,6 +1809,7 @@ const MODES = {
     loadSub: "메모 → 공정·안건 → 서명 대기",
     emptyContentMsg: "현장 메모·카톡 대화를 붙여넣거나 파일을 올려 주세요. 샘플 ①·② 버튼으로 예시 메모를 불러올 수도 있습니다.",
     previewLabel: "초안",
+    genDone: "일보·회의록 초안을 만들었습니다. A4 인쇄·마크다운 복사로 바로 내보낼 수 있습니다.",
     markdown: mdDaily,
     freePrompt: freeDaily
   }
@@ -2096,7 +2103,7 @@ async function generate(mode){
     setBusy(mode, false);
     hideErr();
     cfg.render(rep, { sample:false });
-    showToast(cfg.previewLabel + "를 만들었습니다. A4 인쇄·마크다운 복사로 바로 내보낼 수 있습니다.");
+    showToast(cfg.genDone);
   }catch(e){
     setBusy(mode, false);
     if(e && e.kind === "PARSE"){
@@ -2117,7 +2124,7 @@ function previewSample(mode, idx){
   const src = { name: s.name || "", source: s.short, docType: s.docType || "" };
   const rep = cfg.normalize(s.report, src);
   cfg.render(rep, { sample:true });
-  showToast("샘플 " + (i === 0 ? "①" : "②") + " " + cfg.previewLabel + "를 미리보기로 열었습니다");
+  showToast("샘플 " + (i === 0 ? "①" : "②") + " " + cfg.previewLabel + " 미리보기를 열었습니다");
 }
 
 /* ============================================================
