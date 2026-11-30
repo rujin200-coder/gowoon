@@ -237,7 +237,7 @@ input[type="text"]::placeholder,textarea::placeholder{color:#A6B2C4}
 /* ---------- report ---------- */
 .report{display:none;scroll-margin-top:82px}
 .report.show{display:block}
-.r-head{border-bottom:2px solid var(--navy);padding-bottom:14px}
+.r-head{border-bottom:2px solid var(--navy);padding-bottom:16px}
 .r-brand{font-size:10.6px;font-weight:800;letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
 .r-head h2{margin:8px 0 0;font-size:19px;line-height:1.35;letter-spacing:-.03em;color:var(--navy);font-weight:800}
 .r-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -1695,8 +1695,7 @@ function renderTender(rep, meta){
   metaChips($("#tMeta"), [
     ["공고", rep.project || "미지정"],
     rep.agency ? ["발주", rep.agency] : null,
-    ["작성", todayStr()],
-    (meta && meta.sample) ? ["구분", "샘플 자료(시연용)", true] : null
+    ["작성", todayStr()]
   ]);
   $("#tSummary").textContent = rep.summary || "";
 
@@ -1745,8 +1744,7 @@ function renderDaily(rep, meta){
 
   metaChips($("#dMeta"), [
     ["문서", rep.docType || (isMeeting ? "설계·현장 회의록" : "감리·공사일보")],
-    ["작성", todayStr()],
-    (meta && meta.sample) ? ["구분", "샘플 메모(시연용)", true] : null
+    ["작성", todayStr()]
   ]);
 
   $("#dSummary").textContent = rep.summary || "";
