@@ -1,0 +1,2479 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GOWOON ARCH DOCS | 입찰·설계공모 서류 점검 · 공사·감리일보/회의록</title>
+<meta name="description" content="고운종합건축사사무소 GOWOON ARCH DOCS. 공고문·설계공모 지침서를 넣으면 제출 서류·자격요건 체크리스트와 실격·감점 조항을 원문 근거와 함께 정리하고, 현장 메모를 공사·감리일보와 회의록 초안으로 바꿔 주는 건축 실무 AI 문서 도우미.">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="author" content="주식회사 고운종합건축사사무소">
+<meta property="og:title" content="GOWOON ARCH DOCS | 건축 실무 AI 문서 도우미">
+<meta property="og:description" content="입찰·설계공모 서류 점검표와 공사·감리일보·회의록 초안을 AI로 정리합니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2440'/%3E%3Cpath d='M18 44V20h10v24H18zm18 0V28h10v16H36z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0E1B2C;
+  --navy:#0F2440;
+  --blue:#2457D6;
+  --blue-dark:#1B45AE;
+  --blue-tint:#EEF3FF;
+  --bg:#F5F7FB;
+  --card:#FFFFFF;
+  --line:#E3E8F1;
+  --line-soft:#EDF1F7;
+  --muted:#5D6C82;
+  --muted-2:#8B99AC;
+  --ok:#128B62;
+  --warn:#B26A12;
+  --radius:18px;
+  --shadow-sm:0 1px 2px rgba(15,36,64,.05), 0 8px 24px -12px rgba(15,36,64,.18);
+  --shadow-md:0 2px 6px rgba(15,36,64,.05), 0 24px 48px -28px rgba(15,36,64,.32);
+  --maxw:1240px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:15px;line-height:1.6;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line-soft)}
+.head-in{display:flex;align-items:center;gap:14px;height:66px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;min-width:0}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--navy);display:grid;place-items:center;flex:none;box-shadow:0 6px 14px -8px rgba(15,36,64,.6)}
+.logo svg{width:20px;height:20px;display:block}
+.brand-txt{min-width:0}
+.brand-txt b{display:block;font-size:15px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.brand-txt span{display:block;font-size:10.5px;letter-spacing:.16em;color:var(--muted-2);font-weight:600;text-transform:uppercase;white-space:nowrap}
+.head-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.status-pill{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;background:#FFF6ED;border:1px solid #F3D9BF;color:#8F5414;font-size:12.5px;font-weight:600;white-space:nowrap;transition:.16s}
+.status-pill:hover{border-color:#EBC7A2}
+.status-pill.ok{background:#EDF9F3;border-color:#C4E8D6;color:#0F7B57}
+.status-pill.ok:hover{border-color:#A9DCC4}
+.status-pill .dot{width:7px;height:7px;border-radius:50%;background:#E08A2E;box-shadow:0 0 0 3px rgba(224,138,46,.16);flex:none}
+.status-pill.ok .dot{background:var(--ok);box-shadow:0 0 0 3px rgba(18,139,98,.16)}
+.icon-btn{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;border:1px solid var(--line);background:#fff;color:var(--navy);transition:.16s}
+.icon-btn:hover{background:#F7F9FD;border-color:#CFD9E8}
+.icon-btn svg{width:18px;height:18px}
+
+/* ---------- hero ---------- */
+.hero{padding:40px 0 6px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.18em;color:var(--blue);text-transform:uppercase}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:var(--blue);display:block}
+.hero h1{margin:14px 0 0;font-size:clamp(25px,4.2vw,39px);line-height:1.24;letter-spacing:-.035em;font-weight:800;color:var(--navy)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{margin:14px 0 0;max-width:720px;color:var(--muted);font-size:15px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{font-size:12.5px;font-weight:600;color:#33445B;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px}
+.tag i{width:5px;height:5px;border-radius:50%;background:var(--blue);display:block}
+
+/* ---------- mode tabs ---------- */
+.mode-wrap{padding-top:22px}
+.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:var(--shadow-sm)}
+.mode-tab{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:11px;border:1px solid transparent;text-align:left;transition:.16s;min-width:0}
+.mode-tab .mi{width:36px;height:36px;border-radius:10px;background:#F1F4FA;display:grid;place-items:center;font-size:17px;flex:none;transition:.16s}
+.mode-tab .mt{min-width:0}
+.mode-tab .mt b{display:block;font-size:14px;font-weight:750;color:var(--navy);letter-spacing:-.02em;line-height:1.35}
+.mode-tab .mt small{display:block;font-size:11.3px;color:var(--muted-2);margin-top:2px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mode-tab:hover{background:#FAFBFE}
+.mode-tab.on{background:var(--navy);border-color:var(--navy);box-shadow:0 12px 24px -18px rgba(15,36,64,.9)}
+.mode-tab.on .mt b{color:#fff}
+.mode-tab.on .mt small{color:#A9BAD3}
+.mode-tab.on .mi{background:rgba(255,255,255,.13);color:#fff}
+
+/* ---------- layout ---------- */
+.studio{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:20px;padding:20px 0 8px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.card-h{display:flex;align-items:center;gap:10px;padding:18px 20px 0;flex-wrap:wrap}
+.num{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--blue);background:var(--blue-tint);border-radius:7px;padding:3px 7px;flex:none}
+.card-h h2{margin:0;font-size:15.5px;font-weight:750;letter-spacing:-.02em;color:var(--navy)}
+.card-h .hint{margin-left:auto;font-size:12px;color:var(--muted-2)}
+.card-b{padding:16px 20px 20px}
+
+/* ---------- fields ---------- */
+.field{margin-top:14px}
+.field:first-child{margin-top:0}
+.field > label,.field > .lbl{display:block;font-size:12.3px;font-weight:700;color:#33445B;margin-bottom:7px;letter-spacing:-.01em}
+.field > label small{font-weight:500;color:var(--muted-2);margin-left:5px;font-size:11.3px}
+input[type="text"],textarea{
+  width:100%;border:1px solid var(--line);border-radius:11px;background:#fff;padding:0 12px;
+  font-size:13.5px;color:var(--ink);font-family:inherit;letter-spacing:-.01em;transition:.14s
+}
+input[type="text"]{height:44px}
+textarea{padding:11px 12px;line-height:1.68;resize:vertical;min-height:120px}
+input[type="text"]:focus,textarea:focus{outline:none;border-color:#9DB6E4;box-shadow:0 0 0 3px rgba(36,87,214,.1)}
+input[type="text"]::placeholder,textarea::placeholder{color:#A6B2C4}
+
+.seg{display:flex;flex-wrap:wrap;gap:7px}
+.seg button{
+  height:36px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:#fff;
+  font-size:12.6px;font-weight:650;color:#42536B;transition:.14s;display:inline-flex;align-items:center;gap:6px
+}
+.seg button:hover{border-color:#B9CBEA;background:#FAFBFE}
+.seg button.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 8px 16px -12px rgba(15,36,64,.9)}
+
+/* ---------- drop ---------- */
+.drop{
+  position:relative;border:1.5px dashed #C9D5E8;border-radius:14px;background:
+    linear-gradient(#fff,#fff) padding-box,
+    repeating-linear-gradient(45deg,#F7F9FD 0 10px,#fff 10px 20px);
+  transition:.18s;padding:22px 18px;text-align:center;cursor:pointer
+}
+.drop:hover{border-color:#9DB6E4;background:linear-gradient(#FCFDFF,#FCFDFF)}
+.drop.dragover{border-color:var(--blue);background:var(--blue-tint)}
+.drop svg{width:30px;height:30px;color:var(--blue);margin:0 auto 8px;display:block}
+.drop b{display:block;font-size:13.2px;color:var(--navy);font-weight:700}
+.drop small{display:block;margin-top:5px;font-size:11.6px;color:var(--muted-2)}
+.drop input[type="file"]{display:none}
+
+.files{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.file-chip{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:10px;background:#FAFBFE;padding:8px 10px}
+.file-chip .fi{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--blue-tint);color:var(--blue);font-size:10px;font-weight:800;flex:none;letter-spacing:.02em}
+.file-chip .fi.pdf{background:#FDEEEA;color:#B4451F}
+.file-chip .fi.img{background:#EDF9F3;color:#0F7B57}
+.file-chip .fn{font-size:12.4px;font-weight:600;color:#33445B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-chip .fs{margin-left:auto;font-size:11.3px;color:var(--muted-2);flex:none}
+.file-chip .fx{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:var(--muted-2);flex:none}
+.file-chip .fx:hover{background:#EFF3F9;color:#B4451F}
+.file-chip .fx svg{width:13px;height:13px}
+
+/* ---------- samples ---------- */
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.sample{display:flex;align-items:flex-start;gap:9px;text-align:left;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;transition:.16s}
+.sample:hover{border-color:#B9CBEA;box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.sample.on{border-color:var(--blue);background:var(--blue-tint);box-shadow:0 0 0 3px rgba(36,87,214,.08)}
+.sample .sn{width:20px;height:20px;border-radius:6px;background:#EEF3FF;color:var(--blue);font-size:10.5px;font-weight:800;display:grid;place-items:center;flex:none;margin-top:1px}
+.sample .st{min-width:0}
+.sample .st b{display:block;font-size:12.2px;font-weight:700;color:var(--navy);line-height:1.35}
+.sample .st span{display:block;font-size:10.7px;color:var(--muted-2);margin-top:2px;line-height:1.4}
+
+.ta-head{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.ta-head .lbl{margin:0;flex:none}
+.ta-head .count{margin-left:auto;font-size:11.2px;color:var(--muted-2);font-variant-numeric:tabular-nums}
+.ta-head .clear{font-size:11.4px;font-weight:650;color:var(--muted);padding:3px 8px;border-radius:7px}
+.ta-head .clear:hover{background:#F2F5FA;color:var(--navy)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 16px;border-radius:10px;font-size:13.5px;font-weight:650;letter-spacing:-.01em;transition:.16s;border:1px solid transparent;white-space:nowrap}
+.btn svg{width:15px;height:15px}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 18px -10px rgba(36,87,214,.9)}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--navy)}
+.btn-ghost:hover{background:#F7F9FD;border-color:#CFD9E8}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:#0A1B31}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.gen-btn{width:100%;height:46px;font-size:14.5px;font-weight:750;margin-top:16px}
+.gen-btn.pulse{animation:btnPulse 1.5s ease 2}
+@keyframes btnPulse{0%,100%{box-shadow:0 14px 30px -16px rgba(36,87,214,.95)}50%{box-shadow:0 0 0 7px rgba(36,87,214,.15),0 14px 30px -16px rgba(36,87,214,.95)}}
+.gen-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.gen-row .btn{height:38px;font-size:12.4px;padding:0 10px}
+.gen-note{margin:10px 0 0;font-size:11.6px;color:var(--muted-2);line-height:1.6;text-align:center}
+
+/* free chat */
+.free-box{margin-top:14px;border:1px solid #DDE6F7;background:linear-gradient(180deg,#F8FAFF,#FFFFFF);border-radius:13px;padding:12px}
+.free-head{font-size:12.2px;font-weight:750;color:var(--navy);display:flex;align-items:center;gap:7px;flex-wrap:wrap;letter-spacing:-.01em}
+.free-badge{font-size:10.2px;font-weight:800;letter-spacing:.02em;color:#1B45AE;background:#E7EEFF;border-radius:5px;padding:2px 6px}
+.free-head small{font-weight:500;font-size:10.8px;color:var(--muted-2);margin-left:auto}
+.free-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.free-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 10px;border-radius:10px;font-size:12.2px;font-weight:700;line-height:1.3;letter-spacing:-.015em;color:#fff;text-align:center;text-decoration:none;cursor:pointer;transition:transform .16s,box-shadow .16s,filter .16s}
+.free-btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.free-btn:active{transform:none}
+.free-btn.gemini{background:linear-gradient(135deg,#2C60E0,#8B5CF6);box-shadow:0 10px 22px -14px rgba(60,90,220,.95)}
+.free-btn.chatgpt{background:linear-gradient(135deg,#111C2E,#0E7C63);box-shadow:0 10px 22px -14px rgba(15,23,42,.9)}
+.free-btn .ico{font-size:13.5px;line-height:1;flex:none}
+.free-btn.done{filter:brightness(1.12)}
+.free-note{margin:9px 0 0;font-size:11.2px;color:var(--muted-2);line-height:1.6}
+.free-note b{color:#33445B}
+.free-fallback{margin-top:9px}
+.free-fallback textarea{min-height:86px;font-size:11.6px}
+.free-box.compact{background:#FAFBFE;border-color:var(--line);padding:10px}
+.free-box.compact .free-btn{min-height:36px;font-size:11.4px;padding:6px 8px}
+.free-box.compact .free-btns{grid-template-columns:1fr}
+.free-box.compact .free-head{margin-bottom:2px}
+
+/* ---------- result ---------- */
+.result .card-b{padding-top:14px}
+.empty{
+  border:1.5px dashed #DDE4F0;border-radius:14px;padding:36px 22px;text-align:center;background:
+    linear-gradient(#fff,#fff) padding-box, repeating-linear-gradient(45deg,#F8FAFD 0 10px,#fff 10px 20px)
+}
+.empty svg{width:44px;height:44px;color:#B7C6DE;margin:0 auto 12px}
+.empty b{display:block;font-size:14px;color:var(--navy);font-weight:700}
+.empty p{margin:7px auto 0;max-width:440px;font-size:12.4px;color:var(--muted);line-height:1.65}
+.empty ul{margin:14px auto 0;max-width:420px;padding:0;list-style:none;text-align:left;display:flex;flex-direction:column;gap:6px}
+.empty li{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+.empty li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue);flex:none;margin-top:7px}
+
+.loading{display:none;padding:26px 10px 30px;text-align:center}
+.loading.show{display:block}
+.loading .ring{width:44px;height:44px;margin:0 auto 16px;border-radius:50%;border:3px solid #E4EAF5;border-top-color:var(--blue);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading .msg{font-size:13.4px;font-weight:700;color:var(--navy)}
+.loading .sub{margin-top:6px;font-size:11.8px;color:var(--muted-2)}
+.loading .bar{margin:16px auto 0;max-width:320px;height:6px;border-radius:99px;background:#EDF1F7;overflow:hidden}
+.loading .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2C60E0,#8B5CF6);transition:width .45s ease}
+
+.err-card{display:none;border:1px solid #F4D9C7;background:#FFF9F5;border-radius:13px;padding:14px 15px;margin-bottom:14px}
+.err-card.show{display:block}
+.err-card h4{margin:0;font-size:13.5px;font-weight:750;color:#93380F;display:flex;align-items:center;gap:7px;letter-spacing:-.01em}
+.err-card h4 svg{width:16px;height:16px;flex:none}
+.err-card p{margin:7px 0 0;font-size:12.4px;color:#7A4B2C;line-height:1.65}
+.err-card .err-actions{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.err-card .err-actions .btn{height:33px;padding:0 12px;font-size:12.3px}
+.err-raw{margin:10px 0 0;font-size:10.8px;line-height:1.55;color:#95705A;background:#fff;border:1px solid #F3E2D6;border-radius:8px;padding:8px 10px;white-space:pre-wrap;word-break:break-word;max-height:96px;overflow:auto;font-family:ui-monospace,Menlo,Consolas,monospace}
+.err-card .free-box.compact{margin-top:11px}
+
+/* ---------- report ---------- */
+.report{display:none}
+.report.show{display:block}
+.r-head{border-bottom:2px solid var(--navy);padding-bottom:14px}
+.r-brand{font-size:10.6px;font-weight:800;letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
+.r-head h2{margin:8px 0 0;font-size:19px;line-height:1.35;letter-spacing:-.03em;color:var(--navy);font-weight:800}
+.r-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.r-meta span{font-size:11.4px;font-weight:600;color:#33445B;background:#F4F7FC;border:1px solid var(--line-soft);border-radius:6px;padding:3px 8px}
+.r-meta span.tag-sample{background:#FFF6ED;border-color:#F3D9BF;color:#8F5414}
+.r-summary{margin:12px 0 0;font-size:13px;line-height:1.72;color:#2A3B52;background:#F8FAFE;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:10px 12px}
+.sec-t{margin:22px 0 9px;font-size:13.6px;font-weight:800;letter-spacing:-.02em;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sec-t::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--blue);display:block}
+.sec-hint{margin-left:auto;font-size:11px;font-weight:500;color:var(--muted-2)}
+
+/* overview kv */
+.kv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kv{border:1px solid var(--line);border-radius:11px;padding:9px 12px;background:#FCFDFF;min-width:0}
+.kv .k{display:block;font-size:10.6px;font-weight:700;letter-spacing:.02em;color:var(--muted-2)}
+.kv .v{display:block;font-size:12.6px;font-weight:650;color:#243449;margin-top:3px;line-height:1.5;word-break:keep-all}
+.kv.wide{grid-column:1/-1}
+
+/* table */
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+.rtable{width:100%;border-collapse:collapse;font-size:12.4px;line-height:1.6}
+.rtable.tender{min-width:660px}
+.rtable.sources{min-width:0}
+.rtable th{background:var(--navy);color:#fff;font-size:11.6px;font-weight:700;letter-spacing:-.01em;text-align:left;padding:9px 11px;border:1px solid #1C3457;vertical-align:middle}
+.rtable th:first-child{border-radius:9px 0 0 0}
+.rtable th:last-child{border-radius:0 9px 0 0}
+.rtable td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;color:#2A3B52;font-size:12.2px}
+.rtable td.n{width:34px;text-align:center;color:var(--muted-2);font-weight:700;background:#F7F9FD}
+.rtable td.k{font-weight:750;color:var(--navy);background:#F7F9FD;font-size:12.2px}
+.rtable td .cellnote{display:block;margin-top:4px;font-size:11px;color:var(--muted-2)}
+.rtable tbody tr:nth-child(even) td:not(.k):not(.n){background:#FCFDFF}
+.rtable td p{margin:0 0 4px}
+.rtable td p:last-child{margin-bottom:0}
+.src-ref{display:inline-block;font-size:10.8px;font-weight:650;color:#3D4B9E;background:#EDF0FC;border:1px solid #DDE3F8;border-radius:5px;padding:1px 6px;line-height:1.55}
+
+/* status chips */
+.chip{display:inline-block;font-size:11.1px;font-weight:700;border-radius:6px;padding:3px 8px;white-space:nowrap;border:1px solid;line-height:1.4}
+.chip.ok{background:#EDF9F3;border-color:#C4E8D6;color:#0F7B57}
+.chip.warn{background:#FFF6ED;border-color:#F3D9BF;color:#8F5414}
+.chip.miss{background:#FDEEEA;border-color:#F4D3C8;color:#A8391B}
+.chip.na{background:#F3F5F9;border-color:#E3E8F1;color:#6B7A8F}
+.chip[data-cyc]{cursor:pointer;user-select:none;transition:.14s}
+.chip[data-cyc]:hover{filter:brightness(.97);box-shadow:0 0 0 2px rgba(36,87,214,.1)}
+
+/* risk cards */
+.risk-list{display:flex;flex-direction:column;gap:8px}
+.risk{border:1px solid var(--line);border-left:3px solid #D9741F;border-radius:11px;padding:11px 13px;background:#FFFCF8}
+.risk.mid{border-left-color:#C08A2A;background:#FFFDF7}
+.risk.low{border-left-color:#5C6BC0;background:#FBFCFF}
+.risk .rh{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.risk .badge{font-size:10.4px;font-weight:800;padding:2px 7px;border-radius:5px;background:#FCEDE2;color:#A8480F;letter-spacing:.01em}
+.risk.mid .badge{background:#FBF0DA;color:#8F5414}
+.risk.low .badge{background:#E9EDFC;color:#3D4B9E}
+.risk h4{margin:0;font-size:12.8px;font-weight:750;color:var(--navy);letter-spacing:-.01em}
+.risk p{margin:6px 0 0;font-size:12.2px;line-height:1.66;color:#33455C}
+.risk .src{margin-top:6px;font-size:10.9px;color:var(--muted-2)}
+
+/* draft blocks */
+.drafts{display:flex;flex-direction:column;gap:9px}
+.draft{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;border-left:3px solid var(--blue)}
+.draft[data-flag*="지적"]{border-left-color:#D9741F;background:#FFFCF8}
+.draft[data-flag*="확인"]{border-left-color:#C08A2A;background:#FFFDF7}
+.draft[data-flag*="양호"]{border-left-color:#128B62;background:#FAFEFC}
+.draft[data-flag*="보류"]{border-left-color:#8A7FB5;background:#FCFCFF}
+.draft .dh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.draft h4{margin:0;font-size:12.9px;font-weight:750;color:var(--navy);letter-spacing:-.01em}
+.draft .flag{font-size:10.4px;font-weight:800;padding:2px 7px;border-radius:5px;background:#EEF3FF;color:#1B45AE;letter-spacing:.01em}
+.draft ul{margin:7px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.draft li{font-size:12.2px;line-height:1.66;color:#33455C;padding-left:11px;position:relative}
+.draft li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:#9FB0C8}
+
+/* checklist */
+.checklist{display:flex;flex-direction:column;gap:7px}
+.ck{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;text-align:left;width:100%;transition:.14s}
+.ck:hover{border-color:#B9CBEA;background:#FAFBFE}
+.ck .box{width:16px;height:16px;border:1.5px solid #B7C6DE;border-radius:4px;flex:none;margin-top:2px;display:grid;place-items:center;color:#fff;transition:.14s}
+.ck .box svg{width:10px;height:10px;opacity:0;transition:.14s}
+.ck.on .box{background:var(--blue);border-color:var(--blue)}
+.ck.on .box svg{opacity:1}
+.ck .txt{min-width:0;font-size:12.5px;color:#2A3B52;line-height:1.6}
+.ck .owner{display:block;margin-top:3px;font-size:10.9px;color:var(--muted-2)}
+.ck-hint{margin:8px 0 0;font-size:11px;color:var(--muted-2)}
+
+.r-foot{margin-top:16px;border-top:1px dashed var(--line);padding-top:10px;font-size:10.9px;line-height:1.65;color:var(--muted-2)}
+.r-foot b{color:var(--muted);font-weight:650}
+.report-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.report-actions[hidden]{display:none}
+.report-actions .btn{height:42px;font-size:12.8px}
+
+/* ---------- how ---------- */
+.how{padding:34px 0 10px}
+.how h2{font-size:13px;font-weight:750;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;margin:0 0 14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.step .n{font-size:11px;font-weight:800;color:var(--blue)}
+.step b{display:block;margin-top:6px;font-size:13.5px;color:var(--navy);font-weight:700}
+.step p{margin:5px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 34px;background:#fff}
+.foot-in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;font-size:12px;color:var(--muted-2)}
+.foot-in b{color:var(--navy);font-weight:700}
+.foot-in .r{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap}
+.foot-in a{color:var(--muted);text-decoration:none}
+.foot-in a:hover{color:var(--blue)}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,22,40,.5);backdrop-filter:blur(3px)}
+.modal.show{display:flex}
+.modal-card{width:100%;max-width:470px;background:#fff;border-radius:16px;box-shadow:var(--shadow-md);max-height:90vh;overflow:auto}
+.modal-h{display:flex;align-items:flex-start;gap:12px;padding:20px 20px 0}
+.modal-h h3{margin:0;font-size:16px;font-weight:750;color:var(--navy);letter-spacing:-.02em}
+.modal-h p{margin:5px 0 0;font-size:12.3px;color:var(--muted);line-height:1.6}
+.modal-x{margin-left:auto;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--muted);flex:none}
+.modal-x:hover{background:#F2F5FA;color:var(--navy)}
+.modal-b{padding:16px 20px 20px}
+.modal-f{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.modal-f .btn{flex:1;min-width:120px}
+.field .key-row{display:flex;gap:8px;align-items:center}
+.field input[type="password"]{
+  flex:1;min-width:0;height:44px;border:1px solid var(--line);border-radius:11px;background:#fff;padding:0 12px;
+  font-size:13px;color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em
+}
+.field input[type="password"]::placeholder{font-family:inherit;font-size:12.2px;color:#A6B2C4;letter-spacing:-.01em}
+.field input[type="password"]:focus{outline:none;border-color:#9DB6E4;box-shadow:0 0 0 3px rgba(36,87,214,.1)}
+.peek{width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:11px;background:#fff;display:grid;place-items:center;color:var(--muted);transition:.14s}
+.peek:hover{background:#F7F9FD;color:var(--navy)}
+.peek svg{width:17px;height:17px}
+.key-state{margin-top:8px;font-size:11.8px;font-weight:650;color:var(--muted);display:flex;align-items:center;gap:7px}
+.key-state .ok-dot{width:7px;height:7px;border-radius:50%;background:#C9D5E8;flex:none}
+.key-state.saved{color:#0F7B57}
+.key-state.saved .ok-dot{background:var(--ok);box-shadow:0 0 0 3px rgba(18,139,98,.14)}
+.field select{width:100%;height:42px;border:1px solid var(--line);border-radius:11px;background:#fff;padding:0 8px;font-size:12.4px;font-weight:600;color:#33445B}
+.field small{display:block;margin-top:8px;font-size:11.2px;color:var(--muted-2);line-height:1.65}
+.field small b{color:#33445B}
+.help-line{margin:12px 0 0;font-size:11.5px;color:var(--muted);line-height:1.7}
+.help-line a{color:var(--blue);font-weight:650;text-decoration:none}
+.help-line a:hover{text-decoration:underline}
+.field-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+.needed-list{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.needed-list li{font-size:12.4px;color:#33455C;line-height:1.6;display:flex;gap:8px;align-items:flex-start;background:#F8FAFE;border:1px solid var(--line-soft);border-radius:9px;padding:9px 11px}
+.needed-list li b{color:var(--navy)}
+.needed-list .ic{flex:none;font-size:13px;line-height:1.5}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:200;background:#0F2440;color:#fff;font-size:12.8px;font-weight:600;padding:11px 18px;border-radius:11px;box-shadow:0 18px 40px -18px rgba(15,36,64,.9);opacity:0;pointer-events:none;transition:.24s;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .studio{grid-template-columns:1fr;gap:16px}
+  .hero{padding:30px 0 4px}
+  .steps{grid-template-columns:1fr}
+  .status-pill span.txt{display:none}
+  .status-pill{padding:0 10px}
+}
+@media (max-width:720px){
+  .mode-tabs{grid-template-columns:1fr}
+  .mode-tab .mt small{white-space:normal}
+}
+@media (max-width:620px){
+  .wrap{padding:0 15px}
+  .card-h{padding:16px 16px 0}
+  .card-b{padding:14px 16px 18px}
+  .samples{grid-template-columns:1fr}
+  .free-btns{grid-template-columns:1fr}
+  .gen-row{grid-template-columns:1fr}
+  .report-actions{grid-template-columns:1fr}
+  .kv-grid{grid-template-columns:1fr}
+  .hero h1{letter-spacing:-.03em}
+  .brand-txt span{display:none}
+  .r-head h2{font-size:17px}
+}
+
+/* ---------- print (A4) ---------- */
+@media print{
+  @page{size:A4;margin:13mm 12mm}
+  html,body{background:#fff!important}
+  body{font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .site-head,.hero,.mode-wrap,.how,.site-foot,.modal,.toast,
+  .studio > .col.left,#inputCard,#dailyCard,.empty,.loading,.err-card,
+  .report-actions,.free-box,.r-meta .tag-sample,.ck-hint{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .studio{display:block;padding:0;margin:0}
+  .result{border:0!important;box-shadow:none!important;border-radius:0!important;background:#fff!important}
+  .result .card-h{display:none!important}
+  .result .card-b{padding:0!important}
+  body.has-report .report.show{display:block!important}
+  .r-head{border-bottom:1.5pt solid #0F2440;padding-bottom:6pt}
+  .r-brand{font-size:7.5pt}
+  .r-head h2{font-size:15pt;margin-top:3pt}
+  .r-meta{margin-top:5pt;gap:3pt}
+  .r-meta span{font-size:8pt;padding:1pt 4pt;border:0;background:#F1F4F9}
+  .r-summary{font-size:9pt;padding:6pt 8pt;margin-top:7pt}
+  .sec-t{font-size:10.5pt;margin:12pt 0 5pt;break-after:avoid}
+  .kv-grid{grid-template-columns:1fr 1fr;gap:3pt}
+  .kv{border:.5pt solid #D5DCE8;padding:3pt 5pt;background:#FCFDFF!important;break-inside:avoid}
+  .kv .k{font-size:7pt}
+  .kv .v{font-size:8.2pt}
+  .tbl-scroll{overflow:visible!important;border-radius:0;padding-top:2pt}
+  .rtable{min-width:0!important;font-size:8.4pt;line-height:1.45}
+  .rtable thead{display:table-header-group;break-inside:avoid;break-after:avoid}
+  .rtable th{background:#0F2440!important;color:#fff!important;padding:5pt 6pt;font-size:8.2pt;line-height:1.3}
+  .rtable td{padding:4.5pt 6pt;border:.5pt solid #D5DCE8;font-size:8.4pt}
+  .rtable td.n{width:16pt}
+  .rtable tbody tr{break-inside:avoid}
+  .src-ref{font-size:7.6pt;padding:0 3pt}
+  .chip{font-size:8pt;padding:1pt 4pt;border:.5pt solid #D5DCE8}
+  .risk{break-inside:avoid;padding:6pt 8pt;margin-bottom:4pt;border:.5pt solid #D5DCE8;border-left:2.5pt solid #D9741F}
+  .risk h4{font-size:9.2pt}
+  .risk p{font-size:8.5pt;line-height:1.5}
+  .risk .src{font-size:7.6pt}
+  .risk-list{display:block}
+  .draft{break-inside:avoid;padding:6pt 8pt;margin-bottom:4pt;border:.5pt solid #D5DCE8;border-left:2.5pt solid #2457D6}
+  .draft h4{font-size:9.2pt}
+  .draft li{font-size:8.5pt;line-height:1.5}
+  .drafts{display:block}
+  .checklist{display:block}
+  .ck{padding:3.5pt 5pt;margin-bottom:3pt;border:.5pt solid #D5DCE8;break-inside:avoid}
+  .ck .txt{font-size:8.6pt}
+  .ck .owner{font-size:7.6pt}
+  .ck .box{width:9pt;height:9pt;border:.7pt solid #9DB0CB}
+  .r-foot{font-size:7.6pt;margin-top:9pt}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="./" aria-label="고운종합건축사사무소 홈">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 20V9.6L12 4l8 5.6V20h-6v-6H10v6H4Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.5 7.6l2.1 1.5" stroke="#7FA8FF" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-txt">
+        <b>고운종합건축사사무소</b>
+        <span>GOWOON ARCH DOCS</span>
+      </span>
+    </a>
+    <div class="head-right">
+      <button class="status-pill" id="keyPill" type="button" title="Gemini API 키 설정">
+        <i class="dot"></i><span class="txt" id="keyPillTxt">Gemini 키 필요</span>
+      </button>
+      <button class="icon-btn" id="openSettings" type="button" aria-label="AI 연결 설정">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v2.1M12 18.7v2.1M3.2 12h2.1M18.7 12h2.1M5.8 5.8l1.5 1.5M16.7 16.7l1.5 1.5M18.2 5.8l-1.5 1.5M7.3 16.7l-1.5 1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <span class="eyebrow">Gowoon Arch Docs</span>
+    <h1>건축 실무 AI 문서 도우미<br><em>입찰 서류 점검 · 일보와 회의록</em></h1>
+    <p>공고문·과업지시서·설계공모 지침서를 넣으면 제출 서류와 자격요건, 실격·감점 조항을 <b>원문 근거와 함께</b> 정리합니다. 현장 점검 메모는 공사·감리일보와 회의록 초안으로 바꿔 드립니다.</p>
+    <div class="hero-tags">
+      <span class="tag"><i></i>실격·감점 독소 조항 표시</span>
+      <span class="tag"><i></i>원문 근거 · 재확인 항목 분리</span>
+      <span class="tag"><i></i>A4 인쇄 · PDF 저장</span>
+      <span class="tag"><i></i>PDF · 이미지 · TXT 입력</span>
+    </div>
+  </section>
+
+  <div class="wrap mode-wrap">
+    <div class="mode-tabs" role="tablist" aria-label="문서 유형 선택">
+      <button class="mode-tab on" type="button" role="tab" aria-selected="true" data-mode="tender">
+        <span class="mi" aria-hidden="true">📋</span>
+        <span class="mt"><b>입찰 · 설계공모 서류 체크</b><small>공고문·지침서 → 제출서류 · 실격조항 점검표</small></span>
+      </button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="daily">
+        <span class="mi" aria-hidden="true">📝</span>
+        <span class="mt"><b>현장 메모 → 일보 · 회의록</b><small>카톡·음성 메모 → 공사·감리일보 / 회의록 초안</small></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="wrap studio">
+    <!-- ============ 입력 (탭1 · 입찰) ============ -->
+    <div class="col left" id="inputCol">
+      <section class="card" id="inputCard">
+        <div class="card-h"><span class="num">A</span><h2>공고 · 지침 자료 입력</h2><span class="hint">자료 1건 이상</span></div>
+        <div class="card-b">
+
+          <div class="field">
+            <label for="tName">공고 · 공모명 <small>선택</small></label>
+            <input id="tName" type="text" placeholder="예) ○○시 어린이도서관 건립사업 건축설계 공모" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <span class="lbl">샘플 자료 원클릭 <small>바로 테스트</small></span>
+            <div class="samples">
+              <button class="sample" id="tSample0" type="button" data-s="0">
+                <span class="sn">①</span>
+                <span class="st"><b>공공건축 설계공모<br>지침서 요약</b><span>서류·자격·실격 조항</span></span>
+              </button>
+              <button class="sample" id="tSample1" type="button" data-s="1">
+                <span class="sn">②</span>
+                <span class="st"><b>나라장터 용역<br>입찰공고문</b><span>적격심사·결격 사유</span></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="lbl">자료 파일 <small>PDF · JPG · PNG · TXT (최대 5개)</small></span>
+            <div class="drop" id="tDrop" tabindex="0" role="button" aria-label="파일 선택 또는 끌어다 놓기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" stroke-linecap="round"/></svg>
+              <b>파일을 끌어다 놓거나 눌러서 선택</b>
+              <small>공고문 PDF·지침서 캡처·용량이 큰 문서</small>
+              <input type="file" id="tFileInput" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md,.csv">
+            </div>
+            <div class="files" id="tFiles"></div>
+          </div>
+
+          <div class="field">
+            <div class="ta-head">
+              <span class="lbl">공고문 · 지침서 텍스트 붙여넣기</span>
+              <span class="count" id="tCount">0자</span>
+              <button class="clear" id="tClear" type="button">지우기</button>
+            </div>
+            <textarea id="tText" rows="9" placeholder="공고문, 과업지시서, 설계공모 지침서의 제출서류·응모자격·유의사항 부분을 그대로 붙여넣으세요.&#10;&#10;예) 4. 제출 서류 [1단계] 응모신청서 및 서약서 각 1부 …&#10;6. 유의사항 — 설계도면에 회사명·로고를 표기한 경우 실격한다."></textarea>
+          </div>
+
+          <button class="btn btn-primary gen-btn" id="tGen" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19V6.5A1.5 1.5 0 0 1 5.5 5H10l2 2.5h6.5A1.5 1.5 0 0 1 20 9v10H4Z" stroke-linejoin="round"/><path d="M8.5 14.5h7" stroke-linecap="round"/></svg>
+            서류 점검표 만들기
+          </button>
+          <div class="gen-row">
+            <button class="btn btn-ghost" id="tPreview" type="button">📄 샘플 점검표 미리보기</button>
+            <button class="btn btn-ghost" id="tOther" type="button">🔁 다른 샘플로 보기</button>
+          </div>
+          <p class="gen-note">Gemini API 키를 연결하면 입력한 공고문을 실제로 읽어 점검합니다 · 키 없이도 샘플 미리보기와 무료 Gemini 연동이 가능합니다</p>
+
+          <div class="free-box" id="tFreeBox">
+            <div class="free-head">
+              무료 Gemini로 점검하기
+              <span class="free-badge">API 키 불필요</span>
+              <small>자료 복사 + 바로 열기</small>
+            </div>
+            <div class="free-btns">
+              <a class="free-btn gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-free="tender"><span class="ico" aria-hidden="true">✨</span>프롬프트+자료 복사 + Gemini 열기</a>
+              <a class="free-btn chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener" data-free="tender"><span class="ico" aria-hidden="true">💬</span>복사 + ChatGPT 열기</a>
+            </div>
+            <p class="free-note">공고문 원문과 <b>지정 출력 양식(개요·체크리스트·실격조항·재확인 항목)</b>이 담긴 완성 프롬프트가 복사됩니다. PDF·이미지는 열린 창에 <b>직접 첨부</b>하세요.</p>
+            <div class="free-fallback" hidden>
+              <textarea readonly aria-label="직접 복사할 프롬프트"></textarea>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ 입력 (탭2 · 일보/회의록) ============ -->
+    <div class="col left" id="dailyCol" hidden>
+      <section class="card" id="dailyCard">
+        <div class="card-h"><span class="num">A</span><h2>현장 메모 입력</h2><span class="hint">메모 1건 이상</span></div>
+        <div class="card-b">
+
+          <div class="field">
+            <span class="lbl">문서 유형</span>
+            <div class="seg" id="dType" role="group" aria-label="문서 유형">
+              <button type="button" class="on" data-t="감리·공사일보">감리·공사일보</button>
+              <button type="button" data-t="설계·현장 회의록">설계·현장 회의록</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="dName">현장 · 회의명 <small>선택</small></label>
+            <input id="dName" type="text" placeholder="예) ○○초등학교 그린스마트스쿨 공사현장 / 12월 정기 설계회의" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <span class="lbl">샘플 메모 원클릭 <small>바로 테스트</small></span>
+            <div class="samples">
+              <button class="sample" id="dSample0" type="button" data-s="0">
+                <span class="sn">①</span>
+                <span class="st"><b>현장 점검<br>음성 메모</b><span>단열·콘크리트·안전 지적</span></span>
+              </button>
+              <button class="sample" id="dSample1" type="button" data-s="1">
+                <span class="sn">②</span>
+                <span class="st"><b>설계·현장 회의<br>카톡 메모</b><span>안건 4건 · 결정·보류</span></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="lbl">메모 파일 <small>PDF · JPG · PNG · TXT (최대 5개)</small></span>
+            <div class="drop" id="dDrop" tabindex="0" role="button" aria-label="파일 선택 또는 끌어다 놓기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" stroke-linecap="round"/></svg>
+              <b>파일을 끌어다 놓거나 눌러서 선택</b>
+              <small>현장 사진·현장 메모 TXT·회의자료 PDF</small>
+              <input type="file" id="dFileInput" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md,.csv">
+            </div>
+            <div class="files" id="dFiles"></div>
+          </div>
+
+          <div class="field">
+            <div class="ta-head">
+              <span class="lbl">카톡 · 음성 메모 · 현장 사진 설명</span>
+              <span class="count" id="dCount">0자</span>
+              <button class="clear" id="dClear" type="button">지우기</button>
+            </div>
+            <textarea id="dText" rows="9" placeholder="현장에서 남긴 음성 메모를 글로 옮기거나, 카톡 대화를 그대로 붙여넣으세요. 사진만 있으면 사진 설명을 적어 주세요.&#10;&#10;예) 오늘 오후 2시 현장 도착, 동측 외벽 단열재 이음부가 15mm 벌어져 있어 재시공 지시함…"></textarea>
+          </div>
+
+          <button class="btn btn-primary gen-btn" id="dGen" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19V6.5A1.5 1.5 0 0 1 5.5 5H10l2 2.5h6.5A1.5 1.5 0 0 1 20 9v10H4Z" stroke-linejoin="round"/><path d="M8.5 14.5h7" stroke-linecap="round"/></svg>
+            일보 · 회의록 초안 만들기
+          </button>
+          <div class="gen-row">
+            <button class="btn btn-ghost" id="dPreview" type="button">📄 샘플 초안 미리보기</button>
+            <button class="btn btn-ghost" id="dOther" type="button">🔁 다른 샘플로 보기</button>
+          </div>
+          <p class="gen-note">Gemini API 키를 연결하면 메모를 실제로 읽어 초안을 씁니다 · 키 없이도 샘플 미리보기와 무료 Gemini 연동이 가능합니다</p>
+
+          <div class="free-box" id="dFreeBox">
+            <div class="free-head">
+              무료 Gemini로 초안 쓰기
+              <span class="free-badge">API 키 불필요</span>
+              <small>메모 복사 + 바로 열기</small>
+            </div>
+            <div class="free-btns">
+              <a class="free-btn gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-free="daily"><span class="ico" aria-hidden="true">✨</span>프롬프트+메모 복사 + Gemini 열기</a>
+              <a class="free-btn chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener" data-free="daily"><span class="ico" aria-hidden="true">💬</span>복사 + ChatGPT 열기</a>
+            </div>
+            <p class="free-note">현장 메모 원문과 <b>지정 출력 양식(요약·본문 초안·보완 자료·서명 대기)</b>이 담긴 완성 프롬프트가 복사됩니다. 사진은 열린 창에 <b>직접 첨부</b>하세요.</p>
+            <div class="free-fallback" hidden>
+              <textarea readonly aria-label="직접 복사할 프롬프트"></textarea>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ 결과 ============ -->
+    <div class="col">
+      <section class="card result" id="resultCard">
+        <div class="card-h"><span class="num">B</span><h2 id="resultTitle">입찰·설계공모 서류 점검표</h2><span class="hint" id="reportTag">대기</span></div>
+        <div class="card-b">
+
+          <div class="err-card" id="errCard" role="alert">
+            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5" stroke-linecap="round"/><circle cx="12" cy="16.4" r=".9" fill="currentColor" stroke="none"/></svg><span id="errTitle">작업에 실패했습니다</span></h4>
+            <p id="errMsg"></p>
+            <div class="err-raw" id="errRaw" hidden></div>
+            <div class="err-actions">
+              <button class="btn btn-primary" id="errRetry" type="button">다시 시도</button>
+              <button class="btn btn-ghost" id="errSettings" type="button">키 · 모델 설정</button>
+              <button class="btn btn-ghost" id="errSample" type="button">📄 샘플 보기</button>
+            </div>
+            <div class="free-box compact">
+              <div class="free-head">키·한도 문제 없이 무료로 계속하기<span class="free-badge">무료</span></div>
+              <div class="free-btns">
+                <a class="free-btn gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-free="current"><span class="ico" aria-hidden="true">✨</span>프롬프트+자료 복사 + Gemini 열기</a>
+                <a class="free-btn chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener" data-free="current"><span class="ico" aria-hidden="true">💬</span>복사 + ChatGPT 열기</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="loading" id="loading">
+            <div class="ring"></div>
+            <div class="msg" id="loadMsg">자료 구조 파악 중…</div>
+            <div class="sub" id="loadSub">원문 → 조항 → 점검 항목</div>
+            <div class="bar"><i id="barFill"></i></div>
+          </div>
+
+          <div class="empty" id="empty">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 40V12.5A2.5 2.5 0 0 1 11.5 10h13l4 5h8A2.5 2.5 0 0 1 39 17.5V40H9Z" stroke-linejoin="round"/><path d="M16 24.5h16M16 30.5h11M16 36.5h7" stroke-linecap="round"/></svg>
+            <b id="emptyTitle">아직 점검표가 없습니다</b>
+            <p id="emptyDesc">왼쪽에 공고문·지침서를 넣고 <b>서류 점검표 만들기</b>를 누르면 이 자리에 개요·일정, 제출 서류 체크리스트, 실격·감점 조항, 담당자 재확인 항목이 정리됩니다.</p>
+            <ul id="emptyList">
+              <li>키가 없으면 <b>샘플 점검표 미리보기</b>로 완성본을 먼저 확인하세요</li>
+              <li>실제 점검은 <b>Gemini API 연동</b> 또는 <b>무료 Gemini·ChatGPT 복사 연동</b>으로 진행됩니다</li>
+            </ul>
+          </div>
+
+          <!-- ---- 탭1 결과 ---- -->
+          <article class="report" id="reportTender" aria-live="polite">
+            <header class="r-head">
+              <div class="r-brand">고운종합건축사사무소 · GOWOON ARCH DOCS</div>
+              <h2 id="tReportTitle">📋 입찰·설계공모 서류 점검표</h2>
+              <div class="r-meta" id="tMeta"></div>
+              <p class="r-summary" id="tSummary"></p>
+            </header>
+
+            <h3 class="sec-t">1. 기본 개요 · 일정 요약</h3>
+            <div class="kv-grid" id="tKv"></div>
+
+            <h3 class="sec-t">2. 제출 서류 &amp; 자격요건 체크리스트<span class="sec-hint">상태 칩을 누르면 보유 → 확인 필요 → 미비로 바뀝니다</span></h3>
+            <div class="tbl-scroll">
+              <table class="rtable tender">
+                <thead>
+                  <tr><th>항목</th><th>기준 · 기한</th><th>원문 근거</th><th>준비 상태</th></tr>
+                </thead>
+                <tbody id="tRows"></tbody>
+              </table>
+            </div>
+
+            <h3 class="sec-t">3. 실격 · 감점 주의 조항 (독소 조항)</h3>
+            <div class="risk-list" id="tRisks"></div>
+
+            <h3 class="sec-t">4. 담당자(건축사·대표) 재확인 필수 항목</h3>
+            <div class="checklist" id="tConfirm"></div>
+            <p class="ck-hint">확인한 항목을 눌러 체크하세요 · 인쇄하면 빈 칸으로 나와 서명·결재에 쓸 수 있습니다.</p>
+
+            <div class="r-foot" id="tFoot"></div>
+          </article>
+
+          <!-- ---- 탭2 결과 ---- -->
+          <article class="report" id="reportDaily" aria-live="polite">
+            <header class="r-head">
+              <div class="r-brand">고운종합건축사사무소 · GOWOON ARCH DOCS</div>
+              <h2 id="dReportTitle">📝 공사·감리일보</h2>
+              <div class="r-meta" id="dMeta"></div>
+              <p class="r-summary" id="dSummary"></p>
+            </header>
+
+            <h3 class="sec-t">1. 일시 · 공정 · 참석자 요약</h3>
+            <div class="kv-grid" id="dKv"></div>
+
+            <h3 class="sec-t"><span id="dBodyTitle">2. 본문 초안 — 공정별 작업 및 검토 내용</span></h3>
+            <div class="drafts" id="dBlocks"></div>
+
+            <h3 class="sec-t">3. 원문 출처 및 보완 필요 자료</h3>
+            <div class="tbl-scroll">
+              <table class="rtable sources">
+                <thead><tr><th>자료</th><th style="width:130px">확보 상태</th></tr></thead>
+                <tbody id="dSources"></tbody>
+              </table>
+            </div>
+
+            <h3 class="sec-t">4. 담당자 확인 · 서명 대기 항목</h3>
+            <div class="checklist" id="dConfirm"></div>
+            <p class="ck-hint">확인한 항목을 눌러 체크하세요 · 인쇄하면 빈 칸으로 나와 서명·결재에 쓸 수 있습니다.</p>
+
+            <div class="r-foot" id="dFoot"></div>
+          </article>
+
+          <div class="report-actions" id="reportActions" hidden>
+            <button class="btn btn-navy" id="printBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 9V4h10v5" stroke-linejoin="round"/><rect x="4" y="9" width="16" height="7" rx="1.6"/><path d="M7 16h10v4H7z" stroke-linejoin="round"/></svg>
+              🖨️ A4 인쇄 / PDF 저장
+            </button>
+            <button class="btn btn-ghost" id="mdBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="3.5" width="12" height="14" rx="2"/><path d="M16 21H6a2 2 0 0 1-2-2V7" stroke-linecap="round"/></svg>
+              📋 마크다운 / 텍스트 복사
+            </button>
+          </div>
+
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="how wrap">
+    <h2>사용 순서</h2>
+    <div class="steps">
+      <div class="step"><span class="n">STEP 1</span><b>자료 넣기</b><p>공고문·지침서 PDF 또는 현장 메모를 올립니다. 샘플 ①·②로 흐름을 먼저 확인할 수 있습니다.</p></div>
+      <div class="step"><span class="n">STEP 2</span><b>양식대로 정리</b><p>제출 서류·실격 조항, 또는 공정별 작업·결정사항을 원문 근거와 함께 뽑아냅니다.</p></div>
+      <div class="step"><span class="n">STEP 3</span><b>확인하고 내보내기</b><p>담당자 재확인·서명 항목을 체크한 뒤 A4 인쇄·PDF 또는 마크다운으로 바로 씁니다.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <b>고운종합건축사사무소</b>
+    <span>세종특별자치시 한누리대로 2144, 스마트허브Ⅱ 8층 802B호</span>
+    <span>대표전화 044-866-0825</span>
+    <div class="r">
+      <a href="./">종합 홍보 홈</a>
+      <a href="./regulation-analyzer.html">토지·법규 분석</a>
+      <a href="./archi-vision.html">2D→3D ARCHI VISION</a>
+      <span>GOWOON ARCH DOCS · v1.0</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ 설정 모달 ============ -->
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal-card">
+    <div class="modal-h">
+      <div>
+        <h3 id="settingsTitle">Gemini API 연결</h3>
+        <p>키를 넣으면 업로드한 공고문·현장 메모를 실제로 읽어 점검표와 초안을 만듭니다.</p>
+      </div>
+      <button class="modal-x" id="closeSettings" type="button" aria-label="닫기">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-b">
+      <div class="field">
+        <label for="apiKeyInput">Gemini API 키</label>
+        <div class="key-row">
+          <input id="apiKeyInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza… 또는 AQ.Ab8… (Google AI Studio에서 발급)">
+          <button class="peek" id="peekKey" type="button" aria-label="키 표시 전환" title="키 표시">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.9"/></svg>
+          </button>
+        </div>
+        <div class="key-state" id="keyState"><i class="ok-dot"></i>저장된 키 없음</div>
+        <small>키는 <b>내 브라우저(localStorage)에만 저장</b>되며 외부 서버로 전송되지 않고, Google Gemini API 호출에만 사용됩니다. <b>규제 분석·ARCHI VISION</b>과 같은 키를 공유합니다.</small>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="modelSelect">분석 모델</label>
+          <select id="modelSelect">
+            <option value="gemini-2.5-flash">gemini-2.5-flash — 추천(빠름)</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro — 정밀</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash — 예비</option>
+          </select>
+          <small>텍스트·이미지·PDF를 한 번에 읽는 멀티모달 호출입니다. 응답은 JSON 스키마로 받아 표에 그대로 넣습니다.</small>
+        </div>
+      </div>
+      <p class="help-line">키 발급: <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio → API 키 만들기</a> · 무료 등급으로도 테스트할 수 있습니다.</p>
+      <div class="modal-f">
+        <button class="btn btn-primary" id="saveKey" type="button">저장</button>
+        <button class="btn btn-ghost" id="deleteKey" type="button">키 삭제</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 키 필요 모달 ============ -->
+<div class="modal" id="keyNeededModal" role="dialog" aria-modal="true" aria-labelledby="neededTitle">
+  <div class="modal-card">
+    <div class="modal-h">
+      <div>
+        <h3 id="neededTitle">어떻게 진행할까요?</h3>
+        <p>Gemini API 키가 없어도 두 가지 방법으로 바로 결과를 볼 수 있습니다.</p>
+      </div>
+      <button class="modal-x" id="closeNeeded" type="button" aria-label="닫기">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-b">
+      <ul class="needed-list">
+        <li><span class="ic">📄</span><div><b>샘플 미리보기</b> — 완성된 점검표·일보가 어떻게 나오는지 즉시 확인(시연용).</div></li>
+        <li><span class="ic">✨</span><div><b>무료 Gemini / ChatGPT</b> — 입력 자료와 양식 프롬프트 전체를 복사해 채팅창에서 작업.</div></li>
+        <li><span class="ic">🔑</span><div><b>Gemini API 키 연결</b> — 이 화면에서 바로 표·초안으로 자동 정리(키는 브라우저에만 저장).</div></li>
+      </ul>
+      <div class="modal-f">
+        <button class="btn btn-navy" id="neededSample" type="button">📄 샘플 보기</button>
+        <button class="btn btn-primary" id="neededEnterKey" type="button">🔑 키 입력</button>
+      </div>
+      <p class="help-line">무료 연동은 왼쪽 <b>프롬프트+자료 복사 + Gemini 열기</b> 버튼을 사용하세요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<textarea id="freePromptDump" hidden aria-hidden="true" tabindex="-1"></textarea>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   0. 유틸
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const str = v => (v == null ? "" : String(v)).trim();
+const arr = v => Array.isArray(v) ? v : [];
+const esc = s => String(s == null ? "" : s)
+  .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+  .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+
+let toastTimer = null;
+function showToast(msg){
+  const t = $("#toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove("show"), 2600);
+}
+function todayStr(){
+  const d = new Date();
+  const p = n => String(n).padStart(2,"0");
+  return d.getFullYear() + "." + p(d.getMonth()+1) + "." + p(d.getDate());
+}
+function fmtSize(bytes){
+  if(bytes < 1024) return bytes + "B";
+  if(bytes < 1024*1024) return (bytes/1024).toFixed(0) + "KB";
+  return (bytes/1024/1024).toFixed(1) + "MB";
+}
+function toLines(v){
+  if(v == null) return [];
+  if(Array.isArray(v)) return v.flatMap(x => toLines(x));
+  return String(v).split(/\n+/).map(s => s.replace(/^[\s•·\-–—*]+/, "").trim()).filter(Boolean);
+}
+function paraHtml(text){
+  return toLines(text).map(l => "<p>" + esc(l) + "</p>").join("");
+}
+
+/* ============================================================
+   1. API 키 (archi-vision·규제분석과 공유)
+   ============================================================ */
+const LS_KEYNAME = "gowoon_gemini_api_key";
+const LS_MODEL   = "gowoon_archdocs_model";
+const LS_DOCTYPE = "gowoon_archdocs_doctype";
+const API_HOST = "https://generativelanguage.googleapis.com/v1beta/models/";
+const REQ_TIMEOUT = 180000;
+
+function lsGet(k){ try{ return localStorage.getItem(k) || ""; }catch(e){ return ""; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
+function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+function apiKey(){ return lsGet(LS_KEYNAME).trim(); }
+function currentModel(){ return lsGet(LS_MODEL) || "gemini-2.5-flash"; }
+
+function syncKeyUI(){
+  const has = !!apiKey();
+  const pill = $("#keyPill");
+  pill.classList.toggle("ok", has);
+  $("#keyPillTxt").textContent = has ? "Gemini 연결됨" : "Gemini 키 필요";
+  const ks = $("#keyState");
+  ks.classList.toggle("saved", has);
+  ks.innerHTML = has ? '<i class="ok-dot"></i>키 저장됨 · ' + esc(currentModel()) : '<i class="ok-dot"></i>저장된 키 없음';
+  $("#modelSelect").value = currentModel();
+}
+
+/* ============================================================
+   2. 샘플 자료 (시연용 가상 문서)
+   ============================================================ */
+const MISSING_TEXT = "원문 미확인 (공고문·지침서 원문 확인 필요)";
+
+const TENDER_SAMPLES = [
+  {
+    key: "design-competition",
+    short: "샘플 ① 공공건축 설계공모 지침서 요약",
+    name: "○○시 어린이도서관 건립사업 건축설계 공모",
+    text:
+`[샘플 ①] ○○시 공공건축 설계공모 지침서 발췌
+사업명: ○○시 어린이도서관 건립사업 건축설계 공모
+발주기관: ○○시 (건축과)
+※ 웹앱 시연용 가상 지침입니다. 실제 응모 시 공고문·지침서 원문을 확인하십시오.
+
+1. 공모 개요
+- 대지위치: ○○시 중앙로 00 (공공청사 부지 내)
+- 대지면적: 3,200㎡ / 연면적 2,400㎡(±5%)
+- 규모: 지하 1층 ~ 지상 3층
+- 설계비: 320,000,000원(부가세 포함), 예정공사비 9,600,000,000원
+- 공모방식: 제안공모(일반설계공모, 2단계 심사)
+
+2. 추진 일정
+- 공고: 2026.12.01 ~ 2026.12.22 18:00
+- 현장설명회: 2026.12.08 14:00 (○○시청 대회의실, 참석 의무 아님)
+- 질의서 접수: 2026.12.10 17:00까지 이메일
+- 질의회신: 2026.12.15 17:00 홈페이지 게시
+- 작품 접수: 2026.12.22 10:00~18:00 (○○시청 3층 접수처 직접 제출)
+- 기술검토: 2026.12.24
+- 심사: 2026.12.29 (1단계 서면, 2단계 발표·질의)
+- 결과발표: 2026.12.31 홈페이지
+
+3. 응모 자격
+① 건축사법에 따른 건축사사무소 개설자 또는 이와 동등 이상의 자격을 갖춘 자
+② 공고일 기준 최근 5년 이내 공공건축물(연면적 1,500㎡ 이상) 설계 실적 1건 이상
+③ 신용평가등급 B0 이상, 부정당업자 제재 중이 아닌 자
+④ 공동응모 시 대표자 1인을 정하고 구성원별 출자비율을 명시 (공동응모는 2개사 이내)
+
+4. 제출 서류
+[1단계]
+- 응모신청서 및 서약서 각 1부 (지정 서식)
+- 사업자등록증 사본, 건축사사무소 개설신고증 사본 각 1부
+- 건축사 자격증 사본, 경력증명서 각 1부
+- 실적증명서(발주처 발급) 1부
+- 신용평가등급 확인서 1부
+- 공동응모협정서 1부 (공동응모 시)
+- 보안각서, 청렴서약서 각 1부
+- 대표자 인감증명서 1부 (공고일 이후 발급)
+[2단계]
+- 설계도서(A1 패널 3매), 설계설명서(A4 30매 이내), 조감도 1매
+- USB 1개(도면 PDF·원본 DWG), 발표자료(PPT 16:9)
+- 설계비 산출내역서(비밀봉투)
+
+5. 심사 기준 (총 100점)
+- 창의성·조형성 30점 / 기능·공간구성 30점 / 기술·경제성 20점 / 주변환경·경관 조화 10점 / 발표·질의응답 10점
+
+6. 유의사항 및 결격 사유
+- 제출 서류 미비, 서식 미준수, 마감시간 이후 도착한 작품은 심사에서 제외한다.
+- 설계도면에 회사명·로고·개인 식별 표기를 한 경우 실격한다.
+- 타 공모전 응모작 또는 표절 의혹 작품은 수상 취소 및 3년간 응모 제한.
+- 2단계 발표 불참 시 감점 5점.
+- 공동응모 시 구성원 변경은 질의회신일 이후 불가.
+- 심사위원 명단은 심사 종료 후 공개하며, 심사위원과 접촉한 사실이 확인되면 실격한다.`,
+    report: {
+      project: "○○시 어린이도서관 건립사업 건축설계 공모",
+      agency: "○○시 (건축과)",
+      summary: "1단계 서류·자격, 2단계 작품·발표로 나뉘는 일반설계공모입니다. 실격 사유가 서류 미비·도면 내 회사명 표기·심사위원 접촉에 집중되어 있어, 접수 전 서식과 표기 점검이 합격의 핵심입니다. 설계비 3억 2,000만 원 대비 예정공사비 96억 원(설계비율 약 3.3%)으로 규모가 큰 사업이므로, A1 3매·A4 30매라는 제한된 분량 안에서 공간 구성과 유지관리 계획의 설득력을 확보하는 전략이 필요합니다.",
+      overview: [
+        { k:"사업명", v:"○○시 어린이도서관 건립사업 건축설계 공모" },
+        { k:"발주기관", v:"○○시 (건축과)" },
+        { k:"대지 · 규모", v:"대지 3,200㎡ / 연면적 2,400㎡(±5%) / 지하 1층~지상 3층" },
+        { k:"설계비 · 공사비", v:"설계비 3억 2,000만 원(부가세 포함) / 예정공사비 96억 원" },
+        { k:"공모방식", v:"일반설계공모(제안공모) · 2단계 심사" },
+        { k:"질의 · 회신", v:"질의 2026.12.10 17:00 마감 / 회신 2026.12.15 17:00" },
+        { k:"작품 접수", v:"2026.12.22 10:00~18:00 · ○○시청 3층 직접 제출" },
+        { k:"심사 · 발표", v:"2026.12.29 심사(서면→발표) / 2026.12.31 발표" }
+      ],
+      checklist: [
+        { item:"응모신청서 · 서약서", criteria:"지정 서식, 각 1부, 대표자 날인", source:"4. 제출 서류 [1단계] 1항", status:"확인 필요" },
+        { item:"사업자등록증 · 개설신고증 사본", criteria:"각 1부 제출", source:"4. 제출 서류 [1단계] 2항", status:"보유" },
+        { item:"건축사 자격증 · 경력증명서", criteria:"자격증 사본, 경력증명서 각 1부", source:"4. 제출 서류 [1단계] 3항", status:"보유" },
+        { item:"실적증명서", criteria:"최근 5년 이내 공공건축물(연면적 1,500㎡ 이상) 1건 이상, 발주처 발급", source:"3. 응모 자격 ② / 4. [1단계] 4항", status:"확인 필요" },
+        { item:"신용평가등급 확인서", criteria:"B0 이상, 부정당업자 제재 중이 아닐 것", source:"3. 응모 자격 ③ / 4. [1단계] 5항", status:"보유" },
+        { item:"공동응모협정서", criteria:"공동응모 시 2개사 이내, 대표자·출자비율 명시", source:"3. 응모 자격 ④ / 4. [1단계] 6항", status:"해당 없음" },
+        { item:"보안각서 · 청렴서약서", criteria:"지정 서식 각 1부", source:"4. 제출 서류 [1단계] 7항", status:"확인 필요" },
+        { item:"대표자 인감증명서", criteria:"공고일(2026.12.01) 이후 발급분 1부", source:"4. 제출 서류 [1단계] 8항", status:"미비" },
+        { item:"2단계 설계도서", criteria:"A1 패널 3매, 설계설명서 A4 30매 이내, 조감도 1매", source:"4. 제출 서류 [2단계]", status:"확인 필요" },
+        { item:"USB 제출물", criteria:"도면 PDF·원본 DWG, 발표자료 PPT 16:9", source:"4. 제출 서류 [2단계]", status:"확인 필요" },
+        { item:"설계비 산출내역서", criteria:"비밀봉투에 별도 밀봉 제출", source:"4. 제출 서류 [2단계]", status:"미비" },
+        { item:"작품 접수 방식", criteria:"2026.12.22 10:00~18:00, ○○시청 3층 접수처 직접 제출", source:"2. 추진 일정 / 6. 유의사항 1항", status:"확인 필요" },
+        { item:"2단계 발표 참석", criteria:"발표·질의 불참 시 5점 감점", source:"6. 유의사항 4항", status:"확인 필요" }
+      ],
+      risks: [
+        { type:"실격", title:"도면·패널에 회사명·로고·식별 표기", detail:"작품(패널·설명서·조감도)에 회사명, 로고, 개인 식별 표기를 하면 실격입니다. 표제란·축첩·파일명·USB 라벨까지 같은 기준으로 점검해야 합니다.", source:"6. 유의사항 2항" },
+        { type:"실격", title:"서류 미비 · 서식 미준수 · 마감 후 도착", detail:"제출 서류 누락, 지정 서식 미준수, 마감(12.22 18:00) 이후 도착한 작품은 심사에서 제외됩니다. 되돌릴 방법이 없으므로 접수 전 목록 대조가 필수입니다.", source:"6. 유의사항 1항" },
+        { type:"실격", title:"심사위원 접촉", detail:"심사위원과 접촉한 사실이 확인되면 실격입니다. 심사위원 명단은 심사 종료 후에 공개되므로, 사전 접촉 여부를 사무소 내부에서도 확인해 두십시오.", source:"6. 유의사항 6항" },
+        { type:"감점", title:"2단계 발표 불참 −5점", detail:"2단계 발표·질의에 불참하면 5점 감점입니다. 발표자 자격과 발표 시간·방식은 질의회신에서 확정되므로 12.15 회신을 반드시 확인하십시오.", source:"6. 유의사항 4항" },
+        { type:"주의", title:"표절 · 타 공모 응모작", detail:"표절 의혹이 제기되면 수상 취소 및 3년간 응모 제한입니다. 유사 프로젝트 도면 재사용 여부를 사전에 점검하십시오.", source:"6. 유의사항 3항" },
+        { type:"주의", title:"공동응모 구성원 변경 불가", detail:"질의회신일(12.15) 이후에는 공동응모 구성원 변경이 불가합니다. 출자비율과 대표자 확정을 그 전에 마쳐야 합니다.", source:"6. 유의사항 5항" }
+      ],
+      confirm: [
+        { item:"인감증명서 발급일이 공고일(2026.12.01) 이후인지 확인", owner:"행정·총무 담당" },
+        { item:"실적증명서의 '공공건축물 연면적 1,500㎡ 이상·최근 5년' 기준 충족 여부와 발주처 발급 여부 확인", owner:"대표 건축사" },
+        { item:"공동응모 여부·출자비율·대표자 최종 확정 (12.15 이전)", owner:"대표 건축사" },
+        { item:"질의서 제출 여부 결정 — 12.10 17:00 마감, 설계비 산정 근거·과업 범위·2단계 발표 방식 질의", owner:"PM" },
+        { item:"설계비 산출내역서 금액과 비밀봉투 표기 방식 확인(개봉 전 식별이 불가능하도록)", owner:"PM" },
+        { item:"작품 접수 방법(방문 제출)과 대리 접수 가능 여부 — 지침에 명시 없음, 발주처 확인 필요", owner:"PM" }
+      ],
+      note: "샘플 ①(가상 지침)에 대한 시연용 점검표입니다. 실제 응모 판단에는 공고문·지침서 원문과 발주처 질의회신이 필요합니다."
+    }
+  },
+  {
+    key: "nara-tender",
+    short: "샘플 ② 나라장터 용역 입찰공고문",
+    name: "2027년 ○○초등학교 그린스마트스쿨 건축설계 용역",
+    text:
+`[샘플 ②] 나라장터 건축설계 용역 입찰공고문 발췌
+공고명: 2027년 ○○초등학교 그린스마트스쿨 건축설계 용역
+공고번호: 20261234-00 / 발주기관: ○○교육청
+※ 웹앱 시연용 가상 공고입니다. 실제 입찰 시 나라장터 공고 원문을 확인하십시오.
+
+1. 입찰 개요
+- 계약방법: 제한경쟁입찰(적격심사), 총액입찰
+- 용역기간: 착수일로부터 150일
+- 추정가격: 289,000,000원(부가세 별도)
+- 입찰서 제출: 2026.12.18 10:00 ~ 12.20 10:00 (나라장터 전자입찰)
+- 개찰: 2026.12.20 11:00
+- 적격심사 서류 제출: 개찰 후 3일 이내
+
+2. 입찰참가 자격
+- 건축사법 제23조에 따른 건축사사무소 등록 업체
+- 최근 5년 이내 단일 계약금액 1억 5천만 원 이상 건축설계 용역 실적 1건 이상
+- 「중소기업제품 구매촉진 및 판로지원에 관한 법률」에 따른 중소기업자
+- 입찰보증금: 입찰금액의 5% (전자보증서로 대체 가능)
+
+3. 제출 서류 (적격심사 시)
+- 적격심사 신청서, 실적증명서, 경영상태 확인서, 기술인력 보유 현황, 신인도 평가 자료
+
+4. 결격 · 부적격 사유
+- 입찰보증금 미납 시 입찰 무효
+- 전자입찰 미숙지로 인한 오류는 발주기관이 책임지지 않음
+- 담합·불공정행위 적발 시 입찰참가자격 제한(2년)
+- 실적증명서 허위 제출 시 계약 해지 및 부정당업자 제재
+
+5. 기타
+- 공동도급 불허
+- 대리입찰 불가, 대표자 또는 위임장 소지자만 입찰 가능
+- 용역 착수 후 30일 이내 과업수행계획서 제출`,
+    report: {
+      project: "2027년 ○○초등학교 그린스마트스쿨 건축설계 용역",
+      agency: "○○교육청",
+      summary: "적격심사 방식의 전자입찰로, 자격(실적·중소기업)과 입찰보증금이 먼저 걸리고 개찰 후 3일 안에 적격심사 서류를 내야 합니다. 추정가격 2억 8,900만 원(부가세 별도) 규모에서 승부는 적격심사 배점(실적·경영상태·신인도)에서 갈리므로, 개찰 전에 서류 구비 가능 여부를 확정해야 합니다. 공동도급이 불허되어 단독 수행 인력과 실적을 그대로 증명해야 합니다.",
+      overview: [
+        { k:"공고명", v:"2027년 ○○초등학교 그린스마트스쿨 건축설계 용역" },
+        { k:"발주기관 · 공고번호", v:"○○교육청 / 20261234-00" },
+        { k:"계약방법", v:"제한경쟁입찰(적격심사) · 총액입찰" },
+        { k:"추정가격", v:"2억 8,900만 원 (부가세 별도)" },
+        { k:"용역기간", v:"착수일로부터 150일" },
+        { k:"입찰서 제출", v:"2026.12.18 10:00 ~ 12.20 10:00 (나라장터)" },
+        { k:"개찰", v:"2026.12.20 11:00" },
+        { k:"적격심사 서류", v:"개찰 후 3일 이내(12.23까지) 제출" }
+      ],
+      checklist: [
+        { item:"입찰참가 자격(업종)", criteria:"건축사법 제23조에 따른 건축사사무소 등록 업체", source:"2. 입찰참가 자격 1항", status:"보유" },
+        { item:"실적 요건", criteria:"최근 5년 이내 단일 계약금액 1억 5천만 원 이상 건축설계 용역 1건", source:"2. 입찰참가 자격 2항", status:"확인 필요" },
+        { item:"중소기업자 확인", criteria:"중소기업 확인서 유효기간 확인", source:"2. 입찰참가 자격 3항", status:"보유" },
+        { item:"입찰보증금", criteria:"입찰금액의 5%, 전자보증서 대체 가능 — 제출 마감 전까지", source:"2. 입찰참가 자격 4항", status:"확인 필요" },
+        { item:"나라장터 전자입찰", criteria:"2026.12.18 10:00~12.20 10:00, 마감 후 수정 불가", source:"1. 입찰 개요", status:"확인 필요" },
+        { item:"적격심사 신청서", criteria:"개찰 후 3일 이내(12.23까지) 제출", source:"1. 입찰 개요 / 3. 제출 서류", status:"미비" },
+        { item:"실적증명서", criteria:"단일 계약 실적 증명, 허위 제출 시 제재", source:"3. 제출 서류 / 4. 결격 사유", status:"확인 필요" },
+        { item:"경영상태 확인서", criteria:"적격심사 배점 항목(재무비율)", source:"3. 제출 서류", status:"확인 필요" },
+        { item:"기술인력 보유 현황", criteria:"건축사 및 관련 기술인력 현황 제출", source:"3. 제출 서류", status:"확인 필요" },
+        { item:"신인도 평가 자료", criteria:"적격심사 가·감점 자료", source:"3. 제출 서류", status:"확인 필요" },
+        { item:"공동도급", criteria:"불허 — 단독 수행", source:"5. 기타", status:"해당 없음" },
+        { item:"대리입찰", criteria:"불가 — 대표자 또는 위임장 소지자만 가능", source:"5. 기타", status:"확인 필요" },
+        { item:"과업수행계획서", criteria:"용역 착수 후 30일 이내 제출", source:"5. 기타", status:"미비" }
+      ],
+      risks: [
+        { type:"부적격", title:"입찰보증금 미납", detail:"입찰보증금(입찰금액 5%)을 내지 않으면 입찰이 무효가 됩니다. 전자보증서는 발급에 시간이 걸리므로 마감 최소 하루 전에 준비하십시오.", source:"2. 자격 4항 / 4. 결격 사유 1항" },
+        { type:"부적격", title:"실적증명서 허위 제출", detail:"허위 실적은 계약 해지와 부정당업자 제재로 이어집니다. 단일 계약금액 기준이므로 공동수급 실적 인정 여부를 발주처에 확인해야 합니다.", source:"4. 결격 사유 4항" },
+        { type:"제한", title:"담합 · 불공정행위", detail:"적발 시 2년간 입찰참가자격이 제한됩니다. 유사 용역 업체와의 사전 접촉·견적 교환도 문제가 될 수 있습니다.", source:"4. 결격 사유 3항" },
+        { type:"주의", title:"전자입찰 오류는 발주기관 책임 없음", detail:"나라장터 미숙지로 인한 오류는 발주기관이 책임지지 않습니다. 마감 1시간 전까지 제출을 마치고 접수증을 보관하십시오.", source:"4. 결격 사유 2항" },
+        { type:"주의", title:"공동도급 불허", detail:"컨소시엄 구성이 불가하므로 단독으로 기술인력·실적 요건을 충족해야 합니다. 부족한 인력은 하도급이 아닌 협력 방식으로 검토하십시오.", source:"5. 기타 1항" },
+        { type:"감점", title:"적격심사 신인도 · 경영상태 배점", detail:"적격심사는 실적·경영상태·신인도 배점 합계로 판정됩니다. 부정당 제재 이력, 하자보수 이력은 감점 요인이므로 사전에 확인하십시오.", source:"1. 입찰 개요 / 3. 제출 서류" }
+      ],
+      confirm: [
+        { item:"대표자 위임장 준비 여부(대리입찰 시)와 사용인감 지참 계획", owner:"대표 건축사" },
+        { item:"입찰보증금 전자보증서 발급 — 12.19까지 수령 확인", owner:"경리 담당" },
+        { item:"단일 계약 1억 5천만 원 이상 실적 1건 확인(공동수급 실적 인정 여부 포함)", owner:"대표 건축사" },
+        { item:"개찰 후 3일(12.23) 내 적격심사 서류 5종 구비 가능 여부", owner:"PM" },
+        { item:"나라장터 공동인증서 유효기간과 입찰 담당자 지정", owner:"경리 담당" },
+        { item:"추정가격 대비 투찰률·예정가격 검토 후 최종 투찰가 결정", owner:"대표 건축사·PM" }
+      ],
+      note: "샘플 ②(가상 공고)에 대한 시연용 점검표입니다. 실제 입찰 판단에는 나라장터 공고 원문과 발주기관 문의가 필요합니다."
+    }
+  }
+];
+
+const DAILY_SAMPLES = [
+  {
+    key: "site-voice",
+    short: "샘플 ① 현장 점검 음성 메모",
+    name: "○○초등학교 그린스마트스쿨 공사현장",
+    docType: "감리·공사일보",
+    text:
+`[샘플 ①] 현장 점검 음성 메모 (2026.12.01 오후, ○○초등학교 그린스마트스쿨 공사현장)
+"오늘 오후 두 시쯤 현장 도착했고, 한서종합건설 김현우 현장소장이랑 시공관리자 한 명 같이 봤어요.
+오전에 동측 외벽 단열재 붙이는 작업 진행 중이었고, 실제로 보니까 3층 동측에서 단열재 이음부가 15밀리 정도 벌어져 있었어요.
+시방서에는 이음부 밀착 시공으로 되어 있는데 시공은 그렇게 안 되어 있었고, 바로 재시공 요청했고 소장도 인정했어요.
+콘크리트는 3층 슬래브 타설이 간밤에 끝났다는데, 타설일지 확인해 보니 11월 30일 밤 11시 반까지 했고, 온도는 4도였대요. 한중콘크리트 기준이 5도 이상인데 조금 걸리는 부분이 있어서 타설 기록이랑 온도 기록 사진 받아두라고 했습니다.
+2층은 전기 배관 매립 마무리 단계였고 큰 문제 없었어요.
+목요일 오전 10시에 정기 감리회의 잡아달라고 했고, 구조검토 관련해서는 설계사무실 김도현 건축사한테 확인해야 할 것 같아요.
+안전 쪽은 동측 비계 작업발판 일부가 고정이 안 되어 있어서 즉시 보완 지시했어요."`,
+    report: {
+      docType: "감리·공사일보",
+      date: "2026.12.01(화) 14:00경",
+      place: "○○초등학교 그린스마트스쿨 공사현장",
+      process: "3층 슬래브 타설 완료 / 동측 외벽 단열 시공 / 2층 전기배관 매립",
+      attendees: "감리원 ○○○(작성), 한서종합건설 김현우 현장소장, 시공관리자 1명",
+      weather: "야간 최저 4℃ — 한중콘크리트 기준(5℃ 이상) 미달 우려",
+      summary: "동측 외벽 단열재 이음부 벌어짐(약 15mm)을 확인해 재시공을 지시했고, 시공사가 이를 인정했습니다. 3층 슬래브 타설은 완료됐으나 타설 시 온도 4℃로 한중콘크리트 관리 기준에 걸려 타설일지와 보온양생 기록을 받아야 합니다. 안전 측 비계 작업발판 고정 불량도 즉시 보완 지시했으며, 12.03(목) 정기 감리회의가 예정되어 있습니다.",
+      blocks: [
+        { title:"동측 외벽 단열재 시공", flag:"지적", lines:[
+          "3층 동측 외벽 단열재 이음부가 약 15mm 벌어진 상태로 시공됨.",
+          "시방서 '이음부 밀착 시공' 기준과 불일치 — 현장소장에게 즉시 재시공 요구, 소장 인정.",
+          "재시공 완료 후 부위별 사진과 시공 확인서 제출 요청."
+        ]},
+        { title:"3층 슬래브 콘크리트 타설", flag:"확인 필요", lines:[
+          "11.30 23:30 타설 완료 확인(타설일지 기준).",
+          "타설 시 외기온도 4℃ 기록 — 한중콘크리트 기준(5℃ 이상) 미달 우려.",
+          "타설일지 원본, 온도 측정 기록, 보온양생 조치 사진 제출 요청."
+        ]},
+        { title:"2층 전기 배관 매립", flag:"양호", lines:[
+          "매립 마무리 단계로 배관 간격·고정 상태 이상 없음.",
+          "특이사항 없음."
+        ]},
+        { title:"안전관리", flag:"지적", lines:[
+          "동측 비계 작업발판 일부 고정 미실시 확인 — 즉시 보완 지시.",
+          "보완 후 안전점검 체크리스트 제출 요청."
+        ]},
+        { title:"향후 일정", flag:"예정", lines:[
+          "12.03(목) 10:00 정기 감리회의 개최 요청 — 현장소장 수락.",
+          "구조 검토 사항은 설계사무소 김도현 건축사 확인 후 회의 안건으로 상정."
+        ]}
+      ],
+      sources: [
+        { text:"2026.12.01 현장 점검 음성 메모(감리원 육성) — 입력 원문", status:"확보" },
+        { text:"단열공사 시방서 '이음부 밀착 시공' 조항 원문", status:"확인 필요" },
+        { text:"콘크리트 타설일지 및 온도 측정 사진", status:"대기" },
+        { text:"한중콘크리트 보온양생 조치 기록", status:"대기" },
+        { text:"비계 안전점검 체크리스트", status:"대기" },
+        { text:"구조 검토 관련 설계사무소 확인서(김도현 건축사)", status:"확인 필요" }
+      ],
+      confirm: [
+        { item:"감리원 확인 · 서명", owner:"감리원" },
+        { item:"단열재 재시공 완료 확인서(현장소장 서명)", owner:"한서종합건설" },
+        { item:"한중콘크리트 온도관리 대책 문서 접수", owner:"시공사" },
+        { item:"발주처(교육청) 일일 감리 결과 송부", owner:"감리단" },
+        { item:"김도현 건축사 구조 검토 회신 접수", owner:"설계사무소" }
+      ],
+      note: "샘플 ①(가상 현장 메모)에 대한 시연용 초안입니다. 실제 일보 작성 시 현장 사실관계와 원문 기록을 확인해야 합니다."
+    }
+  },
+  {
+    key: "design-meeting",
+    short: "샘플 ② 설계·현장 회의 카톡 메모",
+    name: "○○시 어린이도서관 설계 회의",
+    docType: "설계·현장 회의록",
+    text:
+`[샘플 ②] 설계·현장 회의 카톡 메모 정리 (2026.12.02, ○○시 어린이도서관 설계 회의)
+"12월 2일 오전 10시 시청 3층 회의실. 참석: 시청 건축과 박지훈 주무관, 우리 사무소 김기현 대표, 나, 구조 김도현 소장.
+1) 지하층 없애고 지상주차로 가는 안 — 시청은 지하 굴착비 부담 때문에 긍정적. 다만 지상주차 12대 중 4대는 법정 최소라 옥상주차는 안 된다고 함. 다음 회의까지 배치안 2개 준비.
+2) 어린이 도서관 열람실 층고 — 3.6m로 하면 설비 덕트가 노출된다고 김 대표가 지적. 3.9m로 올리면 공사비 1억 2천 늘어난다고 함. 시청은 예산 재검토 후 회신.
+3) 마감재 — 목재 루버는 유지보수 부담 있어서 시청은 세라믹으로 바꾸자고 함. 우리 쪽은 샘플 2종 준비.
+4) 민원 — 인근 아파트에서 공사 소음 민원 예상. 착공 전 주민설명회 하기로 함. 일정은 12월 4주차 유력.
+5) 다음 회의: 12월 16일 오전 10시, 장소 미정."`,
+    report: {
+      docType: "설계·현장 회의록",
+      date: "2026.12.02(수) 10:00",
+      place: "○○시청 3층 회의실",
+      process: "지하층·주차 계획, 열람실 층고, 마감재, 주민설명회 (4건)",
+      attendees: "○○시 건축과 박지훈 주무관, 고운종합건축사사무소 김기현 대표·작성자, 구조 김도현 소장",
+      weather: "",
+      summary: "지하층을 두지 않고 지상주차로 가는 방향에 시청이 긍정적이며, 배치안 2개를 다음 회의까지 준비하기로 했습니다. 열람실 층고는 3.6m 유지 시 설비 덕트 노출, 3.9m 상향 시 공사비 1억 2,000만 원 증가로 시청 예산 재검토 후 결정됩니다. 마감재는 세라믹 전환, 주민설명회는 12월 4주차로 방향이 정해졌습니다.",
+      blocks: [
+        { title:"지하층 설치 여부 · 주차 계획", flag:"결정", lines:[
+          "시청은 지하 굴착비 부담으로 지하층 미설치·지상주차 방향에 긍정적.",
+          "법정 주차 12대 중 최소 4대는 지상 확보 필요, 옥상주차는 불가(시청 입장).",
+          "조치: 지상주차 배치안 2개를 작성해 다음 회의(12.16)에 제시 — 설계팀."
+        ]},
+        { title:"어린이 열람실 층고", flag:"보류", lines:[
+          "3.6m 유지 시 설비 덕트 노출 우려(김기현 대표 지적).",
+          "3.9m 상향 시 공사비 약 1억 2,000만 원 증가.",
+          "시청 예산 재검토 후 회신 — 결정 보류."
+        ]},
+        { title:"마감재(목재 루버 → 세라믹)", flag:"결정", lines:[
+          "시청은 유지보수 부담을 이유로 세라믹 전환 요청.",
+          "설계팀이 세라믹 샘플 2종을 준비해 다음 회의에 제시."
+        ]},
+        { title:"인근 아파트 소음 민원 대응", flag:"결정", lines:[
+          "착공 전 주민설명회 실시 확정.",
+          "일정은 12월 4주차 유력 — 시청에서 확정 후 통보."
+        ]},
+        { title:"다음 회의", flag:"예정", lines:[
+          "2026.12.16(수) 10:00, 장소 미정(시청 회의실 유력).",
+          "안건: 지상주차 배치안 2개, 층고 확정, 세라믹 샘플, 주민설명회 일정."
+        ]}
+      ],
+      sources: [
+        { text:"2026.12.02 회의 카톡 메모 — 입력 원문", status:"확보" },
+        { text:"회의 참석자 명단 확인(박지훈 주무관·김도현 소장)", status:"확인 필요" },
+        { text:"시청 예산 재검토 회신(층고 3.9m안)", status:"대기" },
+        { text:"세라믹 마감재 샘플 2종 및 견적", status:"대기" },
+        { text:"주민설명회 일정 공문", status:"대기" },
+        { text:"지상주차 배치안 2개(법정 4대 포함 검토)", status:"확인 필요" }
+      ],
+      confirm: [
+        { item:"회의록 확인 · 서명", owner:"김기현 대표" },
+        { item:"회의록 회신 확인(시청 측 열람)", owner:"박지훈 주무관" },
+        { item:"예산 재검토 결과 접수", owner:"○○시 건축과" },
+        { item:"주민설명회 일정 확정", owner:"○○시 건축과" },
+        { item:"다음 회의 장소 확정 (12.16)", owner:"○○시 건축과" },
+        { item:"지상주차 배치안 2개 완료", owner:"설계팀 (12.16까지)" }
+      ],
+      note: "샘플 ②(가상 회의 메모)에 대한 시연용 초안입니다. 실제 회의록 확정 전 참석자 확인과 원문 대조가 필요합니다."
+    }
+  }
+];
+
+/* ============================================================
+   3. 상태
+   ============================================================ */
+const state = {
+  mode: "tender",
+  tender: { files: [], sample: 0, report: null, isSample: false, busy: false },
+  daily:  { files: [], sample: 0, report: null, isSample: false, busy: false, docType: "감리·공사일보" }
+};
+
+/* ============================================================
+   4. 공통 렌더 조각
+   ============================================================ */
+function statusClass(s){
+  const t = String(s || "");
+  if(/해당\s*없|불필요/.test(t)) return "na";
+  if(/보유|완료|확보|충족|준비됨|제출 가능|양호/.test(t)) return "ok";
+  if(/미비|미제출|미확보|없음|불가|미충족|누락/.test(t)) return "miss";
+  return "warn";
+}
+const STATUS_CYCLE = ["보유","확인 필요","미비","해당 없음"];
+function chipHtml(s, idx){
+  const t = String(s || "확인 필요");
+  const cyc = (idx != null) ? ' data-cyc="' + idx + '" title="눌러서 상태 변경"' : "";
+  return '<span class="chip ' + statusClass(t) + '"' + cyc + '>' + esc(t) + '</span>';
+}
+function kvHtml(items){
+  const list = items.filter(x => x && x.k);
+  return list.map((o,i)=>{
+    const long = (String(o.v || "").length > 28) || ((String(o.k).length + String(o.v || "").length) > 40);
+    const oddWide = (i === 0 && list.length % 2 === 1);
+    return '<div class="kv' + ((long || oddWide) ? " wide" : "") + '">' +
+      '<span class="k">' + esc(o.k) + '</span>' +
+      '<span class="v">' + esc(o.v || "—") + '</span></div>';
+  }).join("");
+}
+function ckHtml(items){
+  return items.map(c => {
+    const item = typeof c === "string" ? c : (c.item || "");
+    const owner = typeof c === "string" ? "" : (c.owner || "");
+    return '<button class="ck" type="button" aria-pressed="false">' +
+      '<span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 6.4l2.6 2.6L10 3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+      '<span class="txt">' + esc(item) + (owner ? '<span class="owner">' + esc(owner) + '</span>' : '') + '</span></button>';
+  }).join("");
+}
+function metaChips(el, chips){
+  el.innerHTML = "";
+  chips.filter(Boolean).forEach(c=>{
+    const s = document.createElement("span");
+    if(c[2]) s.className = "tag-sample";
+    s.textContent = c[0] + " · " + c[1];
+    el.appendChild(s);
+  });
+}
+
+/* ============================================================
+   5. 정규화
+   ============================================================ */
+function normTender(raw, src){
+  raw = raw || {};
+  const overview = arr(raw.overview || raw.overview_items || raw.summary_items)
+    .map(o => ({ k: str(o && (o.k || o.label || o.key || o.name)), v: str(o && (o.v || o.value || o.text || o.detail)) }))
+    .filter(o => o.k);
+  const checklist = arr(raw.checklist || raw.rows || raw.items || raw.documents)
+    .map(r => ({
+      item: str(r && (r.item || r.label || r.name || r.doc)),
+      criteria: str(r && (r.criteria || r.standard || r.deadline || r.requirement || r.basis_text)),
+      source: str(r && (r.source || r.ref || r.basis || r.reference || r.article)),
+      status: str(r && (r.status || r.state || r.prep)) || "확인 필요"
+    }))
+    .filter(r => r.item);
+  const risks = arr(raw.risks || raw.traps || raw.danger || raw.disqualification)
+    .map(r => ({
+      type: str(r && (r.type || r.level || r.kind)) || "주의",
+      title: str(r && (r.title || r.item || r.name)),
+      detail: str(r && (r.detail || r.text || r.description || r.desc || r.content)),
+      source: str(r && (r.source || r.ref || r.basis))
+    }))
+    .filter(r => r.title || r.detail);
+  const confirm = arr(raw.confirm || raw.confirms || raw.review || raw.owner_check)
+    .map(c => typeof c === "string" ? { item: c, owner: "" } : {
+      item: str(c && (c.item || c.text || c.title || c.task)),
+      owner: str(c && (c.owner || c.who || c.role || c.assignee))
+    })
+    .filter(c => c.item);
+
+  return {
+    project: str(raw.project) || (src && src.name) || "미지정",
+    agency: str(raw.agency || raw.organization || raw.client),
+    summary: str(raw.summary) || "입력 자료에서 확인된 제출 서류와 자격요건을 기준으로 점검표를 정리했습니다. '원문 미확인' 항목은 원문 확인 후 보완하십시오.",
+    overview: overview.length ? overview : [
+      { k:"공고 · 공모명", v: str(raw.project) || (src && src.name) || "미지정" },
+      { k:"검토 자료", v: (src && src.source) || "붙여넣은 텍스트" }
+    ],
+    checklist: checklist.length ? checklist : [{ item:"제출 서류 목록", criteria:"원문에서 서류 목록을 확인하지 못했습니다.", source:"—", status:"확인 필요" }],
+    risks: risks.length ? risks : [{ type:"주의", title:"실격·감점 조항 확인", detail:"입력 자료에서 실격·감점 조항을 명확히 찾지 못했습니다. 공고문 '유의사항·결격 사유' 항목을 직접 확인하십시오.", source:"—" }],
+    confirm: confirm.length ? confirm : [{ item:"공고문 원문의 제출 서류·마감 일시를 담당자가 직접 재확인", owner:"대표 건축사" }],
+    note: str(raw.note) || "",
+    source: (src && src.source) || ""
+  };
+}
+
+function normDaily(raw, src){
+  raw = raw || {};
+  const docType = str(raw.docType || raw.doc_type) || (src && src.docType) || "감리·공사일보";
+  const isMeeting = /회의/.test(docType);
+  const date = str(raw.date || raw.datetime || raw.when);
+  const place = str(raw.place || raw.site || raw.location);
+  const process = str(raw.process || raw.progress || raw.work || raw.topic);
+  const attendees = str(raw.attendees || raw.participants || raw.people);
+  const weather = str(raw.weather || "");
+
+  const kv = [];
+  if(date) kv.push({ k:"일시", v:date });
+  if(place) kv.push({ k:"장소", v:place });
+  if(process) kv.push({ k: isMeeting ? "안건" : "공정", v:process });
+  if(attendees) kv.push({ k:"참석자", v:attendees });
+  if(weather) kv.push({ k:"기상 · 특이사항", v:weather });
+
+  const blocks = arr(raw.blocks || raw.sections || raw.agenda || raw.work_items || raw.items)
+    .map(b => ({
+      title: str(b && (b.title || b.heading || b.item || b.name || b.agenda)),
+      flag: str(b && (b.flag || b.status || b.type || b.state)),
+      lines: toLines(b && (b.lines || b.points || b.details || b.content || b.body))
+    }))
+    .filter(b => b.title || b.lines.length);
+
+  const sources = arr(raw.sources || raw.source_list || raw.materials)
+    .map(s => typeof s === "string" ? { text:s, status:"확인 필요" } : {
+      text: str(s && (s.text || s.item || s.name || s.material)),
+      status: str(s && (s.status || s.state || s.origin)) || "확인 필요"
+    })
+    .filter(s => s.text);
+
+  const confirm = arr(raw.confirm || raw.confirms || raw.sign || raw.pending)
+    .map(c => typeof c === "string" ? { item:c, owner:"" } : {
+      item: str(c && (c.item || c.text || c.title || c.task)),
+      owner: str(c && (c.owner || c.who || c.role || c.assignee))
+    })
+    .filter(c => c.item);
+
+  return {
+    docType: docType,
+    summary: str(raw.summary) || "입력한 메모를 기준으로 초안을 정리했습니다. 원문에 없는 내용은 넣지 않았으며, 보완이 필요한 자료는 3항에 표시했습니다.",
+    kv: kv.length ? kv : [{ k:"문서 유형", v:docType }, { k:"검토 자료", v:(src && src.source) || "붙여넣은 메모" }],
+    blocks: blocks.length ? blocks : [{ title:"본문", flag:"", lines:["메모에서 공정·안건별 내용을 분리하지 못했습니다. 메모를 조금 더 자세히 적어 다시 시도하십시오."] }],
+    sources: sources.length ? sources : [{ text:"입력 메모 원문", status:"확보" }],
+    confirm: confirm.length ? confirm : [{ item:"작성자 확인 · 서명", owner:"작성자" }],
+    note: str(raw.note) || "",
+    source: (src && src.source) || ""
+  };
+}
+
+/* ============================================================
+   6. Gemini 호출
+   ============================================================ */
+const TENDER_SYSTEM = [
+  "당신은 20년 경력의 수석 건축사로서 공공건축 설계공모·나라장터 입찰 실무를 담당해 왔습니다.",
+  "공고문·과업지시서·설계공모 지침서 원문을 읽고, 응모자가 놓치면 실격·감점으로 이어지는 항목을 원문 조항과 함께 정리합니다.",
+  "",
+  "출력 규칙:",
+  "1. overview 에는 사업명·발주기관·대지와 규모·설계비와 공사비·공모(입찰) 방식·질의와 마감·심사와 발표 등 핵심 개요와 일정을 6~8개 항목으로 넣습니다.",
+  "2. checklist 에는 제출 서류와 자격요건을 빠짐없이 넣고, 각 항목에 기준·기한(criteria), 원문 근거 조항·항목 번호(source), 준비 상태(status)를 적습니다. status 는 반드시 '보유', '확인 필요', '미비', '해당 없음' 중 하나입니다.",
+  "3. 원문에 없는 내용은 지어내지 말고 source 에 '원문 미확인' 또는 '문서 내 명시 없음'이라고 적습니다.",
+  "4. risks 에는 실격·부적격·감점·주의 조항을 type 으로 구분해 넣고, 왜 위험한지와 어떻게 대비할지를 2~3문장으로 씁니다. 원문에 실격·감점 조항이 있으면 빠뜨리지 마십시오.",
+  "5. confirm 에는 담당자(건축사·대표·PM)가 직접 원문과 대조하거나 확인해야 하는 항목을 4~6개 넣고 owner 를 적습니다.",
+  "6. summary 에는 이 공고의 핵심 결론(가장 위험한 실격 요인과 준비 전략)을 3~4문장으로 씁니다.",
+  "7. 말투는 간결하고 단정한 건축 실무 보고서 문체로 씁니다. 응답은 지정된 JSON 스키마만 출력합니다."
+].join("\n");
+
+const DAILY_SYSTEM = [
+  "당신은 건축사사무소의 수석 감리원이자 현장 실무 책임자입니다.",
+  "카톡·음성 메모 같은 구어체 기록을 공사·감리일보 또는 설계·현장 회의록 초안으로 정리합니다.",
+  "",
+  "출력 규칙:",
+  "1. 원문에 나온 사실만 씁니다. 날짜·수치·이름을 추측하지 말고, 불분명하면 '확인 필요'로 표시합니다.",
+  "2. date, place, process, attendees, weather 를 원문에서 뽑아 채웁니다. 없는 항목은 빈 문자열로 둡니다.",
+  "3. blocks 에는 일보이면 공정별로, 회의록이면 안건별로 나눠 title 을 붙이고 lines 에 2~4개의 구체적 문장을 넣습니다. flag 에는 '지적', '확인 필요', '양호', '결정', '보류', '예정' 중 알맞은 값을 씁니다.",
+  "4. 지적사항은 누가 무엇을 지시했고 상대가 인정했는지, 조치와 기한이 무엇인지까지 적습니다.",
+  "5. sources 에는 원문 출처와 보완이 필요한 자료(미수령 기록·사진·확인서)를 넣고 status 를 '확보', '대기', '확인 필요' 중 하나로 표시합니다.",
+  "6. confirm 에는 담당자 확인·서명 대기 항목을 3~6개 넣고 owner 를 적습니다.",
+  "7. summary 에는 그날의 핵심 판단(가장 중요한 지적·결정과 후속 조치)을 3~4문장으로 씁니다.",
+  "8. 말투는 감리일지·회의록 특유의 건조하고 정확한 문체로 씁니다. 응답은 지정된 JSON 스키마만 출력합니다."
+].join("\n");
+
+const TENDER_SCHEMA = {
+  type: "OBJECT",
+  properties: {
+    project: { type: "STRING" },
+    agency: { type: "STRING" },
+    summary: { type: "STRING" },
+    overview: {
+      type: "ARRAY",
+      items: { type: "OBJECT", properties: { k: { type: "STRING" }, v: { type: "STRING" } }, required: ["k","v"] }
+    },
+    checklist: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        properties: {
+          item: { type: "STRING" },
+          criteria: { type: "STRING" },
+          source: { type: "STRING" },
+          status: { type: "STRING" }
+        },
+        required: ["item","criteria","source","status"]
+      }
+    },
+    risks: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        properties: { type: { type: "STRING" }, title: { type: "STRING" }, detail: { type: "STRING" }, source: { type: "STRING" } },
+        required: ["type","title","detail"]
+      }
+    },
+    confirm: {
+      type: "ARRAY",
+      items: { type: "OBJECT", properties: { item: { type: "STRING" }, owner: { type: "STRING" } }, required: ["item"] }
+    },
+    note: { type: "STRING" }
+  },
+  required: ["overview","checklist","risks","confirm"]
+};
+
+const DAILY_SCHEMA = {
+  type: "OBJECT",
+  properties: {
+    docType: { type: "STRING" },
+    date: { type: "STRING" },
+    place: { type: "STRING" },
+    process: { type: "STRING" },
+    attendees: { type: "STRING" },
+    weather: { type: "STRING" },
+    summary: { type: "STRING" },
+    blocks: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        properties: {
+          title: { type: "STRING" },
+          flag: { type: "STRING" },
+          lines: { type: "ARRAY", items: { type: "STRING" } }
+        },
+        required: ["title","lines"]
+      }
+    },
+    sources: {
+      type: "ARRAY",
+      items: { type: "OBJECT", properties: { text: { type: "STRING" }, status: { type: "STRING" } }, required: ["text"] }
+    },
+    confirm: {
+      type: "ARRAY",
+      items: { type: "OBJECT", properties: { item: { type: "STRING" }, owner: { type: "STRING" } }, required: ["item"] }
+    },
+    note: { type: "STRING" }
+  },
+  required: ["blocks","sources","confirm"]
+};
+
+function buildUserPrompt(mode, src){
+  const L = [];
+  if(mode === "tender"){
+    L.push("[공고 · 공모명] " + (src.name || "미지정"));
+    L.push("");
+    L.push("아래 공고문·지침서를 근거로 「입찰·설계공모 서류 점검표」를 JSON으로 작성해 주세요.");
+  } else {
+    L.push("[문서 유형] " + (src.docType || "감리·공사일보"));
+    L.push("[현장 · 회의명] " + (src.name || "미지정"));
+    L.push("");
+    L.push("아래 현장 메모를 근거로 「" + (src.docType || "감리·공사일보") + "」 초안을 JSON으로 작성해 주세요. 메모에 없는 내용은 만들지 마십시오.");
+  }
+  if(src.files.length){
+    L.push("");
+    L.push("[첨부 자료] " + src.files.map(f => f.name + " (" + (f.kind === "pdf" ? "PDF" : (f.kind === "image" ? "이미지" : "텍스트")) + ")").join(", "));
+  }
+  if(src.text){
+    L.push("");
+    L.push(mode === "tender" ? "[공고문·지침서 원문]" : "[현장 메모 원문]");
+    L.push(src.text.slice(0, 120000));
+  }
+  L.push("");
+  L.push(mode === "tender"
+    ? "첨부된 이미지·PDF의 조항과 수치를 직접 읽고 반영하십시오. 읽을 수 없는 부분은 지어내지 말고 '원문 미확인'으로 표시하십시오."
+    : "첨부된 현장 사진·자료를 직접 읽고 반영하되, 확인되지 않은 사실은 '확인 필요'로 남기십시오.");
+  return L.join("\n");
+}
+
+async function requestModel(model, systemText, schema, parts, auth, structured){
+  const useKeyParam = auth !== "bearer";
+  const base = API_HOST + model + ":generateContent";
+  const url = useKeyParam ? base + "?key=" + encodeURIComponent(apiKey()) : base;
+  const gen = { temperature: 0.25, maxOutputTokens: 8192 };
+  if(structured){ gen.responseMimeType = "application/json"; gen.responseSchema = schema; }
+  const payload = {
+    systemInstruction: { parts: [{ text: systemText }] },
+    contents: [{ role: "user", parts: parts }],
+    generationConfig: gen
+  };
+  const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  let timedOut = false;
+  const timer = setTimeout(()=>{ timedOut = true; if(ctrl) ctrl.abort(); }, REQ_TIMEOUT);
+  let res, text;
+  try{
+    const headers = { "Content-Type": "application/json" };
+    if(!useKeyParam) headers["Authorization"] = "Bearer " + apiKey();
+    res = await fetch(url, { method:"POST", headers: headers, body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined });
+    text = await res.text();
+  }catch(err){
+    clearTimeout(timer);
+    throw { kind: timedOut ? "TIMEOUT" : "NETWORK", message: (err && err.message) || String(err) };
+  }
+  clearTimeout(timer);
+  let json = null;
+  try{ json = text ? JSON.parse(text) : null; }catch(e){}
+  if(!res.ok || (json && json.error)){
+    const e = (json && json.error) || {};
+    const det = (e.details || []).find(d => d && d.reason) || {};
+    throw {
+      kind:"API", status: res.status, code: e.code || res.status,
+      reason: det.reason || "", message: e.message || text || ("HTTP " + res.status),
+      auth: useKeyParam ? "key" : "bearer"
+    };
+  }
+  return json;
+}
+
+function isAuthErr(e){
+  if(!e) return false;
+  const st = e.status || e.code || 0;
+  return st === 401 || (st === 400 && /API_KEY_INVALID|API key not valid|ACCESS_TOKEN_TYPE/i.test((e.reason || "") + " " + (e.message || "")));
+}
+function isSchemaErr(e){
+  if(!e || (e.status || e.code) !== 400) return false;
+  return /schema|responseMime|response_mime|generationConfig|generation_config|Invalid JSON payload/i.test((e.message || "") + " " + (e.reason || ""));
+}
+async function callModel(systemText, schema, parts){
+  const model = currentModel();
+  const run = (auth, structured) => requestModel(model, systemText, schema, parts, auth, structured);
+  try{
+    return await run("key", true);
+  }catch(e1){
+    if(isSchemaErr(e1)){
+      try{ return await run("key", false); }catch(e1b){ e1 = e1b; }
+    }
+    if(!isAuthErr(e1)) throw e1;
+    try{
+      return await run("bearer", true);
+    }catch(e2){
+      if(isSchemaErr(e2)){
+        try{ return await run("bearer", false); }catch(e2b){ e2 = e2b; }
+      }
+      e2.triedBoth = true;
+      e2.keyAuthMsg = e1.reason || e1.message || "";
+      throw e2;
+    }
+  }
+}
+function extractText(json){
+  const cand = (json && json.candidates && json.candidates[0]) || {};
+  const parts = (cand.content && cand.content.parts) || [];
+  return parts.map(p => p.text || "").join("").trim();
+}
+function parseJsonLoose(txt){
+  let s = String(txt || "").trim();
+  s = s.replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
+  try{ return JSON.parse(s); }catch(e){}
+  const a = s.indexOf("{"), b = s.lastIndexOf("}");
+  if(a >= 0 && b > a){
+    try{ return JSON.parse(s.slice(a, b+1)); }catch(e){}
+  }
+  return null;
+}
+
+/* ============================================================
+   7. 결과 렌더
+   ============================================================ */
+function applyResultView(){
+  const m = state.mode;
+  const st = state[m];
+  const has = !!st.report;
+  document.body.classList.toggle("has-report", has);
+  $("#reportTender").classList.toggle("show", m === "tender" && has);
+  $("#reportDaily").classList.toggle("show", m === "daily" && has);
+  $("#empty").style.display = has ? "none" : "";
+  $("#reportActions").hidden = !has;
+  $("#resultTitle").textContent = m === "tender" ? "입찰·설계공모 서류 점검표" : "공사·감리일보 · 회의록";
+  $("#reportTag").textContent = has ? (st.isSample ? "샘플 미리보기" : "Gemini 분석") : "대기";
+
+  if(m === "tender"){
+    $("#emptyTitle").textContent = "아직 점검표가 없습니다";
+    $("#emptyDesc").innerHTML = "왼쪽에 공고문·지침서를 넣고 <b>서류 점검표 만들기</b>를 누르면 이 자리에 개요·일정, 제출 서류 체크리스트, 실격·감점 조항, 담당자 재확인 항목이 정리됩니다.";
+  } else {
+    $("#emptyTitle").textContent = "아직 초안이 없습니다";
+    $("#emptyDesc").innerHTML = "왼쪽에 현장 메모를 넣고 <b>일보·회의록 초안 만들기</b>를 누르면 일시·공정·참석자 요약과 공정별·안건별 본문, 보완 자료, 서명 대기 항목이 정리됩니다.";
+  }
+}
+
+function renderTender(rep, meta){
+  state.tender.report = rep;
+  state.tender.isSample = !!(meta && meta.sample);
+
+  metaChips($("#tMeta"), [
+    ["공고", rep.project || "미지정"],
+    rep.agency ? ["발주", rep.agency] : null,
+    ["작성", todayStr()],
+    (meta && meta.sample) ? ["구분", "샘플 자료(시연용)", true] : null
+  ]);
+  $("#tSummary").textContent = rep.summary || "";
+
+  const kv = rep.overview.slice();
+  if(rep.agency && !kv.some(x => /발주/.test(x.k))) kv.splice(1, 0, { k:"발주기관", v:rep.agency });
+  $("#tKv").innerHTML = kvHtml(kv);
+
+  $("#tRows").innerHTML = rep.checklist.map((r,i)=>{
+    return "<tr>" +
+      '<td class="k">' + esc(r.item) + "</td>" +
+      "<td>" + (paraHtml(r.criteria) || '<span class="cellnote">원문 표기 없음</span>') + "</td>" +
+      "<td>" + (r.source ? '<span class="src-ref">' + esc(r.source) + "</span>" : '<span class="cellnote">원문 표기 없음</span>') + "</td>" +
+      "<td>" + chipHtml(r.status, i) + "</td>" +
+      "</tr>";
+  }).join("");
+
+  $("#tRisks").innerHTML = rep.risks.map(r=>{
+    const cls = r.type === "실격" ? "" : (/감점/.test(r.type) ? "mid" : "low");
+    return '<div class="risk ' + cls + '">' +
+      '<div class="rh"><span class="badge">' + esc(r.type || "주의") + "</span><h4>" + esc(r.title || "확인 필요") + "</h4></div>" +
+      (r.detail ? "<p>" + esc(r.detail) + "</p>" : "") +
+      (r.source ? '<div class="src">근거 · ' + esc(r.source) + "</div>" : "") +
+      "</div>";
+  }).join("");
+
+  $("#tConfirm").innerHTML = ckHtml(rep.confirm);
+
+  const foot = [];
+  if(rep.note) foot.push(esc(rep.note));
+  foot.push("<b>AI 초안입니다.</b> 최종 판단·입찰 제출 전 공고문·지침서 <b>원문</b>과 담당자 확인이 필요합니다. '원문 미확인' 항목은 발주처 질의로 확정하십시오.");
+  $("#tFoot").innerHTML = foot.join(" · ");
+
+  applyResultView();
+  $("#reportTender").scrollIntoView({ behavior:"smooth", block:"start" });
+}
+
+function renderDaily(rep, meta){
+  state.daily.report = rep;
+  state.daily.isSample = !!(meta && meta.sample);
+  const isMeeting = /회의/.test(rep.docType || state.daily.docType);
+
+  $("#dReportTitle").textContent = isMeeting ? "📝 설계·현장 회의록" : "📝 공사·감리일보";
+  $("#dBodyTitle").textContent = isMeeting
+    ? "2. 본문 초안 — 안건별 결정사항"
+    : "2. 본문 초안 — 공정별 작업 및 검토 내용";
+
+  metaChips($("#dMeta"), [
+    ["문서", rep.docType || (isMeeting ? "설계·현장 회의록" : "감리·공사일보")],
+    ["작성", todayStr()],
+    (meta && meta.sample) ? ["구분", "샘플 메모(시연용)", true] : null
+  ]);
+
+  $("#dSummary").textContent = rep.summary || "";
+  $("#dKv").innerHTML = kvHtml(rep.kv);
+
+  $("#dBlocks").innerHTML = rep.blocks.map(b=>{
+    const flag = b.flag ? '<span class="flag">' + esc(b.flag) + "</span>" : "";
+    const lines = b.lines.length ? "<ul>" + b.lines.map(l => "<li>" + esc(l) + "</li>").join("") + "</ul>" : "";
+    return '<div class="draft" data-flag="' + esc(b.flag || "") + '">' +
+      '<div class="dh"><h4>' + esc(b.title || "본문") + "</h4>" + flag + "</div>" + lines + "</div>";
+  }).join("");
+
+  $("#dSources").innerHTML = rep.sources.map(s=>{
+    return "<tr><td>" + esc(s.text) + "</td><td>" + chipHtml(s.status) + "</td></tr>";
+  }).join("");
+
+  $("#dConfirm").innerHTML = ckHtml(rep.confirm);
+
+  const foot = [];
+  if(rep.note) foot.push(esc(rep.note));
+  foot.push("<b>AI 초안입니다.</b> 최종 판단·날인 전 원문과 담당자 확인이 필요합니다. 현장 사실관계와 수치는 원 기록과 대조한 뒤 확정하십시오.");
+  $("#dFoot").innerHTML = foot.join(" · ");
+
+  applyResultView();
+  $("#reportDaily").scrollIntoView({ behavior:"smooth", block:"start" });
+}
+
+/* ============================================================
+   8. 모드 정의
+   ============================================================ */
+const MODES = {
+  tender: {
+    textSel:"#tText", nameSel:"#tName", countSel:"#tCount",
+    filesSel:"#tFiles", dropSel:"#tDrop", inputSel:"#tFileInput",
+    genSel:"#tGen", previewSel:"#tPreview", otherSel:"#tOther", clearSel:"#tClear",
+    sampleBtns:"#tSample0,#tSample1", freeBoxSel:"#tFreeBox",
+    samples: TENDER_SAMPLES,
+    system: TENDER_SYSTEM, schema: TENDER_SCHEMA,
+    normalize: normTender, render: renderTender,
+    loadSteps: ["공고문 구조 파악 중…","제출 서류·자격요건 추출 중…","실격·감점 조항 확인 중…","재확인 항목 정리 중…","점검표 조판 중…"],
+    loadSub: "공고문 → 서류 → 실격 조항",
+    emptyContentMsg: "공고문·지침서 파일을 올리거나 텍스트를 붙여넣어 주세요. 샘플 ①·② 버튼으로 예시 자료를 불러올 수도 있습니다.",
+    previewLabel: "점검표",
+    markdown: mdTender,
+    freePrompt: freeTender
+  },
+  daily: {
+    textSel:"#dText", nameSel:"#dName", countSel:"#dCount",
+    filesSel:"#dFiles", dropSel:"#dDrop", inputSel:"#dFileInput",
+    genSel:"#dGen", previewSel:"#dPreview", otherSel:"#dOther", clearSel:"#dClear",
+    sampleBtns:"#dSample0,#dSample1", freeBoxSel:"#dFreeBox",
+    samples: DAILY_SAMPLES,
+    system: DAILY_SYSTEM, schema: DAILY_SCHEMA,
+    normalize: normDaily, render: renderDaily,
+    loadSteps: ["메모에서 사실관계 추출 중…","공정·안건별로 묶는 중…","보완 자료·확인 사항 정리 중…","일보·회의록 조판 중…"],
+    loadSub: "메모 → 공정·안건 → 서명 대기",
+    emptyContentMsg: "현장 메모·카톡 대화를 붙여넣거나 파일을 올려 주세요. 샘플 ①·② 버튼으로 예시 메모를 불러올 수도 있습니다.",
+    previewLabel: "초안",
+    markdown: mdDaily,
+    freePrompt: freeDaily
+  }
+};
+
+/* ============================================================
+   9. 입력 UI · 파일
+   ============================================================ */
+function bindModeInputs(mode){
+  const cfg = MODES[mode], st = state[mode];
+
+  $(cfg.textSel).addEventListener("input", ()=>{
+    updateCount(mode);
+    if(st.sample !== null && st.sample != null){
+      const s = cfg.samples[st.sample];
+      if(s && $(cfg.textSel).value.trim() !== s.text.trim()){
+        st.sample = null; paintSamples(mode);
+      }
+    }
+  });
+
+  $(cfg.clearSel).addEventListener("click", ()=>{
+    $(cfg.textSel).value = "";
+    st.sample = null;
+    paintSamples(mode); updateCount(mode);
+  });
+
+  $$(cfg.sampleBtns).forEach(el=>{
+    el.addEventListener("click", ()=> loadSample(mode, Number(el.dataset.s)));
+  });
+
+  $(cfg.genSel).addEventListener("click", ()=> generate(mode));
+  $(cfg.previewSel).addEventListener("click", ()=> previewSample(mode));
+  $(cfg.otherSel).addEventListener("click", ()=>{
+    const cur = (st.report && st.isSample && st.sample != null) ? st.sample : (st.sample != null ? st.sample : 0);
+    previewSample(mode, cur === 0 ? 1 : 0);
+  });
+
+  /* 파일 */
+  const drop = $(cfg.dropSel), input = $(cfg.inputSel);
+  drop.addEventListener("click", e=>{ if(e.target === input) return; input.click(); });
+  drop.addEventListener("keydown", e=>{ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); input.click(); } });
+  input.addEventListener("change", ()=>{ addFiles(mode, input.files); input.value = ""; });
+  ["dragenter","dragover"].forEach(ev=> drop.addEventListener(ev, e=>{ e.preventDefault(); e.stopPropagation(); drop.classList.add("dragover"); }));
+  ["dragleave","drop"].forEach(ev=> drop.addEventListener(ev, e=>{ e.preventDefault(); e.stopPropagation(); if(ev === "dragleave") drop.classList.remove("dragover"); }));
+  drop.addEventListener("drop", e=>{
+    drop.classList.remove("dragover");
+    if(e.dataTransfer && e.dataTransfer.files) addFiles(mode, e.dataTransfer.files);
+  });
+}
+
+function updateCount(mode){
+  const cfg = MODES[mode];
+  const v = $(cfg.textSel).value;
+  $(cfg.countSel).textContent = v.trim().length.toLocaleString("ko-KR") + "자";
+}
+function paintSamples(mode){
+  const cfg = MODES[mode], st = state[mode];
+  $$(cfg.sampleBtns).forEach((el,i)=> el.classList.toggle("on", st.sample === i));
+}
+function loadSample(mode, i, quiet){
+  const cfg = MODES[mode], st = state[mode];
+  const s = cfg.samples[i];
+  if(!s) return;
+  st.sample = i;
+  $(cfg.textSel).value = s.text;
+  $(cfg.nameSel).value = s.name || "";
+  if(mode === "daily" && s.docType) setDocType(s.docType);
+  updateCount(mode); paintSamples(mode);
+  if(!quiet) showToast((i === 0 ? "샘플 ①" : "샘플 ②") + " 자료를 불러왔습니다 · 미리보기를 눌러 보세요");
+}
+
+function fileKind(f){
+  const n = (f.name || "").toLowerCase();
+  const t = (f.type || "").toLowerCase();
+  if(t.includes("pdf") || n.endsWith(".pdf")) return "pdf";
+  if(t.startsWith("image/") || /\.(png|jpe?g|webp)$/.test(n)) return "image";
+  if(t.startsWith("text/") || /\.(txt|md|csv)$/.test(n)) return "text";
+  return "other";
+}
+function readAsDataURL(file){
+  return new Promise((resolve,reject)=>{
+    const r = new FileReader();
+    r.onload = ()=> resolve(String(r.result || ""));
+    r.onerror = ()=> reject(new Error("파일을 읽지 못했습니다"));
+    r.readAsDataURL(file);
+  });
+}
+function readImageResized(file){
+  return new Promise((resolve,reject)=>{
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = ()=>{
+      try{
+        const max = 1600;
+        let w = img.naturalWidth || 1200, h = img.naturalHeight || 900;
+        const sc = Math.min(1, max / Math.max(w,h));
+        w = Math.max(1, Math.round(w*sc)); h = Math.max(1, Math.round(h*sc));
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#fff"; ctx.fillRect(0,0,w,h);
+        ctx.drawImage(img,0,0,w,h);
+        const dataUrl = c.toDataURL("image/jpeg", 0.88);
+        URL.revokeObjectURL(url);
+        resolve({ mimeType:"image/jpeg", base64: dataUrl.split(",")[1] || "" });
+      }catch(e){ URL.revokeObjectURL(url); reject(e); }
+    };
+    img.onerror = ()=>{ URL.revokeObjectURL(url); reject(new Error("이미지 형식을 읽지 못했습니다")); };
+    img.src = url;
+  });
+}
+async function addFiles(mode, list){
+  const cfg = MODES[mode], st = state[mode];
+  const arrIn = Array.from(list || []);
+  if(!arrIn.length) return;
+  for(const f of arrIn){
+    if(st.files.length >= 5){ showToast("파일은 최대 5개까지 올릴 수 있습니다"); break; }
+    const kind = fileKind(f);
+    if(kind === "other"){ showToast(f.name + " — PDF·이미지·TXT만 지원합니다"); continue; }
+    if(st.files.some(x => x.name === f.name && x.size === f.size)) continue;
+    const rec = { id:"f" + Date.now() + Math.random().toString(36).slice(2,7), name:f.name, size:f.size, kind:kind };
+    try{
+      if(kind === "text"){
+        rec.text = (await f.text()).slice(0, 400000);
+      } else if(kind === "image"){
+        if(f.size > 12*1024*1024){ showToast(f.name + " — 이미지는 12MB 이하만 가능합니다"); continue; }
+        const r = await readImageResized(f);
+        rec.base64 = r.base64; rec.mimeType = r.mimeType;
+      } else if(kind === "pdf"){
+        if(f.size > 15*1024*1024){ showToast(f.name + " — PDF는 15MB 이하만 가능합니다"); continue; }
+        const durl = await readAsDataURL(f);
+        rec.base64 = durl.split(",")[1] || ""; rec.mimeType = "application/pdf";
+      }
+      st.files.push(rec);
+    }catch(err){
+      showToast(f.name + " 읽기 실패: " + (err.message || "알 수 없는 오류"));
+    }
+  }
+  renderFiles(mode);
+}
+function renderFiles(mode){
+  const cfg = MODES[mode], st = state[mode];
+  const box = $(cfg.filesSel);
+  box.innerHTML = "";
+  st.files.forEach(f=>{
+    const cls = f.kind === "pdf" ? "pdf" : (f.kind === "image" ? "img" : "");
+    const lbl = f.kind === "pdf" ? "PDF" : (f.kind === "image" ? "IMG" : "TXT");
+    const el = document.createElement("div");
+    el.className = "file-chip";
+    el.innerHTML =
+      '<span class="fi ' + cls + '">' + lbl + "</span>" +
+      '<span class="fn">' + esc(f.name) + "</span>" +
+      '<span class="fs">' + fmtSize(f.size) + "</span>" +
+      '<button class="fx" type="button" aria-label="파일 제거"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg></button>';
+    el.querySelector(".fx").addEventListener("click", ()=>{
+      st.files = st.files.filter(x => x.id !== f.id);
+      renderFiles(mode);
+    });
+    box.appendChild(el);
+  });
+}
+
+function setDocType(t){
+  state.daily.docType = t;
+  $$("#dType button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  lsSet(LS_DOCTYPE, t);
+}
+
+function collectSources(mode){
+  const cfg = MODES[mode], st = state[mode];
+  const text = $(cfg.textSel).value.trim();
+  const name = $(cfg.nameSel).value.trim();
+  const fileNames = st.files.map(f => f.name).join(", ");
+  return {
+    text: text,
+    files: st.files.slice(),
+    name: name,
+    docType: mode === "daily" ? state.daily.docType : "",
+    source: fileNames || ((st.sample != null && cfg.samples[st.sample]) ? cfg.samples[st.sample].short : "") || (text ? "붙여넣은 텍스트" : ""),
+    hasContent: !!(text || st.files.length)
+  };
+}
+
+/* ============================================================
+   10. 로딩 · 오류
+   ============================================================ */
+let loadTimer = null, loadPct = 0, loadStep = 0;
+function startLoading(mode){
+  const cfg = MODES[mode];
+  loadPct = 6; loadStep = 0;
+  $("#barFill").style.width = loadPct + "%";
+  $("#loadMsg").textContent = cfg.loadSteps[0];
+  $("#loadSub").textContent = cfg.loadSub;
+  clearInterval(loadTimer);
+  loadTimer = setInterval(()=>{
+    loadPct = Math.min(94, loadPct + Math.max(1, (94 - loadPct) * 0.08));
+    $("#barFill").style.width = loadPct.toFixed(1) + "%";
+    const next = Math.min(cfg.loadSteps.length - 1, Math.floor(loadPct / (100 / cfg.loadSteps.length)));
+    if(next !== loadStep){ loadStep = next; $("#loadMsg").textContent = cfg.loadSteps[loadStep]; }
+  }, 700);
+}
+function stopLoading(){
+  clearInterval(loadTimer); loadTimer = null;
+  $("#barFill").style.width = "100%";
+}
+function setBusy(mode, on){
+  const cfg = MODES[mode];
+  state[mode].busy = on;
+  $(cfg.genSel).disabled = on;
+  $(cfg.previewSel).disabled = on;
+  $("#loading").classList.toggle("show", on);
+  if(on){
+    $("#errCard").classList.remove("show");
+    $("#empty").style.display = "none";
+    $$(".report").forEach(r => r.classList.remove("show"));
+    $("#reportActions").hidden = true;
+    startLoading(mode);
+  } else {
+    stopLoading();
+  }
+}
+function hideErr(){ $("#errCard").classList.remove("show"); $("#errRaw").hidden = true; }
+function showErr(title, msg, raw){
+  document.body.classList.remove("has-report");
+  $("#loading").classList.remove("show");
+  $("#errTitle").textContent = title || "작업에 실패했습니다";
+  $("#errMsg").textContent = msg || "";
+  if(raw){ $("#errRaw").hidden = false; $("#errRaw").textContent = String(raw).slice(0, 1200); }
+  else { $("#errRaw").hidden = true; }
+  $("#errCard").classList.add("show");
+  $("#empty").style.display = "none";
+  $$(".report").forEach(r => r.classList.remove("show"));
+  $("#reportActions").hidden = true;
+  $("#errCard").scrollIntoView({ behavior:"smooth", block:"nearest" });
+}
+function errMessageOf(e){
+  const st = (e && (e.status || e.code)) || 0;
+  const reason = (e && e.reason) || "";
+  const m = (e && e.message) || "";
+  if(!e) return "알 수 없는 오류가 발생했습니다.";
+  if(e.kind === "TIMEOUT") return "응답이 180초 안에 오지 않았습니다. 자료가 많으면 텍스트만 붙여넣고 다시 시도하거나, 무료 Gemini 연동을 사용해 주세요.";
+  if(e.kind === "NETWORK") return "네트워크 연결이 끊겼거나 브라우저가 요청을 막았습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.";
+  if(isAuthErr(e)) return "API 키가 거부되었습니다(401). 설정에서 키를 다시 저장해 주세요. " + (reason ? "[" + reason + "]" : "");
+  if(st === 429) return "무료 등급 호출 한도를 초과했습니다(429). 잠시 후 다시 시도하거나, 아래 무료 Gemini·ChatGPT 버튼으로 이어서 진행하세요.";
+  if(st === 403) return "이 키로는 해당 모델을 사용할 수 없습니다(403). 다른 모델을 선택하거나 키 권한을 확인해 주세요.";
+  if(st === 404) return "모델 이름을 찾을 수 없습니다(404). 설정에서 gemini-2.5-flash로 바꿔 다시 시도해 주세요.";
+  if(st === 400) return "요청 형식이 거부되었습니다(400). 첨부 파일 용량이 큰 경우 텍스트만으로 다시 시도해 주세요.";
+  if(st === 500 || st === 503) return "Google 서버가 일시적으로 응답하지 않습니다(" + st + "). 잠시 후 다시 시도해 주세요.";
+  return (st ? "[" + st + (reason ? " " + reason : "") + "] " : "") + (m || "다시 시도해 주세요.");
+}
+
+/* ============================================================
+   11. 실행
+   ============================================================ */
+async function generate(mode){
+  const cfg = MODES[mode], st = state[mode];
+  if(st.busy) return;
+  if(!apiKey()){ openKeyNeeded(); return; }
+  const src = collectSources(mode);
+  if(!src.hasContent){
+    showErr("자료가 없습니다", cfg.emptyContentMsg);
+    return;
+  }
+  const inlineBytes = src.files.reduce((n,f)=> n + (f.base64 ? Math.ceil(f.base64.length * 0.75) : 0), 0);
+  if(inlineBytes > 18*1024*1024){
+    showErr("첨부 용량이 큽니다", "한 번에 보낼 수 있는 첨부는 약 18MB입니다. PDF를 나누거나 텍스트로 옮겨 다시 시도해 주세요. 파일을 줄이지 않으려면 무료 Gemini 버튼으로 채팅창에 직접 첨부하세요.");
+    return;
+  }
+
+  hideErr();
+  setBusy(mode, true);
+  try{
+    const parts = [{ text: buildUserPrompt(mode, src) }];
+    src.files.forEach(f=>{
+      if(f.base64){
+        parts.push({ inlineData: { mimeType: f.mimeType, data: f.base64 } });
+      } else if(f.text){
+        parts.push({ text: "\n[파일: " + f.name + "]\n" + f.text.slice(0, 60000) });
+      }
+    });
+    const json = await callModel(cfg.system, cfg.schema, parts);
+    const txt = extractText(json);
+    if(!txt){
+      const fr = json && json.candidates && json.candidates[0] && json.candidates[0].finishReason;
+      throw { kind:"PARSE", message:"모델이 빈 응답을 반환했습니다" + (fr ? " (finishReason: " + fr + ")" : "") };
+    }
+    const raw = parseJsonLoose(txt);
+    if(!raw) throw { kind:"PARSE", message:"응답을 JSON으로 해석하지 못했습니다", raw: txt };
+    const rep = cfg.normalize(raw, src);
+    setBusy(mode, false);
+    hideErr();
+    cfg.render(rep, { sample:false });
+    showToast(cfg.previewLabel + "를 만들었습니다. A4 인쇄·마크다운 복사로 바로 내보낼 수 있습니다.");
+  }catch(e){
+    setBusy(mode, false);
+    if(e && e.kind === "PARSE"){
+      showErr("응답 형식을 해석하지 못했습니다", "모델이 지정된 표 형식 대신 자유 문장을 반환했습니다. 다시 시도하거나, 무료 Gemini 버튼으로 이어서 진행하세요.", e.raw || e.message);
+    } else {
+      showErr("작업에 실패했습니다", errMessageOf(e), (e && (e.message || "")) + (e && e.triedBoth ? "\n(key 인증: " + (e.keyAuthMsg || "") + ")" : ""));
+    }
+  }
+}
+
+function previewSample(mode, idx){
+  const cfg = MODES[mode], st = state[mode];
+  const i = (typeof idx === "number") ? idx : (st.sample == null ? 0 : st.sample);
+  const s = cfg.samples[i];
+  if(!s) return;
+  hideErr();
+  $("#loading").classList.remove("show");
+  const src = { name: s.name || "", source: s.short, docType: s.docType || "" };
+  const rep = cfg.normalize(s.report, src);
+  cfg.render(rep, { sample:true });
+  showToast("샘플 " + (i === 0 ? "①" : "②") + " " + cfg.previewLabel + "를 미리보기로 열었습니다");
+}
+
+/* ============================================================
+   12. 출력 (인쇄 / 마크다운)
+   ============================================================ */
+function mdTender(rep){
+  const L = [];
+  L.push("# 📋 입찰·설계공모 서류 점검표");
+  L.push("");
+  L.push("- **공고·공모명**: " + (rep.project || "미지정"));
+  if(rep.agency) L.push("- **발주기관**: " + rep.agency);
+  L.push("- **작성일**: " + todayStr() + "  |  고운종합건축사사무소 · GOWOON ARCH DOCS");
+  if(rep.source) L.push("- **검토 자료**: " + rep.source);
+  L.push("");
+  if(rep.summary){ L.push("> " + rep.summary.replace(/\n/g, " ")); L.push(""); }
+  L.push("## 1. 기본 개요 · 일정 요약");
+  L.push("");
+  rep.overview.forEach(o => L.push("- **" + o.k + "**: " + o.v));
+  L.push("");
+  L.push("## 2. 제출 서류 & 자격요건 체크리스트");
+  L.push("");
+  L.push("| 항목 | 기준 · 기한 | 원문 근거 | 준비 상태 |");
+  L.push("| :--- | :--- | :--- | :--- |");
+  const cell = t => String(t || "").split(/\n+/).filter(Boolean).map(s => s.replace(/\|/g, "\\|").trim()).join("<br>") || "-";
+  rep.checklist.forEach(r=>{
+    L.push("| **" + r.item.replace(/\|/g,"\\|") + "** | " + cell(r.criteria) + " | " + cell(r.source) + " | " + (r.status || "확인 필요") + " |");
+  });
+  L.push("");
+  L.push("## 3. 실격 · 감점 주의 조항 (독소 조항)");
+  L.push("");
+  rep.risks.forEach(r=>{
+    L.push("### [" + (r.type || "주의") + "] " + (r.title || ""));
+    L.push(r.detail || "");
+    if(r.source) L.push("_근거: " + r.source + "_");
+    L.push("");
+  });
+  L.push("## 4. 담당자(건축사·대표) 재확인 필수 항목");
+  L.push("");
+  rep.confirm.forEach(c => L.push("- [ ] " + (typeof c === "string" ? c : (c.item + (c.owner ? " — " + c.owner : "")))));
+  L.push("");
+  L.push("---");
+  L.push("*" + (rep.note ? rep.note + " " : "") + "AI 초안입니다. 최종 판단·입찰 제출 전 공고문·지침서 원문과 담당자 확인이 필요합니다.*");
+  L.push("");
+  L.push("고운종합건축사사무소 · 세종특별자치시 한누리대로 2144, 스마트허브Ⅱ 8층 802B호 · 044-866-0825");
+  return L.join("\n");
+}
+
+function mdDaily(rep){
+  const isMeeting = /회의/.test(rep.docType || "");
+  const L = [];
+  L.push("# 📝 " + (isMeeting ? "설계·현장 회의록" : "공사·감리일보"));
+  L.push("");
+  if(rep.source) L.push("- **근거 메모**: " + rep.source);
+  L.push("- **작성일**: " + todayStr() + "  |  고운종합건축사사무소 · GOWOON ARCH DOCS");
+  L.push("");
+  if(rep.summary){ L.push("> " + rep.summary.replace(/\n/g, " ")); L.push(""); }
+  L.push("## 1. 일시 · 공정 · 참석자 요약");
+  L.push("");
+  rep.kv.forEach(o => L.push("- **" + o.k + "**: " + o.v));
+  L.push("");
+  L.push("## 2. 본문 초안 — " + (isMeeting ? "안건별 결정사항" : "공정별 작업 및 검토 내용"));
+  L.push("");
+  rep.blocks.forEach(b=>{
+    L.push("### " + (b.title || "본문") + (b.flag ? " [" + b.flag + "]" : ""));
+    b.lines.forEach(l => L.push("- " + l));
+    L.push("");
+  });
+  L.push("## 3. 원문 출처 및 보완 필요 자료");
+  L.push("");
+  L.push("| 자료 | 확보 상태 |");
+  L.push("| :--- | :--- |");
+  rep.sources.forEach(s => L.push("| " + String(s.text).replace(/\|/g,"\\|") + " | " + (s.status || "확인 필요") + " |"));
+  L.push("");
+  L.push("## 4. 담당자 확인 · 서명 대기 항목");
+  L.push("");
+  rep.confirm.forEach(c => L.push("- [ ] " + (typeof c === "string" ? c : (c.item + (c.owner ? " — " + c.owner : "")))));
+  L.push("");
+  L.push("---");
+  L.push("*" + (rep.note ? rep.note + " " : "") + "AI 초안입니다. 최종 판단·날인 전 원문과 담당자 확인이 필요합니다.*");
+  L.push("");
+  L.push("고운종합건축사사무소 · 세종특별자치시 한누리대로 2144, 스마트허브Ⅱ 8층 802B호 · 044-866-0825");
+  return L.join("\n");
+}
+
+/* ============================================================
+   13. 무료 Gemini · ChatGPT (프롬프트 + 자료 복사)
+   ============================================================ */
+function freeTender(src){
+  const L = [];
+  L.push("아래 공고문·설계공모 지침서를 20년 경력 수석 건축사의 시각으로 읽고 「입찰·설계공모 서류 점검표」를 작성해 주세요.");
+  L.push("");
+  L.push("[공고 · 공모명] " + (src.name || "미지정"));
+  L.push("");
+  L.push("[요청 사항]");
+  L.push("1) 기본 개요·일정 요약 — 사업명, 발주기관, 대지·규모, 설계비·공사비, 공모(입찰) 방식, 질의·마감, 심사·발표를 항목별로 정리");
+  L.push("2) 제출 서류 & 자격요건 체크리스트 — 표 4열: 항목 / 기준·기한 / 원문 근거(조항·항목 번호) / 준비 상태(보유·확인 필요·미비·해당 없음)");
+  L.push("3) 실격·감점 주의 조항(독소 조항) — [실격]/[부적격]/[감점]/[주의]로 구분하고, 위험 이유와 대비 방법, 근거 조항을 함께");
+  L.push("4) 담당자(건축사·대표) 재확인 필수 항목 — 원문과 직접 대조해야 하는 항목 4~6개와 담당자");
+  L.push("5) 규칙: 원문에 명시된 수치·조항을 그대로 인용하고, 없는 내용은 '원문 미확인'으로 표시. 추정하지 말 것. 결론 요약 3~4문장을 맨 앞에 둘 것.");
+  L.push("");
+  if(src.text){
+    L.push("[공고문·지침서 원문]");
+    L.push(src.text.slice(0, 60000));
+    L.push("");
+  }
+  if(src.files.length){
+    L.push("[첨부 파일] " + src.files.map(f => f.name).join(", "));
+    L.push("※ 이 프롬프트에는 파일 내용이 포함되지 않습니다. 열린 채팅창에 위 파일을 직접 첨부해 주세요.");
+    L.push("");
+  }
+  if(!src.text && !src.files.length){
+    L.push("[자료] (아직 입력된 자료가 없습니다. 공고문·지침서 텍스트를 붙여넣거나 파일을 첨부한 뒤 다시 복사하세요.)");
+    L.push("");
+  }
+  L.push("[출력] 위 양식 그대로, 표는 마크다운 표로 작성해 주세요.");
+  return L.join("\n");
+}
+
+function freeDaily(src){
+  const type = src.docType || "감리·공사일보";
+  const isMeeting = /회의/.test(type);
+  const L = [];
+  L.push("아래 현장 메모를 수석 감리원의 시각으로 정리해 「" + type + "」 초안을 작성해 주세요. 메모에 없는 내용은 만들지 마세요.");
+  L.push("");
+  L.push("[문서 유형] " + type);
+  L.push("[현장 · 회의명] " + (src.name || "미지정"));
+  L.push("");
+  L.push("[요청 사항]");
+  L.push("1) 일시·" + (isMeeting ? "안건" : "공정") + "·참석자 요약 — 일시, 장소, " + (isMeeting ? "안건" : "공정") + ", 참석자, 기상·특이사항");
+  L.push("2) 본문 초안 — " + (isMeeting ? "안건별 결정사항(결정/보류/예정 구분, 담당과 기한 포함)" : "공정별 작업 및 검토 내용(지적/확인 필요/양호 구분, 지시·조치·기한 포함)"));
+  L.push("3) 원문 출처 및 보완 필요 자료 — 근거가 된 원문과 미수령·확인 필요 자료(확보/대기/확인 필요)");
+  L.push("4) 담당자 확인·서명 대기 항목 — 항목과 담당자를 3~6개");
+  L.push("5) 규칙: 구어체는 보고서 문체로 다듬되 사실·수치·이름은 원문 그대로. 불분명한 값은 '확인 필요'로 표시. 결론 요약 3~4문장을 맨 앞에 둘 것.");
+  L.push("");
+  if(src.text){
+    L.push("[현장 메모 원문]");
+    L.push(src.text.slice(0, 60000));
+    L.push("");
+  }
+  if(src.files.length){
+    L.push("[첨부 파일] " + src.files.map(f => f.name).join(", "));
+    L.push("※ 이 프롬프트에는 파일 내용이 포함되지 않습니다. 열린 채팅창에 위 파일을 직접 첨부해 주세요.");
+    L.push("");
+  }
+  if(!src.text && !src.files.length){
+    L.push("[자료] (아직 입력된 메모가 없습니다. 현장 메모를 붙여넣거나 파일을 첨부한 뒤 다시 복사하세요.)");
+    L.push("");
+  }
+  L.push("[출력] 위 양식 그대로, 표는 마크다운 표로 작성해 주세요.");
+  return L.join("\n");
+}
+
+function writeClipboard(text){
+  return new Promise((resolve, reject)=>{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(()=> resolve(true), ()=> reject());
+      return;
+    }
+    reject();
+  });
+}
+function legacyCopy(text){
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.setAttribute("readonly","");
+  ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "-9999px"; ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  let ok = false;
+  try{ ta.select(); ta.setSelectionRange(0, ta.value.length); ok = document.execCommand("copy"); }catch(e){ ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+function copyText(text, btn, okMsg){
+  const okay = ()=>{
+    if(btn){
+      btn.classList.add("done");
+      setTimeout(()=> btn.classList.remove("done"), 1400);
+    }
+    showToast(okMsg || "클립보드에 복사했습니다.");
+  };
+  writeClipboard(text).then(okay, ()=>{
+    if(legacyCopy(text)) okay();
+    else showToast("복사가 막혔습니다. 화면의 프롬프트를 직접 선택해 복사해 주세요");
+  });
+}
+function openFreeChat(mode, btn){
+  const cfg = MODES[mode];
+  const src = collectSources(mode);
+  const text = cfg.freePrompt(src);
+  const dump = $("#freePromptDump");
+  if(dump) dump.value = text;
+  const okay = ()=>{
+    showToast("프롬프트가 복사됐습니다! 열린 창에 자료(파일)를 첨부하고 붙여넣으세요");
+    if(btn){ btn.classList.add("done"); setTimeout(()=> btn.classList.remove("done"), 1400); }
+  };
+  const fail = ()=>{
+    if(legacyCopy(text)){ okay(); return; }
+    const box = $(cfg.freeBoxSel).querySelector(".free-fallback");
+    const ta = box ? box.querySelector("textarea") : null;
+    if(box && ta){ ta.value = text; box.hidden = false; ta.focus(); ta.select(); }
+    showToast("자동 복사가 막혔습니다. 화면의 프롬프트를 직접 복사해 붙여넣어 주세요");
+  };
+  writeClipboard(text).then(okay, fail);
+}
+
+/* ============================================================
+   14. 이벤트 연결
+   ============================================================ */
+function setMode(m){
+  if(m !== "tender" && m !== "daily") return;
+  state.mode = m;
+  $$(".mode-tab").forEach(b=>{
+    const on = b.dataset.mode === m;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  $("#inputCol").hidden = m !== "tender";
+  $("#dailyCol").hidden = m !== "daily";
+  hideErr();
+  $("#loading").classList.remove("show");
+  applyResultView();
+}
+
+$$(".mode-tab").forEach(b => b.addEventListener("click", ()=> setMode(b.dataset.mode)));
+
+bindModeInputs("tender");
+bindModeInputs("daily");
+
+$("#dType").addEventListener("click", e=>{
+  const b = e.target.closest("button[data-t]");
+  if(b) setDocType(b.dataset.t);
+});
+
+/* 상태 칩 순환 */
+$("#tRows").addEventListener("click", e=>{
+  const el = e.target.closest("[data-cyc]");
+  if(!el) return;
+  const i = Number(el.dataset.cyc);
+  const rep = state.tender.report;
+  if(!rep || !rep.checklist[i]) return;
+  const cur = rep.checklist[i].status || "확인 필요";
+  let at = STATUS_CYCLE.indexOf(cur);
+  const nxt = STATUS_CYCLE[((at < 0 ? 1 : at) + 1) % STATUS_CYCLE.length];
+  rep.checklist[i].status = nxt;
+  el.textContent = nxt;
+  el.className = "chip " + statusClass(nxt);
+  el.title = "눌러서 상태 변경";
+});
+
+/* 확인 체크 */
+document.addEventListener("click", e=>{
+  const ck = e.target.closest(".ck");
+  if(!ck) return;
+  const on = ck.classList.toggle("on");
+  ck.setAttribute("aria-pressed", on ? "true" : "false");
+});
+
+/* 무료 연동 */
+document.addEventListener("click", function(e){
+  const b = e.target.closest("[data-free]");
+  if(!b) return;
+  let m = b.getAttribute("data-free");
+  if(m === "current") m = state.mode;
+  openFreeChat(m === "daily" ? "daily" : "tender", b);
+});
+
+/* 인쇄 · 복사 */
+$("#printBtn").addEventListener("click", ()=>{
+  if(!state[state.mode].report){ showToast("먼저 결과물을 만들어 주세요"); return; }
+  window.print();
+});
+$("#mdBtn").addEventListener("click", ()=>{
+  const m = state.mode, st = state[m];
+  if(!st.report){ showToast("먼저 결과물을 만들어 주세요"); return; }
+  const md = MODES[m].markdown(st.report);
+  copyText(md, null, "마크다운을 복사했습니다. 노션·메모·공문에 붙여넣으세요.");
+});
+
+/* 오류 카드 */
+$("#errRetry").addEventListener("click", ()=>{ hideErr(); generate(state.mode); });
+$("#errSample").addEventListener("click", ()=> previewSample(state.mode));
+
+/* 설정 */
+const modal = $("#settingsModal");
+const needed = $("#keyNeededModal");
+function openSettings(){
+  syncKeyUI();
+  $("#apiKeyInput").value = apiKey();
+  modal.classList.add("show");
+  setTimeout(()=> $("#apiKeyInput").focus(), 80);
+}
+function closeSettings(){ modal.classList.remove("show"); }
+function openKeyNeeded(){ needed.classList.add("show"); setTimeout(()=> $("#neededEnterKey").focus(), 60); }
+function closeNeeded(){ needed.classList.remove("show"); }
+
+$("#openSettings").addEventListener("click", openSettings);
+$("#keyPill").addEventListener("click", openSettings);
+$("#closeSettings").addEventListener("click", closeSettings);
+$("#errSettings").addEventListener("click", openSettings);
+$("#closeNeeded").addEventListener("click", closeNeeded);
+$("#neededEnterKey").addEventListener("click", ()=>{ closeNeeded(); openSettings(); });
+$("#neededSample").addEventListener("click", ()=>{ closeNeeded(); previewSample(state.mode); });
+
+[modal, needed].forEach(m=>{
+  m.addEventListener("click", e=>{ if(e.target === m) m.classList.remove("show"); });
+});
+document.addEventListener("keydown", e=>{
+  if(e.key === "Escape"){ modal.classList.remove("show"); needed.classList.remove("show"); }
+});
+$("#peekKey").addEventListener("click", ()=>{
+  const i = $("#apiKeyInput");
+  i.type = i.type === "password" ? "text" : "password";
+});
+function saveKey(){
+  const v = $("#apiKeyInput").value.trim().replace(/\s+/g, "");
+  if(!v){ showToast("API 키를 입력해 주세요"); $("#apiKeyInput").focus(); return; }
+  if(lsSet(LS_KEYNAME, v)){
+    lsSet(LS_MODEL, $("#modelSelect").value || "gemini-2.5-flash");
+    syncKeyUI();
+    closeSettings();
+    showToast("Gemini 키를 저장했습니다");
+    const btn = MODES[state.mode].genSel;
+    $(btn).classList.add("pulse");
+    setTimeout(()=> $(btn).classList.remove("pulse"), 3200);
+  } else {
+    showToast("브라우저 저장이 차단되었습니다. 쿠키·저장소 설정을 확인해 주세요");
+  }
+}
+$("#saveKey").addEventListener("click", saveKey);
+$("#apiKeyInput").addEventListener("keydown", e=>{ if(e.key === "Enter"){ e.preventDefault(); saveKey(); } });
+$("#deleteKey").addEventListener("click", ()=>{
+  lsDel(LS_KEYNAME); lsDel(LS_MODEL);
+  $("#apiKeyInput").value = "";
+  syncKeyUI();
+  showToast("저장된 키를 삭제했습니다");
+});
+$("#modelSelect").addEventListener("change", ()=>{
+  if(apiKey()){ lsSet(LS_MODEL, $("#modelSelect").value); syncKeyUI(); }
+});
+
+/* 창 드래그 방지 */
+window.addEventListener("dragover", e=> e.preventDefault());
+window.addEventListener("drop", e=> e.preventDefault());
+
+/* ============================================================
+   15. 초기화
+   ============================================================ */
+(function init(){
+  syncKeyUI();
+  const savedType = lsGet(LS_DOCTYPE);
+  setDocType(savedType === "설계·현장 회의록" ? savedType : "감리·공사일보");
+  loadSample("tender", 0, true);
+  loadSample("daily", savedType === "설계·현장 회의록" ? 1 : 0, true);
+  updateCount("tender"); updateCount("daily");
+  paintSamples("tender"); paintSamples("daily");
+  setMode("tender");
+  if(!apiKey()) setTimeout(()=> $("#tGen").classList.add("pulse"), 1200);
+})();
+
+})();
+</script>
+</body>
+</html>
