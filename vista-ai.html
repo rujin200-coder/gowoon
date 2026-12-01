@@ -865,15 +865,15 @@ var VIEW = {
   eye:{ id:'eye', name:'아이레벨 보행자 뷰', short:'아이레벨',
     desc:'인간 눈높이 1.6m · 24mm 광각 · 길에서 올려다보는 시점',
     en:'eye-level pedestrian view from 1.6 m height with a 24 mm wide-angle lens, looking up at the facade from the street',
-    cam:{ dx:0.62, dy:2.35, z:1.65, tx:0.5, ty:0.12, tz:0.66, fov:46 } },
+    cam:{ dx:0.60, dy:1.72, z:1.62, tx:0.5, ty:0.34, tz:0.55, fov:40 } },
   aerial:{ id:'aerial', name:'부감 조감도 뷰', short:'부감',
-    desc:'상공 약 30m · 25° 내려보는 3/4 앵글',
-    en:'aerial three-quarter bird\'s-eye view from about 30 m altitude at a 25 degree downward angle',
-    cam:{ dx:1.12, dy:2.0, zH:1.72, tx:0.5, ty:0.42, tz:0.46, fov:34 } },
+    desc:'상공 약 25m · 23° 내려보는 3/4 앵글',
+    en:'aerial three-quarter bird\'s-eye view from about 25 m altitude at a 23 degree downward angle',
+    cam:{ dx:1.06, dy:2.6, zH:1.9, tx:0.5, ty:0.4, tz:0.42, fov:30 } },
   front:{ id:'front', name:'정면 투시도', short:'정면',
     desc:'정면 1점 투시 · 50mm 준망원 · 도면과 동일 축',
     en:'straight-on frontal one-point perspective with a 50 mm lens, elevation axis aligned with the drawing',
-    cam:{ dx:0.5, dy:3.05, zH:0.52, tx:0.5, ty:0, tz:0.5, fov:30 } }
+    cam:{ dx:0.5, dy:3.4, zH:0.5, tx:0.5, ty:0, tz:0.48, fov:26 } }
 };
 
 var LS_KEY = 'gowoon_gemini_api_key';     /* archi-vision.html 과 같은 키를 공유합니다 */
@@ -1321,7 +1321,7 @@ function drawBuilding(ctx, cam, env, b){
   /* 기단 */
   paintBox(ctx, cam, { x0: -0.18, x1: W + 0.18, y0: -0.36, y1: D, z0: 0, z1: 1.02 }, base, env, { topColor: base.color });
   /* 캐노피 */
-  paintBox(ctx, cam, { x0: W*0.02, x1: W*0.98, y0: -1.95, y1: 0.2, z0: b.fh[0], z1: b.fh[0] + 0.34 }, acc, env, { topColor: acc.color });
+  paintBox(ctx, cam, { x0: W*0.02, x1: W*0.98, y0: -1.35, y1: 0.2, z0: b.fh[0], z1: b.fh[0] + 0.32 }, acc, env, { topColor: acc.color });
 
   /* 캐노피 아래 그늘 */
   var z0 = b.fh[0] - 0.62, z1 = b.fh[0];
