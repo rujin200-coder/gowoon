@@ -1306,7 +1306,7 @@ function drawBuilding(ctx, cam, env, b){
   var W = b.W, D = b.D, H = b.H;
 
   var mainBox = { x0: 0, x1: W, y0: 0, y1: D, z0: 0, z1: H };
-  paintBox(ctx, cam, mainBox, main, env, { topColor: '#74797f' });
+  paintBox(ctx, cam, mainBox, main, env, { topColor: '#6f747a' });
   drawFacadeWindows(ctx, cam, b, env, 'front', mainBox, acc);
   if(cam.C[0] > W) drawFacadeWindows(ctx, cam, b, env, 'right', mainBox, acc);
 
@@ -1320,11 +1320,13 @@ function drawBuilding(ctx, cam, env, b){
   paintBox(ctx, cam, { x0: W - 0.18, x1: W + 0.16, y0: 0.18, y1: D + 0.12, z0: H, z1: H + 0.95 }, acc, env, { topColor: acc.color });
   /* 기단 */
   paintBox(ctx, cam, { x0: -0.18, x1: W + 0.18, y0: -0.36, y1: D, z0: 0, z1: 1.02 }, base, env, { topColor: base.color });
-  /* 캐노피 */
-  paintBox(ctx, cam, { x0: W*0.02, x1: W*0.98, y0: -1.35, y1: 0.2, z0: b.fh[0], z1: b.fh[0] + 0.32 }, acc, env, { topColor: acc.color });
+  /* 총바닥 라인 피아사 (앞은 살짝 돌출) */
+  paintBox(ctx, cam, { x0: W*0.02, x1: W*0.98, y0: -0.5, y1: 0.14, z0: b.fh[0], z1: b.fh[0] + 0.30 }, acc, env, { topColor: acc.color });
+  /* 현관 캐노피 */
+  paintBox(ctx, cam, { x0: W*0.39, x1: W*0.61, y0: -1.55, y1: 0.14, z0: b.fh[0] - 0.95, z1: b.fh[0] - 0.72 }, acc, env, { topColor: acc.color });
 
   /* 캐노피 아래 그늘 */
-  var z0 = b.fh[0] - 0.62, z1 = b.fh[0];
+  var z0 = b.fh[0] - 0.55, z1 = b.fh[0];
   var q = faceQuadPath(ctx, cam, { x0: 0, x1: W, y0: -0.03, y1: 0, z0: 0, z1: 1 }, 'front', { u0: 0, u1: W, v0: z0, v1: z1 });
   if(q){
     var bbq = bounds(q);
@@ -1347,7 +1349,7 @@ function drawTree(ctx, cam, x, y, h, env){
   ctx.lineWidth = Math.max(1.2, 0.26 * scale);
   var mid = projPt(cam, [x, y, h * 0.5]) || top;
   ctx.beginPath(); ctx.moveTo(base.x, base.y); ctx.lineTo(mid.x, mid.y); ctx.stroke();
-  var r = 0.30 * h * scale;
+  var r = 0.27 * h * scale;
   var cx = (base.x + top.x) / 2, cy = (base.y + top.y) / 2 - r * 0.15;
   var g = ctx.createRadialGradient(cx - r*0.45, cy - r*0.5, r*0.1, cx, cy, r*1.2);
   g.addColorStop(0, t.light); g.addColorStop(0.6, t.mid); g.addColorStop(1, t.dark);
@@ -1369,39 +1371,49 @@ function drawGround(ctx, cam, env, b, hy){
     ctx.fillStyle = gg;
     ctx.fillRect(0, top, RW, RH - top);
   }
-  /* 보도 · 차도 */
-  function band(y0, y1, fill, alpha){
-    var pts = [[-70, y0], [90, y0], [90, y1], [-70, y1]].map(function(p){ return projPt(cam, [p[0], p[1], 0.01]); });
-    if(pts.some(function(p){ return !p; })) return;
+  /* 건물 앞 시민공간 */
+  var plaza = [[-26, -13], [b.W + 26, -13], [b.W + 26, b.D + 8], [-26, b.D + 8]].map(function(p){ return projPt(cam, [p[0], p[1], 0.01]); });
+  if(!plaza.some(function(p){ return !p; })){
     ctx.beginPath();
-    pts.forEach(function(p, i){ if(i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); });
+    plaza.forEach(function(p, i){ if(i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); });
     ctx.closePath();
-    ctx.fillStyle = fill; ctx.globalAlpha = alpha == null ? 1 : alpha; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.fillStyle = env.id === 'night' ? 'rgba(34,42,54,.55)' : 'rgba(255,255,255,.14)';
+    ctx.fill();
   }
-  band(-15.2, -6.8, env.id === 'night' ? '#12161d' : '#6d757e', 1);
-  band(-6.8, -1.4, env.id === 'night' ? '#1a2029' : '#9aa3ad', 1);
-  band(-1.4, 0.0, env.id === 'night' ? '#20262e' : '#aab3bc', 1);
-
-  /* 노면 차선 */
-  var segs = [];
-  for(var x = -70; x < 90; x += 5){
-    segs.push([[x, -11], [x + 2.6, -11]]);
-  }
-  strokeSegs(ctx, cam, segs, env.id === 'night' ? '#3b4350' : '#e6e9ed', 0.65, 3);
-
   /* 바닥 줄눈 */
   var grid = [];
-  for(var gx = -60; gx <= 80; gx += 2.6){
-    for(var gy = -6.4; gy < 26; gy += 2.6){ grid.push([[gx, gy], [gx, gy + 2.6]]); }
+  for(var gx = -24; gx <= b.W + 24; gx += 2.8){
+    grid.push([[gx, -12.5], [gx, b.D + 8]]);
   }
-  for(var gy2 = -4; gy2 < 26; gy2 += 2.6){
-    for(var gx2 = -60; gx2 < 80; gx2 += 2.6){ grid.push([[gx2, gy2], [gx2 + 2.6, gy2]]); }
+  for(var gy = -12.2; gy <= b.D + 8; gy += 2.8){
+    grid.push([[-24, gy], [b.W + 24, gy]]);
   }
-  strokeSegs(ctx, cam, grid, env.id === 'night' ? '#0c1119' : '#78828d', 0.30, 1);
+  strokeSegs(ctx, cam, grid, env.id === 'night' ? '#0b1018' : '#5c6671', 0.28, 1.1);
 
-  /* 연석 */
-  strokeSegs(ctx, cam, [[[-70, -1.4], [90, -1.4]]], env.id === 'night' ? '#2a323c' : '#d7dde3', 0.9, 3);
-  strokeSegs(ctx, cam, [[[-70, -6.8], [90, -6.8]]], env.id === 'night' ? '#20262e' : '#cfd6dd', 0.8, 2.4);
+  /* 앞 도로 · 연석 */
+  var road = [[-26, -13.4], [b.W + 26, -13.4], [b.W + 26, -22], [-26, -22]].map(function(p){ return projPt(cam, [p[0], p[1], 0.01]); });
+  if(road && !road.some(function(p){ return !p; })){
+    ctx.beginPath();
+    road.forEach(function(p, i){ if(i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); });
+    ctx.closePath();
+    ctx.fillStyle = env.id === 'night' ? '#0e131a' : '#656d77';
+    ctx.fill();
+  }
+  strokeSegs(ctx, cam, [[[-26, -13.2], [b.W + 26, -13.2]]], env.id === 'night' ? '#39424e' : '#d3d9df', 0.85, 3.2);
+  var dashes = [];
+  for(var dx2 = -26; dx2 < b.W + 26; dx2 += 5.2){ dashes.push([[dx2, -17.7], [dx2 + 2.6, -17.7]]); }
+  strokeSegs(ctx, cam, dashes, env.id === 'night' ? '#3a4250' : '#e4e8ec', 0.5, 3);
+
+  /* 건물 접지 음영 */
+  var core = projPt(cam, [b.W/2, b.D*0.4, 0.02]);
+  if(core){
+    var rad = Math.max(60, (b.W + b.D) * cam.focal / core.z * 0.42);
+    var rg = ctx.createRadialGradient(core.x, core.y, rad * 0.2, core.x, core.y, rad);
+    rg.addColorStop(0, 'rgba(8,12,20,.30)');
+    rg.addColorStop(1, 'rgba(8,12,20,0)');
+    ctx.fillStyle = rg;
+    ctx.fillRect(core.x - rad, core.y - rad, rad * 2, rad * 2);
+  }
 }
 
 /* ── 그림자 ── */
@@ -1514,7 +1526,7 @@ function renderScene(){
   drawBuilding(ctx, cam, env, b);
 
   /* 앞쪽 수목 · 가로수 */
-  var frontTrees = [[-4.4, -3.2, 7.0], [b.W + 3.4, -3.6, 7.6], [b.W + 8.2, -2.2, 6.2], [b.W*0.5, -4.6, 4.2]];
+  var frontTrees = [[-6.5, -8.5, 7.2], [b.W + 5.5, -8.0, 7.8], [b.W + 10.5, -5.0, 6.4]];
   frontTrees.forEach(function(t){ drawTree(ctx, cam, t[0], t[1], t[2], env); });
 
   /* 가로등 (야간) */
