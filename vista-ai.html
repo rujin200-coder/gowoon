@@ -448,6 +448,24 @@
     .tab{padding:10px 7px;font-size:11px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+
+  /* 인쇄 — 반응형 규칙 뒤에 와서 우선 적용 */
+  @media print{
+    @page{size:A4;margin:12mm}
+    :root{color-scheme:light}
+    html,body{height:auto !important;overflow:visible !important;background:#fff !important;color:#1a2434 !important}
+    .app,.toast,.modal,.loader,.errcard{display:none !important}
+    #printArea{display:block !important;background:#fff}
+    #printArea .paper{box-shadow:none;border-radius:0;max-width:none;padding:0;font-size:10.5pt;background:#fff}
+    #printArea .p-head{flex-direction:row !important;align-items:flex-start !important;gap:14px !important}
+    #printArea .p-thumb{width:150px !important;height:96px !important;flex:0 0 150px !important}
+    #printArea .p-thumb img{display:block !important;object-fit:cover}
+    #printArea .p-grid{grid-template-columns:1fr 1fr !important}
+    #printArea table.spec td,#printArea table.spec th{font-size:9pt;padding:4pt 6pt}
+    #printArea .p-note{background:#f7f9fc !important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    #printArea table.spec thead th{background:#eef2f7 !important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    #printArea .p-head .t1{letter-spacing:1.6pt}
+  }
 </style>
 </head>
 <body>
@@ -673,7 +691,7 @@
               <span class="ba-tag r">AFTER · 3D</span>
             </div>
           </div>
-          <div class="compare-note" id="compareNote">슬라이더를 좌우로 끌어 원본 도면과 3D 조감도를 겹쳐 보세요. 오버레이 값을 올리면 추출된 윤곽선이 결과 위에 표시됩니다.</div>
+          <div class="compare-note" id="compareNote">슬라이더를 좌우로 끌어 원본 도면과 3D 결과를 겹쳐 보세요. 오버레이 값을 올리면 추출된 윤곽선이 결과 위에 표시됩니다. 도면은 입면, 결과는 3D 뷰이므로 <b>정면 투시도</b>에서 가장 잘 맞습니다.</div>
         </section>
 
         <!-- 탭 3 -->
@@ -1941,9 +1959,9 @@ function renderSpec(){
     '</div>' +
     '<div class="p-grid">' +
       row('도면', planName) +
-      row('규모', '지상 ' + b.storeys + '층 / ' + b.H.toFixed(2) + 'm') +
+      row('규모', '지상 ' + b.storeys + '층 · 건물높이 ' + b.H.toFixed(2) + 'm (파라펫 포함 ' + (b.H + 0.95).toFixed(2) + 'm)') +
       row('층고', floors) +
-      row('층수 설정', '지상 ' + b.storeys + '층') +
+      row('형태 기준', '도면 외곽·층수·개구부 위치 고정') +
       row('출력 모드', mode) +
       row('뷰 앵글', v.name) +
     '</div>' +
