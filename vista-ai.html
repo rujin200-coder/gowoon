@@ -1158,7 +1158,7 @@ function paintBox(ctx, cam, box, mat, env, opt){
   else if(cam.C[0] < box.x0) vis.push('left');
   if(cam.C[1] < box.y0) vis.push('front');
   else if(cam.C[1] > box.y1) vis.push('back');
-  if(cam.C[2] > box.z1) vis.push('top');
+  if(cam.C[2] > box.z1 && !opt.noTop) vis.push('top');
   vis.sort(function(a, b){ return faceDepth(cam, box, b) - faceDepth(cam, box, a); });
   vis.forEach(function(pl){
     if(pl === 'top') paintFace(ctx, cam, box, 'top', mat, env, { color: opt.topColor || mat.color, noPattern: true, shade: 1.0 });
@@ -1319,7 +1319,7 @@ function drawBuilding(ctx, cam, env, b){
   paintBox(ctx, cam, { x0: -0.16, x1: W + 0.16, y0: -0.22, y1: 0.18, z0: H, z1: H + 0.95 }, acc, env, { topColor: acc.color });
   paintBox(ctx, cam, { x0: W - 0.18, x1: W + 0.16, y0: 0.18, y1: D + 0.12, z0: H, z1: H + 0.95 }, acc, env, { topColor: acc.color });
   /* 기단 */
-  paintBox(ctx, cam, { x0: -0.18, x1: W + 0.18, y0: -0.36, y1: D, z0: 0, z1: 1.02 }, base, env, { topColor: base.color });
+  paintBox(ctx, cam, { x0: -0.18, x1: W + 0.18, y0: -0.36, y1: D, z0: 0, z1: 1.02 }, base, env, { topColor: base.color, noTop: true });
   /* 총바닥 라인 피아사 (앞은 살짝 돌출) */
   paintBox(ctx, cam, { x0: W*0.02, x1: W*0.98, y0: -0.5, y1: 0.14, z0: b.fh[0], z1: b.fh[0] + 0.30 }, acc, env, { topColor: acc.color });
   /* 현관 캐노피 */
