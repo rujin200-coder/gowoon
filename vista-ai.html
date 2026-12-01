@@ -427,6 +427,8 @@
     .tab{padding:11px 9px;font-size:11.5px}
     .tool{padding:6px 9px;font-size:11px}
     .prompt-card{margin:0 10px 10px}
+    .prompt-head .hintline{display:none}
+    #promptText{min-height:58px;max-height:132px}
     .stage-foot{padding:0 10px 10px}
     .specbar{padding:8px 12px;gap:6px}
     .specbar .r{gap:9px}
@@ -661,7 +663,7 @@
           </div>
           <div class="prompt-card">
             <div class="prompt-head">
-              <span>🧠 전문가 프롬프트 <span style="color:var(--dim);font-weight:600">(선택 조건 자동 반영)</span></span>
+              <span>🧠 전문가 프롬프트 <span class="hintline" style="color:var(--dim);font-weight:600">(선택 조건 자동 반영)</span></span>
               <div class="prompt-actions">
                 <button class="mini" id="btnCopy" type="button">복사</button>
                 <button class="mini cyan" id="btnGeminiOpen" type="button">Gemini 열기</button>
