@@ -838,13 +838,13 @@ var ENV = {
   clear:{ id:'clear', name:'맑은 주경', short:'맑은 주경',
     light:'맑은 한낮 (오전 11시)', desc:'11시 정면 일조광 (6500K 주광색)',
     en:'bright clear late-morning sunlight from the south at 11 a.m. (6500K daylight) with crisp directional shadows',
-    sky:['#8fc4ef','#cfe6fb','#eef7ff'], far:'#c3d4e3', ground:['#b7c1cb','#7d8792'],
+    sky:['#8fc4ef','#cfe6fb','#eef7ff'], far:'#c3d4e3', ground:['#9ba5b0','#6b7580'],
     shadow:0.22, bright:1.0, tint:'#eaf5ff', tintA:0.05, sun:[0.76,0.12], sunColor:'#fff8e6', sunA:0.42, emis:0, horizon:'#e3eef9',
     tree:{ light:'#8fbe74', mid:'#528b52', dark:'#2f5c3b', trunk:'#5b4733' }, snow:false },
   golden:{ id:'golden', name:'골든아워', short:'골든아워',
     light:'골든아워 노을 (오후 5시)', desc:'석양 측면광 (3500K 앰버톤)',
     en:'golden-hour sunset side light at 5 p.m. (3500K amber) with long soft shadows and warm rim light',
-    sky:['#eda45c','#ffcf9a','#ffe9c9'], far:'#c2a084', ground:['#b0957a','#6b5f52'],
+    sky:['#eda45c','#ffcf9a','#ffe9c9'], far:'#c2a084', ground:['#8f7861','#544a40'],
     shadow:0.26, bright:0.97, tint:'#ffd6a5', tintA:0.13, sun:[0.89,0.42], sunColor:'#ffc479', sunA:0.6, emis:0.2, horizon:'#ffd9a8',
     tree:{ light:'#c8b06a', mid:'#8a874a', dark:'#56582f', trunk:'#4a3826' }, snow:false },
   night:{ id:'night', name:'야간 경관', short:'야간 경관',
@@ -856,7 +856,7 @@ var ENV = {
   overcast:{ id:'overcast', name:'모던 흐림', short:'모던 흐림',
     light:'모던 오버캐스트 (흐림)', desc:'소프트 디퓨전 확산광 (7000K)',
     en:'modern overcast sky with soft diffused 7000K light, no hard shadows, calm minimal atmosphere',
-    sky:['#bcc6d1','#d7dee6','#eff2f5'], far:'#b6c0ca', ground:['#a9b2bb','#767f88'],
+    sky:['#bcc6d1','#d7dee6','#eff2f5'], far:'#b6c0ca', ground:['#949da6','#666f78'],
     shadow:0.09, bright:0.95, tint:'#e9eff5', tintA:0.14, sun:[0.48,0.08], sunColor:'#ffffff', sunA:0.12, emis:0, horizon:'#e0e7ed',
     tree:{ light:'#93a791', mid:'#647a68', dark:'#3f5346', trunk:'#4c3c2e' }, snow:false }
 };
@@ -1377,7 +1377,7 @@ function drawGround(ctx, cam, env, b, hy){
     ctx.beginPath();
     plaza.forEach(function(p, i){ if(i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); });
     ctx.closePath();
-    ctx.fillStyle = env.id === 'night' ? 'rgba(34,42,54,.55)' : 'rgba(255,255,255,.14)';
+    ctx.fillStyle = env.id === 'night' ? 'rgba(34,42,54,.55)' : 'rgba(255,255,255,.07)';
     ctx.fill();
   }
   /* 바닥 줄눈 */
@@ -1427,14 +1427,18 @@ function drawShadow(ctx, cam, env, b){
   var hull = convexHull(pts.map(function(p){ return [p[0], p[1]]; }));
   var sp = hull.map(function(p){ return projPt(cam, [p[0], p[1], 0.02]); });
   if(sp.some(function(p){ return !p; })) return;
+  ctx.save();
+  ctx.filter = 'blur(16px)';
   ctx.beginPath();
   sp.forEach(function(p, i){ if(i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); });
   ctx.closePath();
-  var gg = ctx.createLinearGradient(bounds(sp).x0, bounds(sp).y0, bounds(sp).x1, bounds(sp).y1);
-  gg.addColorStop(0, 'rgba(10,16,28,' + (env.shadow * 0.9) + ')');
-  gg.addColorStop(1, 'rgba(10,16,28,' + (env.shadow * 0.35) + ')');
+  var bbS = bounds(sp);
+  var gg = ctx.createLinearGradient(bbS.x0, bbS.y0, bbS.x0 + bbS.w * 0.5, bbS.y1);
+  gg.addColorStop(0, 'rgba(10,16,28,' + (env.shadow * 0.85) + ')');
+  gg.addColorStop(1, 'rgba(10,16,28,' + (env.shadow * 0.42) + ')');
   ctx.fillStyle = gg;
   ctx.fill();
+  ctx.restore();
 }
 function convexHull(pts){
   pts = pts.slice().sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; });
@@ -1526,7 +1530,7 @@ function renderScene(){
   drawBuilding(ctx, cam, env, b);
 
   /* 앞쪽 수목 · 가로수 */
-  var frontTrees = [[-6.5, -8.5, 7.2], [b.W + 5.5, -8.0, 7.8], [b.W + 10.5, -5.0, 6.4]];
+  var frontTrees = [[-9.5, -15, 7.4], [b.W + 8.5, -13, 8.0], [b.W + 14.5, -8.0, 6.6]];
   frontTrees.forEach(function(t){ drawTree(ctx, cam, t[0], t[1], t[2], env); });
 
   /* 가로등 (야간) */
