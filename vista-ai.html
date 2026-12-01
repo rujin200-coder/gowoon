@@ -1525,6 +1525,15 @@ function renderScene(){
   drawSky(ctx, env, hy);
   drawFarContext(ctx, env, hy);
   drawGround(ctx, cam, env, b, hy);
+  /* 원거리 대기 헤이즈 — 상단을 거리감으로 처리 */
+  var hazeTop = Math.max(-60, hy - 40);
+  var hazeBot = Math.max(hy, 0) + 280;
+  var hg = ctx.createLinearGradient(0, hazeTop, 0, hazeBot);
+  hg.addColorStop(0, rgba(env.horizon, 0.9));
+  hg.addColorStop(0.55, rgba(env.horizon, 0.42));
+  hg.addColorStop(1, rgba(env.horizon, 0));
+  ctx.fillStyle = hg;
+  ctx.fillRect(0, 0, RW, hazeBot);
   drawShadow(ctx, cam, env, b);
 
   /* 뒤편 수목 */
@@ -1534,7 +1543,7 @@ function renderScene(){
   drawBuilding(ctx, cam, env, b);
 
   /* 앞쪽 수목 · 가로수 */
-  var frontTrees = [[-9.5, -15, 7.4], [b.W + 8.5, -13, 8.0], [b.W + 14.5, -8.0, 6.6]];
+  var frontTrees = [[-13, -16, 7.4], [b.W + 9, -14, 8.0], [b.W + 16, -9.0, 6.6]];
   frontTrees.forEach(function(t){ drawTree(ctx, cam, t[0], t[1], t[2], env); });
 
   /* 가로등 (야간) */
