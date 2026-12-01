@@ -105,7 +105,7 @@
   }
   .sample:hover{border-color:#4b6390;background:#152036}
   .sample.active{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(6,182,212,.18);background:rgba(6,182,212,.07)}
-  .sample img{width:100%;height:46px;object-fit:cover;object-position:top center;border-radius:5px;background:#f8fafc;border:1px solid #1f2b45}
+  .sample img{width:100%;height:46px;object-fit:contain;object-position:center;border-radius:5px;background:#f8fafc;border:1px solid #1f2b45}
   .sample span{display:block;font-size:10.5px;color:#a9b8cd;margin-top:5px;line-height:1.3;font-weight:600}
 
   .plan-info{margin-top:10px;border-top:1px solid var(--line-soft);padding-top:10px}
@@ -308,6 +308,10 @@
   table.spec td.sp{color:#334155}
   .p-note{margin-top:13px;border:1px solid #d8dfe9;border-left:3px solid #2563eb;background:#f7f9fc;padding:9px 11px;font-size:10.8px;line-height:1.6;color:#334155}
   .p-note b{color:#1a2434}
+  .p-check{margin-top:11px;font-size:10.6px;color:#334155}
+  .p-check-h{font-size:10px;font-weight:800;letter-spacing:.6px;color:#2563eb;margin-bottom:4px}
+  .p-check ul{margin:0 0 0 15px;line-height:1.65}
+  .p-check li{margin-bottom:1px}
   .p-sign{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px;padding-top:11px;border-top:1px solid #dde3ec;font-size:9.8px;color:#66788f}
   .p-sign .stamp{width:74px;height:74px;border:1px solid #b8c4d4;border-radius:50%;display:grid;place-items:center;font-size:8.5px;color:#8496ad;text-align:center;line-height:1.3;transform:rotate(-6deg)}
 
@@ -1978,6 +1982,15 @@ function renderSpec(){
       '</tbody>' +
     '</table>' +
     '<div class="p-note">' + note + '</div>' +
+    '<div class="p-check">' +
+      '<div class="p-check-h">시공 전 확인 사항</div>' +
+      '<ul>' +
+        '<li>도면 치수·층고·개구부 위치를 실시설계 도면과 대조할 것 (본 이미지는 외관 검토용)</li>' +
+        '<li>외장재 샘플·시공 상세(앵커·백업재·줄는)를 자재 승인서로 확정할 것</li>' +
+        '<li>기단부 방수·배수 및 파라펫 코핑 물끊기 상세를 반영할 것</li>' +
+        '<li>창호 유리 사양(SHGC·열관류율)과 프레임 색상은 에너지절약계획서와 함께 확인할 것</li>' +
+      '</ul>' +
+    '</div>' +
     '<div class="p-sign">' +
       '<div>작성 · 고운종합건축사사무소 / VISTA AI Studio<br>본 시트는 외관 검토용 요약이며, 시공 확정은 실시설계 도면과 자재 승인서에 따릅니다.</div>' +
       '<div class="stamp">GOWOON<br>ARCHITECTS<br>' + new Date().getFullYear() + '</div>' +
