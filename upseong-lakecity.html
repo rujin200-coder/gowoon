@@ -112,7 +112,7 @@ nav.main a.active{color:var(--gold-l)}
     linear-gradient(180deg,rgba(6,32,29,.72) 0%,rgba(6,32,29,.28) 30%,rgba(6,32,29,.5) 68%,rgba(6,32,29,.92) 100%),
     linear-gradient(90deg,rgba(6,32,29,.78) 0%,rgba(6,32,29,.15) 62%);
 }
-.hero-in{padding-bottom:28px;width:100%}
+.hero-in{padding-bottom:28px}
 .badge{
   display:inline-flex;align-items:center;gap:9px;
   border:1px solid rgba(224,192,140,.55);border-radius:999px;
@@ -230,7 +230,7 @@ h2 em{font-style:normal;color:var(--green-2)}
 .band img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
 .band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,42,38,.35),rgba(7,42,38,.75))}
 .band-txt{
-  position:absolute;inset:auto 0 0 0;padding:0 0 clamp(26px,5vw,52px);color:#fff;
+  position:absolute;inset:auto 0 0 0;z-index:2;padding:0 0 clamp(26px,5vw,52px);color:#fff;
 }
 .band-txt .q{
   font-family:var(--serif);font-size:clamp(19px,2.7vw,30px);line-height:1.5;letter-spacing:-.01em;
@@ -280,10 +280,10 @@ h2 em{font-style:normal;color:var(--green-2)}
 }
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .chip{
-  font-size:13px;padding:8px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;
-  color:rgba(255,255,255,.9);background:rgba(255,255,255,.05);
+  font-size:13px;padding:8px 14px;border:1px solid rgba(11,59,53,.16);border-radius:999px;
+  color:#3C4A46;background:#fff;
 }
-.chip b{color:var(--gold-l);font-weight:600}
+.chip b{color:var(--green);font-weight:600}
 .comm-plan{margin-top:34px;background:#fff;padding:8px;border:1px solid rgba(255,255,255,.15)}
 .comm-plan img{width:100%}
 
@@ -295,14 +295,14 @@ h2 em{font-style:normal;color:var(--green-2)}
 .p7 .ic{color:var(--green-2);margin:16px 0 12px}
 .p7 h3{font-size:15.5px;margin:0 0 8px;font-weight:600;letter-spacing:-.01em;line-height:1.45}
 .p7 p{margin:0;font-size:13px;color:var(--muted);line-height:1.65}
-.p7 article:first-child{grid-row:span 2;display:flex;flex-direction:column;justify-content:center;background:var(--green);color:#fff}
+.p7 article:first-child{display:flex;flex-direction:column;justify-content:center;background:var(--green);color:#fff}
 .p7 article:first-child .no{color:var(--gold-l)}
 .p7 article:first-child .ic{color:var(--gold-l)}
 .p7 article:first-child h3{font-family:var(--serif);font-size:22px;font-weight:600;margin-bottom:12px}
 .p7 article:first-child p{color:rgba(255,255,255,.78);font-size:13.5px}
 .p7 article:first-child:hover{background:var(--green-2)}
-@media(max-width:1000px){.p7{grid-template-columns:repeat(2,1fr)}.p7 article:first-child{grid-column:span 2;grid-row:auto}}
-@media(max-width:520px){.p7{grid-template-columns:1fr}.p7 article:first-child{grid-column:auto}}
+@media(max-width:1000px){.p7{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.p7{grid-template-columns:1fr}}
 .int-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:56px}
 .int-grid figure{margin:0;position:relative;overflow:hidden;background:#EDE8DC}
 .int-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .7s}
@@ -369,9 +369,12 @@ table.all tbody tr:hover{background:#F3EEE2}
 
 /* ---------- visit ---------- */
 .visit{position:relative;background:var(--green);color:#fff;overflow:hidden}
+.visit{background:linear-gradient(180deg,#0C3F39 0%,#072A26 100%)}
 .visit::before{
-  content:"";position:absolute;inset:0;opacity:.18;
+  content:"";position:absolute;inset:0;opacity:.16;
   background:url("assets/upseong/park-main.jpg") center/cover no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.15),#000 30%,#000 70%,rgba(0,0,0,.15));
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.15),#000 30%,#000 70%,rgba(0,0,0,.15));
 }
 .visit-grid{position:relative;display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(28px,5vw,64px);align-items:start}
 .visit-copy h2{color:#fff}
@@ -611,11 +614,13 @@ footer{background:var(--green-3);color:rgba(255,255,255,.62);padding:52px 0 96px
         <div class="no">SPECIAL 01</div>
         <h3>넓은 동간거리 · 남향 위주</h3>
         <p>동과 동 사이를 넓게 띄우고 전 세대를 남향 위주로 배치했습니다. 채광과 통풍, 그리고 조망을 함께 챙긴 배치입니다.</p>
+        <div class="pic"><img src="assets/upseong/park-plaza.jpg" alt="단지 앞 광장과 조경" loading="lazy"></div>
       </article>
       <article class="reveal">
         <div class="no">SPECIAL 02</div>
         <h3>테라코트 · 복층저소음 설계</h3>
         <p>붉은 테라코트 외벽과 저소음 바닥 구조로 층간 소음을 줄였습니다. 오래 봐도 편안한 외관과 조용한 생활을 함께 담았습니다.</p>
+        <div class="pic"><img src="assets/upseong/facade.jpg" alt="테라코트 외벽과 하부 입면" loading="lazy"></div>
       </article>
       <article class="reveal">
         <div class="no">SPECIAL 03</div>
@@ -690,8 +695,8 @@ footer{background:var(--green-3);color:rgba(255,255,255,.62);padding:52px 0 96px
       <article class="reveal">
         <div class="no">PREMIUM 7</div>
         <div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 18c3 0 4-3 7-3s4 3 7 3 4-3 6-3"/><circle cx="17" cy="7" r="3.2"/><path d="M3 14V8l5-2 4 2v6"/></svg></div>
-        <h3>성성호수 앞, 남향 레이크뷰</h3>
-        <p>남향으로 아름답게 펼쳐진 호수 조망. 업성의 수려한 자연을 매일 마주하는 생활입니다.</p>
+        <h3>7가지 프리미엄</h3>
+        <p>입지부터 브랜드, 설계와 미래가치까지. 업성 푸르지오 레이크시티가 갖춘 일곱 가지 이유입니다.</p>
       </article>
       <article class="reveal">
         <div class="no">01</div>
