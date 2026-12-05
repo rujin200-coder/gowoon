@@ -384,8 +384,9 @@ table.all tbody tr:hover{background:#F3EEE2}
 .visit{position:relative;background:var(--green);color:#fff;overflow:hidden}
 .visit{background:linear-gradient(180deg,#0C3F39 0%,#072A26 100%)}
 .visit::before{
-  content:"";position:absolute;inset:0;opacity:.16;
+  content:"";position:absolute;inset:0;opacity:.14;
   background:url("assets/upseong/park-main.jpg") center/cover no-repeat;
+  filter:brightness(.68) saturate(.5);
   -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.15),#000 30%,#000 70%,rgba(0,0,0,.15));
   mask-image:linear-gradient(180deg,rgba(0,0,0,.15),#000 30%,#000 70%,rgba(0,0,0,.15));
 }
