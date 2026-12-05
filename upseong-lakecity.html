@@ -361,6 +361,8 @@ h2 em{font-style:normal;color:var(--green-2)}
 .compare{margin-top:64px}
 .compare h3{font-family:var(--serif);font-size:20px;font-weight:600;margin:0 0 16px;display:flex;align-items:center;gap:10px}
 .compare h3::before{content:"";width:22px;height:1px;background:var(--gold)}
+.tblhint{display:none}
+@media(max-width:900px){.tblhint{display:inline}}
 .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);background:#fff}
 table.all{width:100%;border-collapse:collapse;font-size:13.5px;min-width:600px}
 table.all th{background:var(--green);color:#fff;font-weight:500;padding:12px 10px;font-size:12.5px;letter-spacing:.02em;white-space:nowrap}
@@ -972,7 +974,7 @@ footer{background:var(--green-3);color:rgba(255,255,255,.62);padding:52px 0 96px
           </tbody>
         </table>
       </div>
-      <p class="note" style="margin-top:10px">합계 1,460세대 (1단지 기준) · 2단지 448세대 별도</p>
+      <p class="note" style="margin-top:10px">합계 1,460세대 (1단지 기준) · 2단지 448세대 별도<span class="tblhint"> · 표는 좌우로 넘겨서 보실 수 있습니다</span></p>
     </div>
   </div>
 </section>
