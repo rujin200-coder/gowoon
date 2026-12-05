@@ -164,6 +164,8 @@ nav.main a.active{color:var(--gold-l)}
   .hero-stats div + div{padding-left:0}
   .hero-stats div:nth-child(even){border-left:1px solid rgba(255,255,255,.13);padding-left:16px}
   .hero-stats div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}
+  .hero-bg img{object-position:center 26%;filter:saturate(1.08) brightness(1.05)}
+  .hero::before{background:linear-gradient(180deg,rgba(6,32,29,.62) 0%,rgba(6,32,29,.18) 24%,rgba(6,32,29,.42) 58%,rgba(6,32,29,.94) 100%),linear-gradient(90deg,rgba(6,32,29,.5) 0%,rgba(6,32,29,.05) 70%)}
   .hero-cta{gap:8px;margin-top:26px}
   .hero-cta .btn{flex:1 1 100%;padding:15px 10px;font-size:15px}
   .only-wide{display:none}
@@ -264,21 +266,20 @@ h2 em{font-style:normal;color:var(--green-2)}
 
 /* community */
 .comm-head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-top:58px}
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
-.gal{position:relative;overflow:hidden;background:#08231F;aspect-ratio:16/10}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(170px,20vw,235px);gap:14px;margin-top:26px}
+.gal{position:relative;overflow:hidden;background:#08231F}
 .gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
 .gal:hover img{transform:scale(1.05)}
 .gal figcaption{
-  position:absolute;inset:auto 0 0 0;z-index:2;padding:38px 16px 14px;color:#fff;font-size:13.5px;
-  background:linear-gradient(180deg,transparent,rgba(6,32,29,.85));letter-spacing:.01em;
+  position:absolute;inset:auto 0 0 0;z-index:2;padding:40px 18px 15px;color:#fff;font-size:14px;
+  background:linear-gradient(180deg,transparent,rgba(6,32,29,.86));letter-spacing:.01em;
 }
-.gal span{display:block;font-size:11.5px;color:var(--gold-l);letter-spacing:.1em;margin-bottom:3px}
-.gallery .gal:nth-child(1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.gal span{display:block;font-size:11.5px;color:var(--gold-l);letter-spacing:.12em;margin-bottom:3px}
+.gallery .gal:nth-child(1){grid-row:span 2}
 @media(max-width:900px){
   .comm-head{grid-template-columns:1fr}
-  .gallery{grid-template-columns:repeat(2,1fr)}
-  .gallery .gal:nth-child(1){grid-column:span 2;grid-row:auto;aspect-ratio:16/10}
-  .gal figcaption{font-size:12.5px;padding:30px 12px 12px}
+  .gallery{grid-template-columns:1fr;grid-auto-rows:215px}
+  .gal figcaption{font-size:13px;padding:32px 14px 12px}
 }
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .chip{
