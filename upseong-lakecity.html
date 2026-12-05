@@ -106,12 +106,12 @@ nav.main a.active{color:var(--gold-l)}
 }
 .hero-bg{position:absolute;inset:0;z-index:-2}
 .hero-bg picture{display:block;height:100%}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 38%;filter:saturate(1.1) brightness(1.05)}
 .hero::before{
   content:"";position:absolute;inset:0;z-index:-1;
   background:
-    linear-gradient(180deg,rgba(6,32,29,.72) 0%,rgba(6,32,29,.28) 30%,rgba(6,32,29,.5) 68%,rgba(6,32,29,.92) 100%),
-    linear-gradient(90deg,rgba(6,32,29,.78) 0%,rgba(6,32,29,.15) 62%);
+    linear-gradient(180deg,rgba(6,32,29,.58) 0%,rgba(6,32,29,.1) 26%,rgba(6,32,29,.42) 70%,rgba(6,32,29,.94) 100%),
+    linear-gradient(90deg,rgba(6,32,29,.7) 0%,rgba(6,32,29,.1) 58%);
 }
 .hero-in{padding-bottom:28px}
 .badge{
@@ -153,9 +153,9 @@ nav.main a.active{color:var(--gold-l)}
 }
 .hero-stats div{padding:20px 0 6px;text-align:left}
 .hero-stats div + div{border-left:1px solid rgba(255,255,255,.13);padding-left:20px}
-.hero-stats .n{font-family:var(--serif);font-size:clamp(21px,2.4vw,29px);color:#fff;line-height:1.2}
+.hero-stats .n{font-family:var(--serif);font-size:clamp(21px,2.4vw,29px);color:#fff;line-height:1.15}
 .hero-stats .n span{font-size:.62em;margin-left:2px;color:var(--gold-l)}
-.hero-stats .k{font-size:12px;color:rgba(255,255,255,.72);margin-top:6px;letter-spacing:.02em}
+.hero-stats .k{font-size:12px;color:rgba(255,255,255,.72);margin-top:8px;letter-spacing:.02em;line-height:1.4}
 @media(max-width:760px){
   .hero{min-height:auto;padding-top:calc(var(--head) + 28px)}
   .hero-in{padding-bottom:84px}
