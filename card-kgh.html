@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>고운종합건축사사무소 김기현 대표 | 디지털 명함</title>
 <meta name="description" content="세종시 건축사사무소 고운종합건축사사무소 김기현 대표 건축사. 건축 설계·인허가·감리·모듈러. 010-3233-0825 · 대표전화 044-866-0825.">
-<meta name="theme-color" content="#FBF8F1">
+<meta name="theme-color" content="#0F1D2E">
 <meta name="format-detection" content="telephone=yes">
 <link rel="canonical" href="https://rujin200-coder.github.io/gowoon/card-kgh.html">
 <meta property="og:type" content="website">
@@ -29,7 +29,7 @@
 <style>
 :root{
   --ivory:#FBF8F1; --paper:#FFFFFF; --ink:#101A26; --navy:#122539; --navy-2:#1D3652;
-  --gold:#B0803C; --tera:#B15F3A; --line:#E6DECE; --line-2:#F0E9DB; --muted:#6B6659; --dim:#948C7C;
+  --gold:#B0803C; --tera:#B15F3A; --line:#E6DECE; --line-2:#F0E9DB; --muted:#5F5A4E; --dim:#948C7C;
   --sans:'Pretendard Variable','Pretendard','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif;
   --serif:'Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo','Apple SD Gothic Neo',serif;
 }
@@ -37,7 +37,7 @@
 html{-webkit-text-size-adjust:100%}
 body{
   font-family:var(--sans);color:var(--ink);line-height:1.5;word-break:keep-all;overflow-wrap:break-word;
-  background:radial-gradient(900px 620px at 50% -12%,#F5F0E5,transparent 66%),#E7E2D6;
+  background:radial-gradient(900px 620px at 50% -12%,#F5F0E5,transparent 66%),#E1DACB;
   min-height:100vh;min-height:100dvh;display:flex;justify-content:center;-webkit-font-smoothing:antialiased;
 }
 a{color:inherit;text-decoration:none}
@@ -45,60 +45,91 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 :focus-visible{outline:2px solid var(--tera);outline-offset:3px;border-radius:10px}
 svg{display:block}
 
+/* ---------- 명함 셸 + 배경 사진 ---------- */
 .sheet{
-  position:relative;width:100%;max-width:430px;min-height:100vh;min-height:100dvh;
-  background:linear-gradient(180deg,#FFFDF8 0%,var(--ivory) 46%,#F5EFE2 100%);
-  padding:26px 24px 20px;display:flex;flex-direction:column;
+  position:relative; width:100%; max-width:430px; min-height:100vh; min-height:100dvh;
+  display:flex; flex-direction:column; overflow:hidden; isolation:isolate;
+  background-color:#0F1D2E;
+  background-image:linear-gradient(180deg,rgba(251,248,241,0) 0,rgba(251,248,241,0) 196px,rgba(251,248,241,.46) 240px,rgba(251,248,241,.62) 330px,rgba(251,248,241,.60) 100%),url("gowoon_card_bg.jpg");
+  background-position:0 0,center center; background-size:auto,cover; background-repeat:no-repeat,no-repeat;
+}
+.photo{
+  position:relative; flex:0 0 auto; width:100%; aspect-ratio:16/10; max-height:300px;
+  background:url("gowoon_card_bg.jpg") center center / cover no-repeat;
+}
+.photo::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:72px; pointer-events:none;
+  background:linear-gradient(180deg,rgba(10,22,38,0) 0%,rgba(10,22,38,.38) 100%);
+}
+
+/* ---------- 반투명 아이보리 글래스 카드 ---------- */
+.card{
+  position:relative; z-index:1; flex:1 1 auto; margin-top:-26px;
+  display:flex; flex-direction:column;
+  padding:20px 24px 16px;
+  border-radius:26px 26px 0 0;
+  background:rgba(255,253,249,.80);
+  -webkit-backdrop-filter:blur(8px) saturate(1.08); backdrop-filter:blur(8px) saturate(1.08);
+  border-top:1px solid rgba(255,255,255,.72);
+  box-shadow:0 -10px 30px rgba(8,20,36,.24), inset 0 1px 0 rgba(255,255,255,.55);
 }
 @media(min-width:480px){
   body{align-items:center;padding:28px 0}
-  .sheet{min-height:0;max-width:400px;border-radius:30px;box-shadow:0 26px 80px rgba(16,26,38,.16);padding:34px 30px 26px}
+  .sheet{min-height:0;max-width:400px;border-radius:30px;box-shadow:0 26px 80px rgba(16,26,38,.3)}
+  .photo{aspect-ratio:16/10}
+  .card{padding:22px 28px 18px}
 }
-@media(max-height:700px){ .sheet{padding-top:20px} .name{font-size:40px !important} }
+@media(max-height:700px){
+  .photo{aspect-ratio:19/9}
+  .card{padding-top:16px}
+  .name{font-size:36px !important}
+  .act{height:50px}
+  .more{height:38px}
+}
 
 /* ---------- 상호 ---------- */
 .top{display:flex;align-items:center;gap:10px}
-.mark{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:var(--navy);display:grid;place-items:center;box-shadow:0 5px 14px rgba(18,37,57,.22)}
-.mark svg{width:19px;height:19px;stroke:#E8C88F;fill:none;stroke-width:1.6}
-.eng{font-size:10px;letter-spacing:.22em;color:var(--dim);font-weight:600}
-.org{margin-top:14px;font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:-.01em;line-height:1.25}
-.kw{margin-top:5px;font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--gold)}
+.mark{width:32px;height:32px;flex:0 0 32px;border-radius:9px;background:var(--navy);display:grid;place-items:center;box-shadow:0 5px 14px rgba(18,37,57,.22)}
+.mark svg{width:18px;height:18px;stroke:#E8C88F;fill:none;stroke-width:1.6}
+.eng{font-size:10px;letter-spacing:.22em;color:var(--muted);font-weight:600}
+.org{margin-top:10px;font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:-.01em;line-height:1.25}
+.kw{margin-top:3px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--gold)}
 
 /* ---------- 이름 ---------- */
-.who{margin-top:26px}
-.name{font-family:var(--serif);font-weight:900;font-size:46px;letter-spacing:-.02em;line-height:1.08;color:var(--navy)}
-.name small{font-family:var(--sans);font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--navy-2);margin-left:8px;vertical-align:6px}
-.role{margin-top:9px;font-size:13.5px;color:var(--muted);letter-spacing:-.01em}
-.rule{margin-top:18px;height:1px;background:linear-gradient(90deg,var(--line),rgba(230,222,206,0))}
+.who{margin-top:14px}
+.name{font-family:var(--serif);font-weight:900;font-size:42px;letter-spacing:-.02em;line-height:1.06;color:var(--navy)}
+.name small{font-family:var(--sans);font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--navy-2);margin-left:7px;vertical-align:5px}
+.role{margin-top:5px;font-size:12.5px;color:var(--muted);letter-spacing:-.01em}
+.rule{margin-top:11px;height:1px;background:linear-gradient(90deg,var(--line),rgba(230,222,206,0))}
 
 /* ---------- 연락처 ---------- */
-.info{margin-top:6px}
-.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 2px;border-bottom:1px solid var(--line-2)}
+.info{margin-top:3px}
+.row{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:9px 2px;border-bottom:1px solid rgba(206,192,166,.45)}
 .row:last-child{border-bottom:0}
-.ic{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:rgba(176,128,60,.10);display:grid;place-items:center}
-.ic svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic{width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:rgba(176,128,60,.12);display:grid;place-items:center}
+.ic svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tx{min-width:0;flex:1}
-.tx b{display:block;font-size:16.5px;font-weight:700;letter-spacing:.01em;color:var(--ink);line-height:1.3}
-.tx span{display:block;font-size:11.5px;color:var(--dim);letter-spacing:.02em;margin-top:1px}
-.go{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--navy);background:#F3ECDD;border-radius:999px;padding:5px 11px;letter-spacing:.02em}
-.hint{margin-top:2px;font-size:11px;color:var(--dim);letter-spacing:-.01em;padding-left:46px}
+.tx b{display:block;font-size:15.5px;font-weight:700;letter-spacing:.01em;color:var(--ink);line-height:1.3}
+.tx span{display:block;font-size:11px;color:var(--muted);letter-spacing:.02em;margin-top:1px}
+.go{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--navy);background:rgba(243,236,221,.92);border-radius:999px;padding:4px 10px;letter-spacing:.02em}
+.hint{margin-top:4px;font-size:10.5px;color:var(--muted);letter-spacing:-.01em;padding-left:43px}
 
 /* ---------- 액션 ---------- */
-.acts{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:64px;border-radius:16px;
-  background:var(--paper);border:1px solid var(--line);font-size:14px;font-weight:700;letter-spacing:-.01em;color:var(--ink);
-  box-shadow:0 4px 12px rgba(16,26,38,.04)}
-.act svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.acts{margin-top:11px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:55px;border-radius:14px;
+  background:rgba(255,255,255,.9);border:1px solid var(--line);font-size:13.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink);
+  box-shadow:0 4px 12px rgba(16,26,38,.05)}
+.act svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .act:active{transform:translateY(1px)}
 .act.primary{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 8px 20px rgba(18,37,57,.24)}
 .act.primary svg{stroke:#E8C88F}
 
 /* ---------- 하단 링크 ---------- */
-.spacer{flex:1 1 auto;min-height:14px}
-.more{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px;height:46px;border-radius:14px;
-  border:1px dashed #D8CDB6;font-size:13px;font-weight:600;color:var(--navy-2);letter-spacing:-.01em}
+.spacer{flex:1 1 auto;min-height:6px}
+.more{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:12px;
+  border:1px dashed rgba(176,150,104,.62);font-size:12.5px;font-weight:600;color:var(--navy-2);letter-spacing:-.01em}
 .more svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.copy{margin-top:10px;text-align:center;font-size:10.5px;color:var(--dim);letter-spacing:.02em}
+.copy{margin-top:7px;text-align:center;font-size:10px;color:var(--muted);letter-spacing:.02em}
 
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:rgba(18,37,57,.94);color:#fff;
   font-size:13px;font-weight:600;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.22s;z-index:9;white-space:nowrap;max-width:90vw}
@@ -107,6 +138,8 @@ svg{display:block}
 </head>
 <body>
 <main class="sheet">
+  <div class="photo" role="img" aria-label="고운종합건축사사무소 포트폴리오 표지와 건축 모형"></div>
+  <section class="card" aria-label="디지털 명함">
   <div class="top">
     <span class="mark"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/></svg></span>
     <span class="eng">GOWOON ARCHITECTS · SEJONG</span>
@@ -151,6 +184,7 @@ svg{display:block}
 
   <a class="more" href="index.html">상세 홍보 페이지 보기<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
   <p class="copy">© 2026 GOWOON ARCHITECTS</p>
+  </section>
 </main>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
